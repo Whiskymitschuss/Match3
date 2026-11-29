@@ -21,7 +21,7 @@ func run():
 		g.damage_enemy(g.enemies[0],1000000);check(g.state==g.State.VICTORY,'Campaign win '+arena)
 		for wave in [10,20,30]:
 			setup(arena,'endless',wave);var boss=g.enemies[0];var hp=boss.max_hp
-			g.max_hp=100;g.hp=100;g.refresh_hud();check(g.hud.text.contains('HP 100 / 100') and g.hud.text.contains('WELLE %d / ENDLOS' % wave),'Endless HUD preserves max HP '+arena+str(wave))
+			g.max_hp=100;g.hp=100;g.refresh_hud();check(g.hud.text.contains('HP 100 / 100') and g.ui_root.get_node('HudChrome').wave_text()=='WELLE %d / ENDLOS' % wave,'Endless HUD preserves max HP '+arena+str(wave))
 			check(g.rules.boss_wave() and hp>1000,'Recurring actual boss '+arena+str(wave))
 			g.damage_enemy(boss,1000000000)
 			check(g.state==g.State.SHOP and not g.result_recorded,'Boss kill continues into shop '+arena+str(wave))

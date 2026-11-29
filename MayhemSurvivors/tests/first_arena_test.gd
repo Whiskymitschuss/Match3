@@ -48,25 +48,25 @@ func run():
 		var stream=load('res://assets/audio/'+id+'.wav')
 		check(stream is AudioStreamWAV and stream.get_length()>.2 and stream.get_length()<1,'Imported original audible short contract cue '+id)
 	# New profile welcome and production tutorial, with no unlocked loan fighter.
-	g.play();check(button('MIT KICKSY ÜBEN')!=null and labels().contains('Bruiser'),'First Play opens a real two-choice welcome')
+	g.play();check(button('MIT KICKSY ÜBEN')!=null and labels().contains('Sparky'),'First Play opens a real two-choice welcome')
 	button('MIT KICKSY ÜBEN').pressed.emit();await process_frame;var t=g.tutorial
-	check(t.active and g.characters[g.selected].id=='bruiser' and t.training_weapon=='hammer','Production training uses the actually free Bruiser and hammer')
+	check(t.active and g.characters[g.selected].id=='sparky' and t.training_weapon=='blaster','Production training uses Sparky and blaster')
 	var saved_before=g.saved.duplicate(true)
 	var advance=t.root.get_children().filter(func(n):return n is Button and n.text=='WEITER')[0]
 	advance.pressed.emit();advance.pressed.emit();await process_frame
 	check(t.step==1 and not t.done,'Queued double tap advances the coach exactly once')
 	g.player.position+=Vector2(130,0);t._process(0);check(t.done,'Real movement completes the first lesson')
-	t.next();g.update_weapons(.01);t._process(0);check(t.done and g.kills==1,'Actual automatic hammer kills the training enemy')
+	t.next();g.update_weapons(.01);g.update_shots(.5);t._process(0);check(t.done and g.kills==1,'Actual automatic blaster kills the training enemy')
 	t.next();g.loot[0].pos=g.player.position;g.update_loot(.01);t._process(0);check(t.done,'Actual crystal pickup completes XP lesson')
 	t.next();g.apply_upgrade('damage');g.if_more_levels();t._process(0);check(t.done and g.level==2,'Real level-up selection completes upgrade lesson')
-	t.next();check(t.TEXTS[5].contains('{ability}'),'Ability instruction derives its name from character data');g.hero_ability.activate();t._process(0);check(t.done and g.hero_ability.definition().id=='shockwave','Real Bruiser shockwave completes ability lesson')
+	t.next();check(t.TEXTS[5].contains('{ability}'),'Ability instruction derives its name from character data');g.hero_ability.activate();t._process(0);check(t.done and g.hero_ability.definition().id=='impulse','Real Sparky impulse completes ability lesson')
 	t.next();var e=g.enemies[0];g.ravox.velocity(e,Vector2.LEFT,.01);g.ravox.velocity(e,Vector2.LEFT,2);g.player.position+=Vector2(0,220);g.update_enemies(1);t._process(0);check(t.done,'Real telegraphed charge and dodge complete lesson')
-	t.next();check(g.offers[0].id=='hammer' and g.buy_offer(0),'Training shop buys the owned class weapon');t._process(0);check(t.done,'Real purchase is observed by coach')
+	t.next();check(g.offers[0].id=='blaster' and g.buy_offer(0),'Training shop buys the owned class weapon');t._process(0);check(t.done,'Real purchase is observed by coach')
 	t.next();g.reroll_shop();t._process(0);check(t.done and g.rerolls==1,'Actual free reroll completes lesson')
-	t.next();g.run_items.upgrade('hammer');t._process(0);check(t.done and g.weapon_level('hammer')==3,'Actual hammer workshop upgrade completes lesson')
+	t.next();g.run_items.upgrade('blaster');t._process(0);check(t.done and g.weapon_level('blaster')==3,'Actual blaster workshop upgrade completes lesson')
 	t.next();g.next_shop_wave();g.begin_wave();g.pause_game();t._process(0);g.resume();t._process(0);check(t.done,'Real pause and resume complete lesson')
 	t.next();t.next();t.next();check(not t.active and g.saved.settings.tutorial_complete and g.state==g.State.MAIN_MENU,'Training completes and returns safely to menu')
-	check(g.saved.games==saved_before.games and g.saved.kills==saved_before.kills and g.saved.meta.coins==saved_before.meta.coins and g.saved.collection.heroes==['bruiser'],'Training awards no run currency, cases, kills or locked fighters')
+	check(g.saved.games==saved_before.games and g.saved.kills==saved_before.kills and g.saved.meta.coins==saved_before.meta.coins and g.saved.collection.heroes==['bruiser','sparky'],'Training awards no run currency, cases, kills or locked fighters')
 	check(g.saved.settings.onboarding_seen and Save.load_local().settings.onboarding_seen,'Welcome choice persists through load')
 	g.play();check(g.state==g.State.CHARACTER_SELECT,'Returning players go directly to character choice')
 	g.main_menu();g.tutorial.start();g.tutorial.stop(false);check(not t.active and g.state==g.State.MAIN_MENU,'Cancel and restart training safely')
@@ -139,7 +139,7 @@ func run():
 		check(d.total==value and d.waves+d.kills+d.victory==value and value<=500,'Reward explanation exactly matches actual payout '+str(args))
 	for size in [Vector2i(1280,720),Vector2i(2400,1080),Vector2i(1440,1080)]:
 		root.size=size;await process_frame;g.update_safe_area();begin(2);g.refresh_hud()
-		check(g.boss_hud.position.y>=222+g.safe_logical.position.y,'Boss HUD clears player card '+str(size))
+		check(g.boss_hud.position.y>=145+g.safe_logical.position.y,'Boss HUD clears player card '+str(size))
 		g.pause_game();check(g.ui_root.get_children().all(func(n):return not n is Label or n.mouse_filter==Control.MOUSE_FILTER_IGNORE),'Decorative labels never intercept touch '+str(size));g.resume()
 	root.size=Vector2i(1280,720);await process_frame;g.update_safe_area();g.test_mode=false;g.saved.settings.master=0;g.saved.settings.reduced_motion=true
 	g.run_session.live=false # This fixture represents a fresh app, without the previous test's live run.

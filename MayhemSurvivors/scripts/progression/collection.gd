@@ -16,7 +16,7 @@ static func empty_loadout(hero:String) -> Dictionary:return {'head':'','body':''
 static func defaults() -> Dictionary:
 	var loadouts={}
 	for hero in HEROES:loadouts[hero]=empty_loadout(hero)
-	return {'version':1,'heroes':['bruiser'],'levels':{'hammer':1},'loadouts':loadouts,'parts':0,'tickets':{'crew':0,'arsenal':0,'style':0},'pity':0,'opened':0,'seed':maxi(1,int(Time.get_unix_time_from_system()*1000+Time.get_ticks_usec())%2147483646),'history':[],'pending':{}}
+	return {'version':1,'heroes':['bruiser','sparky'],'levels':{'hammer':1,'blaster':1},'loadouts':loadouts,'parts':0,'tickets':{'crew':0,'arsenal':0,'style':0},'pity':0,'opened':0,'seed':maxi(1,int(Time.get_unix_time_from_system()*1000+Time.get_ticks_usec())%2147483646),'history':[],'pending':{}}
 static func clean(source) -> Dictionary:
 	var result=defaults()
 	if not source is Dictionary:return result
@@ -59,6 +59,7 @@ static func candidates(saved:Dictionary,case_id:String) -> Array:
 	for id in catalog().heroes:
 		if not state.heroes.has(id):missing=true
 	for id in source:
+		if case_id=='crew' and id=='sparky':continue # Free starter; retain catalog entry for old pending receipts.
 		if case_id!='crew' and source[id].case!=case_id:continue
 		if case_id=='crew' and state.pity>=2 and missing and state.heroes.has(id):continue
 		result.append({'id':id,'weight':float(source[id].weight)})

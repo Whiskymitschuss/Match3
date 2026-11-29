@@ -36,15 +36,15 @@ func run():
 	var old=Save.defaults();old.meta.coins=321;old.games=7;old.settings.master=0;Save.save_local(old,ROOT+'/save.json');boot()
 	root.size=Vector2i(1280,720);await process_frame;await process_frame;g.update_safe_area()
 	check(g.saved.games==7 and g.saved.meta.coins==321 and profile_button()!=null,'Boot preserves legacy player and exposes named profile access')
-	var alpha=g.profiles.create('Nina');var beta=g.profiles.create('Tom');check(g.switch_profile(alpha) and g.saved.games==0 and g.saved.collection.heroes==['bruiser'],'Production switch loads a genuinely new player')
+	var alpha=g.profiles.create('Nina');var beta=g.profiles.create('Tom');check(g.switch_profile(alpha) and g.saved.games==0 and g.saved.collection.heroes==['bruiser','sparky'],'Production switch loads a genuinely new player')
 	g.saved.meta.coins=500;g.saved.settings.master=0;g.saved.settings.quality='LOW';g.saved.collection.heroes.append('sparky');g.saved.collection.levels.blaster=1;g.selected=1;g.saved.world_progress.unlocked.append('reactor');g.arena_id='reactor';g.selected_difficulty='veteran'
 	check(g.save_game() and g.switch_profile(beta),'Save then switch between two local players')
-	check(g.saved.meta.coins==0 and g.saved.settings.quality=='HIGH' and g.selected==0 and g.arena_id=='scrapyard','Wallet, graphics and character/arena choices are isolated')
+	check(g.saved.meta.coins==0 and g.saved.settings.quality=='HIGH' and g.selected==1 and g.arena_id=='scrapyard','Wallet, graphics and character/arena choices are isolated')
 	check(g.switch_profile(alpha) and g.saved.meta.coins==500 and g.saved.settings.quality=='LOW' and g.selected==1 and g.arena_id=='reactor' and g.selected_difficulty=='veteran','All individual choices restore together')
 	# Every transaction path uses the active profile, including persisted pending receipts.
 	g.garage.save_path='';check(g.garage.transact('open','crew'),'Actual crew transaction persists in active player file')
 	var active=Save.load_local(g.active_save_path());var untouched=Save.load_local(g.profiles.path_for(beta))
-	check(not active.collection.pending.is_empty() and untouched.collection.pending.is_empty() and untouched.collection.heroes==['bruiser'],'Case pending state and fighter unlock cannot leak between players')
+	check(not active.collection.pending.is_empty() and untouched.collection.pending.is_empty() and untouched.collection.heroes==['bruiser','sparky'],'Case pending state and fighter unlock cannot leak between players')
 	g.garage.reveal();g.handle_back();await process_frame;await process_frame;check(g.saved.collection.pending.is_empty(),'Android back acknowledges a revealed case once and returns safely')
 	g.main_menu();g.saved.meta.daily.kills=100000;g.reward_hub.tab='daily';var task=g.reward_hub.data.daily[0];var wallet=g.saved.meta.coins;g.reward_hub.action('claim',task.id)
 	check(Save.load_local(g.active_save_path()).meta.coins==wallet+task.coins and Save.load_local(g.profiles.path_for(beta)).meta.coins==0,'Daily task payment persists only for its owner')
@@ -73,7 +73,7 @@ func run():
 	g.main_menu();g.saved.meta.coins=88;g.save_game();g.saved.meta.coins=99;g.save_game();g.settings_view.show(g.main_menu,'profile');g.test_mode=false;await tap(control('SICHERUNG LADEN'))
 	check(contains('Neuere Fortschritte') or contains('Du lädst den letzten'),'Manual recovery requires a clear confirmation');await tap(control('SICHERUNG LADEN'));check(g.saved.meta.coins==88 and g.profiles.index.active==beta,'Native recovery restores only the confirmed active player');g.test_mode=true
 	g.main_menu();await tap(profile_button());var count=g.profiles.index.profiles.size();await tap(control('NEUES PROFIL'));g.ui_root.get_node('ProfileName').text='Mila';await tap(control('ANLEGEN'))
-	check(g.profiles.index.profiles.size()==count+1 and g.profiles.active_name()=='Mila' and g.saved.meta.coins==0 and g.saved.collection.heroes==['bruiser'],'Native creation saves and activates one fresh independent player')
+	check(g.profiles.index.profiles.size()==count+1 and g.profiles.active_name()=='Mila' and g.saved.meta.coins==0 and g.saved.collection.heroes==['bruiser','sparky'],'Native creation saves and activates one fresh independent player')
 	g.saved.settings.master=0;g.saved.settings.reduced_motion=true;g.update_music()
 	g.main_menu();g.handle_back();check(contains('Bis zur nächsten Runde!') and control('APP BEENDEN')!=null,'Main-menu Android back requires explicit exit confirmation');g.handle_back();await process_frame;await process_frame
 	check(profile_button()!=null,'Exit confirmation can be cancelled without closing the app')

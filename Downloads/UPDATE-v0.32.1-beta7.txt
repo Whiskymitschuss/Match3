@@ -1,0 +1,24 @@
+RF WORLDS / MAYHEM SURVIVORS0.32.1 Beta7 /Code40
+
+START
+Neue Spieler und neue lokale Profile starten mit Sparky und Blaster.
+Bruiser und Hammer bleiben ebenfalls kostenlos. Guthaben und Fortschritt starten bei0.
+Bestehende Profile erhalten Sparky/Blaster kostenlos; Auswahl, Ränge, Ausrüstung,
+Statistiken und gesicherte Runs bleiben erhalten. Bei bisheriger Bruiser-Auswahl:
+CHARAKTERE → SPARKY wählen. Tutorial und Einführungen passen zum neuen Start.
+Sparky ist aus neuen Crew-Ziehungen entfernt; alte wartende Sparky-Funde bleiben einlösbar.
+
+HUD
+HP und XP als offene farbige Leisten statt dunkler Kästen.
+Coins daneben: verfügbare Run-Coins und insgesamt gesammelte Run-Coins.
+Welle/Timer separat. Bossname, schmale farbige HP-Leiste, Prozent und Phasenpunkte.
+Kurze Ausweichwarnung statt langer schwarzer Boss-Texttafel.
+Waffensymbole ohne breite Hintergrundbox. Konturierte Umgebungsbeschriftungen.
+Kein dauernder Hinweis auf noch ungekaufte Klassenmodule im Kampf.
+Tablet-Resize korrigiert. Angriffsmuster und Warnflächen funktionieren weiter.
+
+GEPRÜFT
+50 Suiten /10260 Prüfungen, Traces33+87, native simulierte Touch-Navigation53/0,
+Python5/0. Native HUD-Aufnahmen in16:9,Ultrawide und Tablet. Signiertes ARM64-AAB
+Code40 validiert. Kein physischer Android-Test oder Console-Upload erfolgt.
+AAB für Play Console; nicht direkt wie eine APK installierbar. Google Play Games deaktiviert.

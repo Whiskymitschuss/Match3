@@ -49,7 +49,7 @@ func run():
 	await tap('LINKSHÄNDER: AUS');await tap('ANWENDEN')
 	check(g.saved.settings.touch_layout.left_handed and g.saved.active_run==cp,'Layout apply persists handedness without replacing the pending run')
 	await tap('ÖFFNEN',1);await tap('AKTUELLES SPEICHERN',0);await frame('presets_1600')
-	await tap('ANLEGEN',0);check(not g.saved.loadout_presets.bruiser[0].is_empty(),'Actual preset buttons save and equip a build')
+	await tap('ANLEGEN',0);check(not g.saved.loadout_presets.sparky[0].is_empty(),'Actual preset buttons save and equip a build')
 	await tap('AKTUELLES SPEICHERN',0);await tap('ABBRECHEN');check(g.saved.active_run==cp,'Preset overwrite cancellation preserves the pending run')
 	await tap('ZURÜCK');await tap('ÖFFNEN',0);await frame('practice_1600')
 	await tap('STARTPHASE: 1');await tap('TRAINING STARTEN');await tap('KAMPF STARTEN')

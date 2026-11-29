@@ -1,0 +1,11 @@
+starter_hud_test 
+STARTER HUD RESULT 19 passed, 0 failed
+new_player_test 
+NEW PLAYER RESULT 37 passed, 0 failed
+run_resume_test 
+RUN RESUME RESULT 61 passed, 0 failed
+first_arena_test 
+FIRST ARENA RESULT 167 passed, 0 failed; native_touch=false
+comfort_ui_test 
+COMFORT UI RESULT 53 passed, 0 failed; native_touch=false
+All requested suites passed.

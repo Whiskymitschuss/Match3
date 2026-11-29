@@ -19,7 +19,7 @@ func run():
 	var names=['René','Nina','Tom','Lina'];var ids=[]
 	for name in names:
 		var id=profiles.create(name);ids.append(id);check(id!='' and FileAccess.file_exists(profiles.path_for(id)),'New profile really persisted '+name)
-		var player=Save.load_local(profiles.path_for(id));check(player.collection.heroes==['bruiser'] and player.meta.coins==0 and player.games==0 and player.world_progress.unlocked==['scrapyard'],'New player has independent fresh progression '+name)
+		var player=Save.load_local(profiles.path_for(id));check(player.collection.heroes==['bruiser','sparky'] and player.meta.coins==0 and player.games==0 and player.world_progress.unlocked==['scrapyard'],'New player has independent fresh progression '+name)
 	check(profiles.create('Sechster')=='' and profiles.index.profiles.size()==5,'Five-profile limit cannot consume or overwrite existing saves')
 	check(not profiles.rename(ids[0],'NINA') and profiles.rename(ids[0],'  René  ') and not profiles.rename(ids[0],'\n\t'),'Names trim controls and reject duplicates and emptiness')
 	check(Profiles.number('../save')==0 and Profiles.number('player_01')==0 and Profiles.number('player_+2')==0 and Profiles.number('player_2')==2,'Only canonical fixed profile identifiers become file paths')

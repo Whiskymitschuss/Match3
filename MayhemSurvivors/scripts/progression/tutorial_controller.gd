@@ -10,7 +10,7 @@ var start_pos=Vector2.ZERO
 var start_value=0
 var paused_once=false
 var previous={}
-var training_weapon='hammer'
+var training_weapon='blaster'
 var card_revision=0
 var TITLES:Array=[]
 var TEXTS:Array=[]
@@ -21,7 +21,7 @@ func frozen() -> bool:return active and (step in [0,11,12] or done)
 func start():
 	if active:return
 	previous={'selected':game.selected,'arena':game.arena_id,'mode':game.run_mode}
-	game.character_select();game.selected=0 if game.united.enabled else 1
+	game.character_select();game.selected=1
 	training_weapon=game.characters[game.selected].weapon
 	game.arena_id='scrapyard';game.run_mode='tutorial';active=true;game.start_run();game.begin_wave()
 	step=0;done=true
