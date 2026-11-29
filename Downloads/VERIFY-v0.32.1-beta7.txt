@@ -1,0 +1,14 @@
+Anonymous complete public download verification — 2026-11-29T12:27:31.147906+00:00
+PASS MayhemSurvivors-v0.32.1-beta7-store.aab
+76468580 bytes
+SHA256 da0bb7fb121255d62c3afff26ea780ef5e58435b826342861be66e821a76ab23
+https://github.com/Whiskymitschuss/Match3/raw/refs/heads/feature/sparky-starter-v0.32.1/Downloads/MayhemSurvivors-v0.32.1-beta7-store.aab
+PASS MayhemSurvivors-v0.32.1-beta7-source.zip
+73527983 bytes
+SHA256 84627919b28a1fa9dd26118e68bd994113d4c7ddb399bce30830272c2689a0ee
+https://github.com/Whiskymitschuss/Match3/raw/refs/heads/feature/sparky-starter-v0.32.1/Downloads/MayhemSurvivors-v0.32.1-beta7-source.zip
+PASS UPDATE-v0.32.1-beta7.txt
+1407 bytes
+SHA256 a0ac350ec84ea01b5f38348eb5b56cdc1d87b92c25d52e5179a5bae83ff2bc76
+https://github.com/Whiskymitschuss/Match3/raw/refs/heads/feature/sparky-starter-v0.32.1/Downloads/UPDATE-v0.32.1-beta7.txt
+All three complete downloads match local bytes and published binary SHA256 values; no authentication.

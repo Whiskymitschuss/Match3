@@ -15,7 +15,10 @@ Tablet-Resize-Überlappung bei Bossnamen korrigiert.
 50 Suiten/10260 Prüfungen bestanden; neue Starter-/Migrations-/HUD-Suite19/0.
 Native Aufnahmen:16:9,breites Display,Tablet und Tutorial. Signiertes AABCode40 gebaut und validiert; Native-Touch53/0,Traces33/87,Python5/0.
 Frischer Quellimport fehlerfrei:337 zusätzliche Prüfungen und Python5/0,
-849 bytegleiche Laufzeitdateien. Aktuell: Downloads veröffentlichen/verifizieren.
+849 bytegleiche Laufzeitdateien. Veröffentlicht: feature/sparky-starter-v0.32.1 /Draft-PR #19, kein Merge.
+AAB/ZIP/TXT komplett anonym heruntergeladen, Bytezahlen und SHA256 stimmen überein.
+Nachweis: Downloads/VERIFY-v0.32.1-beta7.txt. Quell-ZIP enthält den geprüften Stand
+vor diesem nachträglichen Übergabevermerk. Nächster Schritt: interner Play-TestCode40.
 Offen: physischer Android-Gerätetest. Google Play Games unverändert deaktiviert.
 
 ---

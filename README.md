@@ -8,3 +8,5 @@ Offene HP-/XP-Leisten, Coins daneben und kompakte Bossanzeige ohne schwarze Text
 50 Suiten/10260 Prüfungen, historische Traces33/87 und native Touch-Navigation53/0.
 AAB signiert und validiert. Kein physischer Android-Gerätetest oder Play-Console-Upload.
 Google Play Games bleibt ohne Projekt/IDs deaktiviert.
+
+[Downloadnachweis](Downloads/VERIFY-v0.32.1-beta7.txt) · [Draft-PR #19](https://github.com/Whiskymitschuss/Match3/pull/19).
