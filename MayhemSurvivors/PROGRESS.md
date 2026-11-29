@@ -15,7 +15,10 @@ Historische Fixture friert frühere Bruiser-Werte explizit ein; keine Testmodus-
 in Produktionscode. Zwei Schadens-Erwartungen auf tatsächlich reduzierte Werte angepasst.
 
 Signiertes AABCode41 gebaut und validiert. Frischer Quellimport fehlerfrei;302 zusätzliche Prüfungen und Python5/0,
-849 bytegleiche Laufzeitdateien. Aktuell: Downloads veröffentlichen/verifizieren.
+849 bytegleiche Laufzeitdateien. Veröffentlicht: feature/bruiser-balance-v0.32.2 /Draft-PR #20,kein Merge.
+AAB/ZIP/TXT komplett anonym heruntergeladen;Bytezahlen und SHA256 stimmen überein.
+Nachweis: Downloads/VERIFY-v0.32.2-beta8.txt. Quell-ZIP enthält den geprüften Stand
+vor diesem nachträglichen Übergabevermerk. Nächster Schritt: neuer Bruiser-RunCode41.
 Gesicherte alte Runs behalten ihre gespeicherte Rüstung.3 Basisrüstung ab neuem Run.
 Offen: erneuter Bruiser-Spieltest auf echtem Android-Gerät. Sparky bleibt Maßstab.
 Google Play Games unverändert deaktiviert.

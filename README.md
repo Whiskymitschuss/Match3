@@ -8,3 +8,5 @@ Sparky,alle anderen Figuren,Waffen und das zuletzt überarbeitete HUD bleiben er
 51 Suiten/10278 Prüfungen,Traces33/87,Python5/0. Signiert und validiert.
 Kontrollierter Grunt-Test zeigt den behobenen Erstschlag-Nachteil; echter Bruiser-
 Durchlauf auf Android bleibt offen. Kein Console-Upload. Spielstände bleiben erhalten.
+
+[Downloadnachweis](Downloads/VERIFY-v0.32.2-beta8.txt) · [Draft-PR #20](https://github.com/Whiskymitschuss/Match3/pull/20).
