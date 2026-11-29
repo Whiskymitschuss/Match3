@@ -1,12 +1,10 @@
-# Mayhem Survivors —0.32.1 Beta7
+# Mayhem Survivors —0.32.2 Beta8
 
-Sparky und Blaster als Einstieg; Bruiser bleibt frei. Bestehende Spielstände bleiben.
-Offene HP-/XP-Leisten, Coins daneben und kompakte Bossanzeige ohne schwarze Texttafel.
+Bruiser: Hammerreichweite145 statt100 und3 Basisrüstung ab neuem Run.
+Sparky,alle anderen Figuren,Waffen und das zuletzt überarbeitete HUD bleiben erhalten.
 
-[Store-AAB /Code40](https://github.com/Whiskymitschuss/Match3/raw/refs/heads/feature/sparky-starter-v0.32.1/Downloads/MayhemSurvivors-v0.32.1-beta7-store.aab) · [Quellprojekt](https://github.com/Whiskymitschuss/Match3/raw/refs/heads/feature/sparky-starter-v0.32.1/Downloads/MayhemSurvivors-v0.32.1-beta7-source.zip) · [Update-TXT](https://github.com/Whiskymitschuss/Match3/raw/refs/heads/feature/sparky-starter-v0.32.1/Downloads/UPDATE-v0.32.1-beta7.txt)
+[Store-AAB /Code41](https://github.com/Whiskymitschuss/Match3/raw/refs/heads/feature/bruiser-balance-v0.32.2/Downloads/MayhemSurvivors-v0.32.2-beta8-store.aab) · [Quellprojekt](https://github.com/Whiskymitschuss/Match3/raw/refs/heads/feature/bruiser-balance-v0.32.2/Downloads/MayhemSurvivors-v0.32.2-beta8-source.zip) · [Update-TXT](https://github.com/Whiskymitschuss/Match3/raw/refs/heads/feature/bruiser-balance-v0.32.2/Downloads/UPDATE-v0.32.2-beta8.txt)
 
-50 Suiten/10260 Prüfungen, historische Traces33/87 und native Touch-Navigation53/0.
-AAB signiert und validiert. Kein physischer Android-Gerätetest oder Play-Console-Upload.
-Google Play Games bleibt ohne Projekt/IDs deaktiviert.
-
-[Downloadnachweis](Downloads/VERIFY-v0.32.1-beta7.txt) · [Draft-PR #19](https://github.com/Whiskymitschuss/Match3/pull/19).
+51 Suiten/10278 Prüfungen,Traces33/87,Python5/0. Signiert und validiert.
+Kontrollierter Grunt-Test zeigt den behobenen Erstschlag-Nachteil; echter Bruiser-
+Durchlauf auf Android bleibt offen. Kein Console-Upload. Spielstände bleiben erhalten.

@@ -1,9 +1,9 @@
-"""Package the complete runnable 0.32.1-beta7 project, excluding generated cache and old capture galleries."""
+"""Package the complete runnable 0.32.2-beta8 project, excluding generated cache and old capture galleries."""
 from pathlib import Path
 import argparse, zipfile
 p=argparse.ArgumentParser();p.add_argument('--out',type=Path);args=p.parse_args()
 root=Path(__file__).resolve().parents[1]
-out=args.out or root.parent/'Downloads/MayhemSurvivors-v0.32.1-beta7-source.zip'
+out=args.out or root.parent/'Downloads/MayhemSurvivors-v0.32.2-beta8-source.zip'
 out.parent.mkdir(parents=True,exist_ok=True)
 captures={'starter_hud','starter_boss','starter_wide','starter_tablet','starter_tutorial'}
 with zipfile.ZipFile(out,'w',zipfile.ZIP_DEFLATED,compresslevel=6) as z:

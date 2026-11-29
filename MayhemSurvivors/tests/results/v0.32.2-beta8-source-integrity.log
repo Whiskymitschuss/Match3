@@ -1,0 +1,3 @@
+PASS source ZIP CRC and fresh Godot import without script/resource errors
+PASS five fresh-project suites /302 checks, Python5/0
+PASS849 runtime/configuration files identical to signed export source snapshot

@@ -1,3 +1,26 @@
+# 0.32.2 Beta8 — Bruiser bekommt Raum und Rüstung
+
+Feedback: Sparky passt, Bruiser ist zu schwer. Bruisers Hammer sucht nun Ziele in
+145 statt100 Einheiten Entfernung. So muss er für den ersten Schlag nicht mehr
+innerhalb der105 Einheiten langen Grunt-Bisszone stehen. Bruiser startet außerdem
+mit3 Basisrüstung. Ein normaler8-Schaden-Treffer kostet damit5 HP; Mindestschaden1
+bleibt bestehen. HP120,Tempo180,Schaden24,Cooldown1 s und Nahkampfbonus10% unverändert.
+Die zusätzliche Reichweite gilt auch für die beiden Hammer-Entwicklungen.
+
+Sparky und sämtliche anderen14 Figuren sowie alle anderen Waffen sind gegenüber
+0.32.1 datenmäßig unverändert. Gegner,Wellen,HUD,Case-Chancen und Wirtschaft bleiben.
+Gespeicherte Runs behalten ihre gespeicherten Werte; die3 Basisrüstung gilt ab einem
+neuen Bruiser-Durchlauf. Keine Rüstungsstapelung bei Wellenwechsel oder Resume.
+
+51 Suiten/10278 Prüfungen, beide historischen Traces33/87 und Python5/0 bestanden.
+Kontrollierter Grunt-Annäherungstest: vorher8 HP-Verlust und erster Treffer nach
+1,283 s, nachher0 HP-Verlust und erster Treffer nach0,05 s. Beide besiegen denselben
+Gegner. Ein stehender Testpilot ist kein Nachweis für menschliche Schwierigkeit oder
+Android-FPS. Der komplette Bruiser-Run muss noch auf echtem Gerät gespielt werden.
+Signiertes Store-AABCode41 gebaut und validiert; kein Console-Upload.
+
+---
+
 # 0.32.1 Beta7 — Sparky-Start und offenes HUD
 
 Neue Spieler starten mit **Sparky und Blaster**; Bruiser/Hammer bleiben ebenfalls frei.
