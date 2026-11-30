@@ -1,0 +1,18 @@
+Anonymous complete public download verification — 2026-11-30T07:17:53.571562+00:00
+PASS MayhemSurvivors-v0.33.0-beta9-store.aab
+77965599 bytes
+SHA256 845830c2b118f4fce1e6e8eb72b0278fc491d80be89591ee3fe1d115745a0d49
+https://github.com/Whiskymitschuss/Match3/raw/refs/heads/feature/comic-art-direction-v0.33.0/Downloads/MayhemSurvivors-v0.33.0-beta9-store.aab
+PASS MayhemSurvivors-v0.33.0-beta9-source.zip
+70286594 bytes
+SHA256 fca5695c622fc384599b346a1b542258682121f440d28124967fe49e1c8b80d7
+https://github.com/Whiskymitschuss/Match3/raw/refs/heads/feature/comic-art-direction-v0.33.0/Downloads/MayhemSurvivors-v0.33.0-beta9-source.zip
+PASS UPDATE-v0.33.0-beta9.txt
+1371 bytes
+SHA256 b6678eb6b6d34a78367930667a4d57c3f6de341f185c712a025f1f506e880561
+https://github.com/Whiskymitschuss/Match3/raw/refs/heads/feature/comic-art-direction-v0.33.0/Downloads/UPDATE-v0.33.0-beta9.txt
+All three complete downloads match local bytes and published binary SHA256 values; no authentication.
+
+PASS preview art_menu.png /526504 bytes /SHA256 55b20721e38810acf5f36a25a379012a3000bfc72f90797a944796cc8d88a9f7
+PASS preview art_docks.png /303308 bytes /SHA256 34c623e7bdb17b1d13b612ac52df640563d82d345301e197b7251f3cac4fe001
+PASS preview art_combat.png /347160 bytes /SHA256 b91d49c1f71637ed99d2b475e587415f3ebec844f0e593c989a7d2ba9f221798

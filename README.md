@@ -11,3 +11,5 @@ Kampfwerte,Spielgefühl und lokale Spielstände bleiben unverändert.
 52 Suiten/10324 Prüfungen,Traces33/87,native Touch-Prüfungen167+74,Pythontests5/0.
 16 native Renderaufnahmen bewahren gemessene Simulationswerte. Signiertes AAB geprüft.
 Kein physischer Android-Gerätetest oder Console-Upload. Google Play Games deaktiviert.
+
+[Downloadnachweis](Downloads/VERIFY-v0.33.0-beta9.txt) · [Draft-PR #21](https://github.com/Whiskymitschuss/Match3/pull/21).

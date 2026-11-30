@@ -17,7 +17,11 @@ reduzierte Bewegung stoppt zusätzliche Bewegung. Bodentexturcache auf10 IDs beg
 Signiertes AABCode42 gebaut und validiert;alle12 importierten neuen Texturen und der
 neue Controller nachweislich im Bundle.877 Laufzeit-/Konfigurationsdateien gehasht.
 Frischer Quellimport fehlerfrei;385 zusätzliche Prüfungen und Python5/0,
-877 bytegleiche Laufzeitdateien. Aktuell: Downloads veröffentlichen/verifizieren.
+877 bytegleiche Laufzeitdateien. Veröffentlicht: feature/comic-art-direction-v0.33.0 /Draft-PR #21,kein Merge.
+AAB/ZIP/TXT sowie drei Preview-Bilder komplett anonym heruntergeladen;Bytezahlen
+und SHA256 stimmen überein. Nachweis: Downloads/VERIFY-v0.33.0-beta9.txt. Quell-ZIP
+enthält den geprüften Stand vor diesem Übergabevermerk. Nächster Schritt: visueller
+Android-SpieltestCode42 mit den drei Testern.
 Offen: echter Android-Gerätetest zu Kontrast,Neigung,Speicher und Framezeiten sowie
 künstlerisches Feedback. Keine Behauptung einer vollständig neu gezeichneten Crew.
 Google Play Games weiter deaktiviert,kein Console-Upload.
