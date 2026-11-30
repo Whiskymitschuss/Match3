@@ -6,7 +6,9 @@ com.rfworlds.mayhemsurvivors.studio;Store-Preset und reguläre Spielstände getr
 Anleitung und Einschränkungen:[VIDEO_STUDIO.md](VIDEO_STUDIO.md).
 54 Suiten/10.390 Prüfungen,Traces33/87,native Video-Bedienung44/0 und exportierter
 Ressourcen-Starttest bestanden. APK signiert und validiert;kein physischer Gerätetest.
-Veröffentlichung und Downloadprüfung folgen.
+Veröffentlicht:feature/video-studio-debug-v0.34.1 /Draft-PR #23.
+APK,Anleitung und zwei Vorschauen vollständig anonym heruntergeladen;Bytezahlen und
+SHA256 stimmen. Nachweis:Downloads/VERIFY-v0.34.1-video1.txt. Kein Merge/Console-Upload.
 
 ---
 
