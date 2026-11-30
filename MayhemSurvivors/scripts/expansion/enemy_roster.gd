@@ -1,4 +1,6 @@
 extends RefCounted
+const Cinematic=preload('res://scripts/bosses/cinematic_moves.gd')
+const BossRig=preload('res://scripts/bosses/attack_animation.gd')
 const R=preload('res://scripts/core/roster.gd')
 var game:Node2D
 var data:Dictionary
@@ -98,6 +100,7 @@ func lane(vertical:bool,position:float,warm:float,damage:float,owner:Dictionary=
 	if hazards.size()>=12:return
 	hazards.append({'shape':'lane','rect':Rect2(position-32,0,64,1600) if vertical else Rect2(0,position-32,2400,64),'warm':warm,'duration':.4,'age':0.0,'damage':damage,'owner':owner,'color':Color('#A4DDFF'),'status':''})
 func contains(h:Dictionary,at:Vector2) -> bool:
+	if h.shape=='cinematic':return Cinematic.contains(h,at)
 	if h.shape=='lane':return h.rect.grow(27).has_point(at)
 	if h.shape=='circle':return h.at.distance_to(at)<=h.radius+27
 	var offset:Vector2=at-h.at
@@ -106,19 +109,25 @@ func update(dt:float):
 	if game.state!=game.State.COMBAT:return
 	slow_time=maxf(0,slow_time-dt)
 	for i in range(hazards.size()-1,-1,-1):
-		var h=hazards[i];var before:float=h.age;h.age+=dt
-		if h.age>=h.warm and before<h.warm+h.duration and contains(h,game.player.position):
-			var hp:float=game.hp;game.hurt(h.damage)
+		var h=hazards[i]
+		if h.shape=='cinematic' and (not game.enemies.has(h.owner) or h.owner.hp<=0 or not game.enemy_roles.visible(h.owner.pos)):
+			hazards.remove_at(i);continue
+		var before:float=h.age;h.age+=dt
+		if h.age>=h.warm and before<h.warm+h.duration and not h.get('struck',false) and contains(h,game.player.position):
+			var hp:float=game.hp;var before_cooldown:float=game.hurt_clock;game.hurt(h.damage)
 			if game.state!=game.State.COMBAT:return
+			if h.shape=='cinematic' and (hp>game.hp or (before_cooldown<=0 and game.hurt_clock>0)):h.struck=true
 			if hp>game.hp and h.status=='slow':slow_time=1.5
 		if before<h.warm and h.age>=h.warm:game.sound('united_impact')
 		if h.age>=h.warm+h.duration:hazards.remove_at(i)
 func draw():
 	for h in hazards:
+		if h.shape=='cinematic':Cinematic.draw(game,h);continue
 		var color=Color('#FF6370') if h.age>=h.warm else Color('#FFD166')
 		if h.shape=='lane':game.draw_rect(h.rect,Color(color,.18));game.draw_rect(h.rect,color,false,3,true)
 		elif h.shape=='circle':game.draw_circle(h.at,h.radius,Color(color,.14));game.draw_arc(h.at,h.radius,0,TAU,48,color,3,true)
 		else:game.encounters.draw_ring(h.at,h.radius,18,h.angle,1.8,color,.23)
+		BossRig.ground(game,h)
 	for e in game.enemies:
 		if not data.has(e.kind) or e.get('u_stage','')!='windup':continue
 		game.draw_arc(e.pos,e.radius+12,0,TAU,24,Color('#FFD166'),3,true)

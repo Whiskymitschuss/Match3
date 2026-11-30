@@ -1,25 +1,36 @@
 extends RefCounted
 # Attack identities are gameplay patterns, not merely recoloured fan attacks.
+const Cinematic=preload('res://scripts/bosses/cinematic_moves.gd')
 const PAIRS={
- 'scrapyard':['scrap_magnets','scrap_shred'], 'reactor':['reactor_pylons','reactor_overload'],
- 'docks':['dock_anchors','dock_broadside'], 'foundry':['forge_fountains','forge_embers'],
- 'gardens':['garden_bloom','garden_seeds'], 'frost':['frost_eye','frost_shards'],
- 'storm':['storm_spiral','storm_rod'], 'crystal':['crystal_prism','crystal_mirrors'],
- 'carnival':['carnival_roulette','carnival_balloons'], 'void':['void_portals','void_eclipse']}
+	'scrapyard':['scrap_magnets','scrap_shred'], 'reactor':['reactor_pylons','reactor_overload'],
+	'docks':['dock_anchors','dock_broadside'], 'foundry':['forge_fountains','forge_embers'],
+	'gardens':['garden_bloom','garden_seeds'], 'frost':['frost_eye','frost_shards'],
+	'storm':['storm_spiral','storm_rod'], 'crystal':['crystal_prism','crystal_mirrors'],
+	'carnival':['carnival_roulette','carnival_balloons'], 'void':['void_portals','void_eclipse']}
 const NAMES={
- 'acid_lob':'SÄURENESTER / KREISE VERLASSEN','acid_spit':'DOPPELSPUCKER / ZWISCHEN DEN KUGELN',
- 'crusher_ram':'WALZENRAMME / SEITLICH AUSWEICHEN','crusher_quake':'TRÜMMERBEBEN / RINGÖFFNUNG',
- 'admiral_broadside':'KANONENBREITSEITE / LÜCKEN NUTZEN','admiral_mines':'SEEMINEN / MARKIERUNGEN VERLASSEN',
- 'scrap_magnets':'MAGNETFALLEN / MITTE FREIHALTEN','scrap_shred':'SCHROTTSCHERE / V-FÄCHER',
- 'reactor_pylons':'SPULENKÄFIG / IN DER MITTE BLEIBEN','reactor_overload':'REAKTORÜBERLAST / ZWISCHEN DEN SPEICHEN',
- 'dock_anchors':'ANKERFALL / KREISE VERLASSEN','dock_broadside':'DOPPELBREITSEITE / LÜCKEN NUTZEN',
- 'forge_fountains':'KREUZDAMPF / BAHNEN VERLASSEN','forge_embers':'SCHLACKENREGEN / SEITLICH LAUFEN',
- 'garden_bloom':'DORNENBLÜTE / BLÜTENBLÄTTER MEIDEN','garden_seeds':'SAMENSCHLEUDER / ZWEI VERSATZTE FÄCHER',
- 'frost_eye':'FROSTAUGE / GRÜNE RINGÖFFNUNG','frost_shards':'EISSPLITTER / DREI SPEERE',
- 'storm_spiral':'GEWITTERSPIRALE / IN BEWEGUNG BLEIBEN','storm_rod':'BLITZABLEITER / ZIELPUNKTE VERLASSEN',
- 'crystal_prism':'PRISMA / DREI GETRENNTE FÄCHER','crystal_mirrors':'SPIEGELFALL / ZWISCHEN DEN KRISTALLEN',
- 'carnival_roulette':'TODESSROULETTE / GROSSE LÜCKE SUCHEN','carnival_balloons':'KNALLBALLONS / KREISE VERLASSEN',
- 'void_portals':'DREI PORTALE / SPUR VERLASSEN','void_eclipse':'FINSTERNIS / GRÜNE RINGÖFFNUNG'}
+	'scrap_compactor':'MAGNETBACKEN / MITTELGASSE FREI',
+	'reactor_rotor':'SPULENROTOR / SPEICHEN MEIDEN',
+	'dock_surge':'STURMFLUT / SEITLICH AUS DER WELLE',
+	'forge_stomp':'SCHMIEDETAKT / EINSCHLÄGE VERLASSEN',
+	'garden_roots':'DORNENWUCHS / ZWISCHEN DEN RANKEN',
+	'frost_avalanche':'EISLAWINE / MITTELGASSE NUTZEN',
+	'storm_circuit':'BLITZKETTE / BAHN VERLASSEN',
+	'crystal_orbit':'PRISMENORBIT / KRISTALLKUGEL MEIDEN',
+	'carnival_fuse':'ZÜNDRAD / KNALLFELDER VERLASSEN',
+	'void_horizon':'EREIGNISHORIZONT / IM AUGE BLEIBEN',
+	'acid_lob':'SÄURENESTER / KREISE VERLASSEN','acid_spit':'DOPPELSPUCKER / ZWISCHEN DEN KUGELN',
+	'crusher_ram':'WALZENRAMME / SEITLICH AUSWEICHEN','crusher_quake':'TRÜMMERBEBEN / RINGÖFFNUNG',
+	'admiral_broadside':'KANONENBREITSEITE / LÜCKEN NUTZEN','admiral_mines':'SEEMINEN / MARKIERUNGEN VERLASSEN',
+	'scrap_magnets':'MAGNETFALLEN / MITTE FREIHALTEN','scrap_shred':'SCHROTTSCHERE / V-FÄCHER',
+	'reactor_pylons':'SPULENKÄFIG / IN DER MITTE BLEIBEN','reactor_overload':'REAKTORÜBERLAST / ZWISCHEN DEN SPEICHEN',
+	'dock_anchors':'ANKERFALL / KREISE VERLASSEN','dock_broadside':'DOPPELBREITSEITE / LÜCKEN NUTZEN',
+	'forge_fountains':'KREUZDAMPF / BAHNEN VERLASSEN','forge_embers':'SCHLACKENREGEN / SEITLICH LAUFEN',
+	'garden_bloom':'DORNENBLÜTE / BLÜTENBLÄTTER MEIDEN','garden_seeds':'SAMENSCHLEUDER / ZWEI VERSATZTE FÄCHER',
+	'frost_eye':'FROSTAUGE / GRÜNE RINGÖFFNUNG','frost_shards':'EISSPLITTER / DREI SPEERE',
+	'storm_spiral':'GEWITTERSPIRALE / IN BEWEGUNG BLEIBEN','storm_rod':'BLITZABLEITER / ZIELPUNKTE VERLASSEN',
+	'crystal_prism':'PRISMA / DREI GETRENNTE FÄCHER','crystal_mirrors':'SPIEGELFALL / ZWISCHEN DEN KRISTALLEN',
+	'carnival_roulette':'TODESSROULETTE / GROSSE LÜCKE SUCHEN','carnival_balloons':'KNALLBALLONS / KREISE VERLASSEN',
+	'void_portals':'DREI PORTALE / SPUR VERLASSEN','void_eclipse':'FINSTERNIS / GRÜNE RINGÖFFNUNG'}
 var game_ref:WeakRef
 var game:
 	get:return game_ref.get_ref()
@@ -29,9 +40,10 @@ func order() -> Array:
 	if slot==2:return ['acid_lob','acid_spit','acid_lob','acid_spit']
 	if slot==4:return ['crusher_ram','crusher_quake','crusher_ram','crusher_quake']
 	if slot==8:return ['admiral_broadside','admiral_mines','admiral_broadside','admiral_mines']
-	var p=PAIRS.get(game.arena_id,PAIRS.scrapyard);return [p[0],p[1],p[0],p[1]]
+	var p=PAIRS.get(game.arena_id,PAIRS.scrapyard);return [p[0],p[1],Cinematic.IDS.get(game.arena_id,'scrap_compactor'),p[1]]
 func owns(id:String) -> bool:return NAMES.has(id)
 func color(id:String) -> Color:
+	if id.begins_with('dock'):return Color('#46D8EE')
 	if id.begins_with('acid') or id.begins_with('garden'):return Color('#9AE852')
 	if id.begins_with('frost') or id.begins_with('crystal'):return Color('#8FE8FF')
 	if id.begins_with('forge') or id.begins_with('crusher'):return Color('#FF9F45')
@@ -39,8 +51,16 @@ func color(id:String) -> Color:
 	if id.begins_with('void') or id.begins_with('carnival'):return Color('#EB78F6')
 	return Color('#FFD166')
 func prepare(e:Dictionary,id:String) -> bool:
+	var first=game.united.enemies.hazards.size()
+	var ok=prepare_attack(e,id)
+	if ok:
+		e.boss_anim_start=game.run_time;e.boss_anim_release=-1.0;e.boss_anim_warm=game.united.bosses.clock;e.boss_anim_id=id
+		for i in range(first,game.united.enemies.hazards.size()):game.united.enemies.hazards[i].signature=id
+	return ok
+func prepare_attack(e:Dictionary,id:String) -> bool:
 	if not owns(id):return false
 	var b=game.united.bosses;b.clock=1.8;game.boss_warning=NAMES[id]
+	if Cinematic.owns(id):return Cinematic.prepare(game,e,id)
 	var at:Vector2=b.target;var c=color(id);var power:float=b.touch_damage(e)
 	if id=='forge_fountains':
 		b.clock=game.arena_mechanics.boss_zones(e,at);return true
@@ -97,7 +117,10 @@ func rays(id:String) -> Array:
 				result.append({'at':b.origin,'dir':Vector2.from_angle(angle+i*TAU/16+b.pattern*.17),'speed':215.0})
 	return result
 func release(e:Dictionary,id:String):
+	e.boss_anim_release=game.run_time
 	var b=game.united.bosses
+	if Cinematic.owns(id):
+		b.stage='channel';b.clock=1.8;game.vfx.event('power_burst',b.origin,color(id),120,Vector2.RIGHT,.45);game.camera_director.impulse(b.origin,.45);game.sound('boss_'+game.arena_id);return
 	if id=='crusher_ram':b.stage='dash';b.clock=2.5;return
 	if id=='storm_spiral':e.sig_left=5;e.sig_index=0;b.stage='salvo';b.clock=.01;return
 	for ray in rays(id):game.shoot(ray.at,ray.dir,b.touch_damage(e)*.7,true,ray.speed,3.8,'sig_'+id)

@@ -1,3 +1,18 @@
+# Boss-Update0.35.0 / Video-APK Code45
+
+Zehn Arena-Endbosse mit je drei unterschiedlichen Signaturen:20 erweiterte Muster und
+zehn neue,bewegte Spezialattacken. Ausholen,Körperbewegung,Auslösung,Nachbewegung,
+Phaseneffekte und zehn Original-Sound-Cues. HP/Belohnungs-/Waffendaten unverändert.
+Details und alle Bossmuster:[BOSS_UPDATE.md](BOSS_UPDATE.md).
+
+55 Suiten/10.614 Prüfungen;Boss-Animation224/0;Traces33/87;Python5/0.
+30 native Angriffsrenders plus160 Eck-/Motion-Frames und tatsächlicher exportierter
+Ressourcen-Starttest bestanden. Video-APK gebaut und signiert;physischer Gerätetest offen.
+Store-Preset Code45 vorbereitet,kein neues Store-AAB gebaut/hochgeladen.
+Veröffentlichung/Downloadprüfung läuft.
+
+---
+
 # Separate Video-Debug-App 0.34.1-video1
 
 Installierbare APK mit allen Freischaltungen,Regie-Menü,Zeitlupe,Kamera/HUD-Steuerung,

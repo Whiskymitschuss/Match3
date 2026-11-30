@@ -1,0 +1,2 @@
+{'bytes': 85850596, 'sha256': 'cebd8d59170759b4690f8de5df9d37e3be6f834c6afcbba3659f6b4a682f928e'}
+PASS signature,debuggable,isolated package,ARM64,permissions,16KiB alignment,custom feature,compiled director,ZIP CRC,no profiles/keys/tests

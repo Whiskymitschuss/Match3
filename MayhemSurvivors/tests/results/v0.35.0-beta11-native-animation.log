@@ -1,0 +1,36 @@
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:364)
+OpenGL API 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 19.1.7, 256 bits)
+
+PASS native animated ultimate scrapyard
+PASS native animated ultimate reactor
+PASS native animated ultimate docks
+PASS native animated ultimate foundry
+PASS native animated ultimate gardens
+PASS native animated ultimate frost
+PASS native animated ultimate storm
+PASS native animated ultimate crystal
+PASS native animated ultimate carnival
+PASS native animated ultimate void
+PASS native signature animation scrapyard 0
+PASS native signature animation scrapyard 1
+PASS native signature animation reactor 0
+PASS native signature animation reactor 1
+PASS native signature animation docks 0
+PASS native signature animation docks 1
+PASS native signature animation foundry 0
+PASS native signature animation foundry 1
+PASS native signature animation gardens 0
+PASS native signature animation gardens 1
+PASS native signature animation frost 0
+PASS native signature animation frost 1
+PASS native signature animation storm 0
+PASS native signature animation storm 1
+PASS native signature animation crystal 0
+PASS native signature animation crystal 1
+PASS native signature animation carnival 0
+PASS native signature animation carnival 1
+PASS native signature animation void 0
+PASS native signature animation void 1
+BOSS ANIMATION CAPTURE RESULT:30 moves rendered;1200 preview frames

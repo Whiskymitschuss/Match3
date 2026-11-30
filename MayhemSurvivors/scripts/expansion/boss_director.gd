@@ -36,11 +36,11 @@ func update(dt:float):
 	var e=actor()
 	if e.is_empty():return
 	var next=3 if e.hp/e.max_hp<=.35 else (2 if e.hp/e.max_hp<=.7 else 1)
-	if next>tier and stage not in ['windup','dash','salvo']:
+	if next>tier and stage not in ['windup','dash','salvo','channel']:
 		game.vfx.event('power_burst',e.pos,Color('#FF9F1C'),e.radius*2.2,Vector2.RIGHT,.6)
 		tier=next;stage='phase';clock=float(ladder.cadence.phase_pause);game.sound('united_rage');game.encounters.warn('%s / PHASE %d' % [e.boss_name,tier]);return
 	if float(e.get('steel_stun',0))>0:return
-	if stage in ['windup','dash','salvo'] and (not game.enemy_roles.visible(e.pos) or (stage=='windup' and e.pos.distance_to(origin)>8)):
+	if stage in ['windup','dash','salvo','channel'] and (not game.enemy_roles.visible(e.pos) or (stage=='windup' and e.pos.distance_to(origin)>8)):
 		game.united.enemies.removed(e);stage='recovery';clock=2;return
 	clock=maxf(0,clock-dt)
 	if clock>0:return
@@ -70,7 +70,7 @@ func update(dt:float):
 		else:stage='recovery';clock=float(ladder.cadence.recovery[tier-1]);game.boss_warning=''
 	else:stage='recovery';clock=float(ladder.cadence.recovery[tier-1])
 func velocity(e:Dictionary,normal:Vector2,dt:float) -> Vector2:
-	if stage in ['windup','phase','salvo']:return Vector2.ZERO
+	if stage in ['windup','phase','salvo','channel']:return Vector2.ZERO
 	if stage=='dash':return e.pos.direction_to(target)*minf(470,e.pos.distance_to(target)/maxf(.0001,dt))
 	return normal*(1.3 if tier==3 else 1.0)
 func after_move(e:Dictionary,before:Vector2,after:Vector2):
@@ -98,6 +98,7 @@ func draw():
 func hint() -> String:
 	if stage=='phase':return 'PHASENWECHSEL / %.1f s' % maxf(0,clock)
 	if stage=='windup':return boss_instruction()+' / %.1f s' % maxf(0,clock)
+	if stage=='channel':return boss_instruction()
 	if stage=='salvo':return 'GEWITTERSPIRALE / IN BEWEGUNG BLEIBEN'
 	if stage=='dash':return 'ANSTURM / STURMSPUR VERLASSEN'
 	if stage=='recovery':return 'ERHOLUNG / DEIN ANGRIFFSFENSTER %.1f s' % maxf(0,clock)
@@ -116,7 +117,10 @@ func intro():
 	var actual=game.rules.scale_stats(game.WaveBalance.stats(d,game.rules.current_wave(),game.wave_number,true),true)
 	game.label_at('%d HP / %.0f Kontaktschaden' % [roundi(actual.hp),actual.damage],Vector2(825,380),26,game.TEAL)
 	var moves=signatures.order() if slot()!=6 else []
-	if not moves.is_empty():game.label_at(signatures.NAMES[moves[0]]+'\n'+signatures.NAMES[moves[1]],Vector2(825,745),23,game.TEAL)
+	var names=[]
+	for move in moves:
+		if not names.has(signatures.NAMES[move]):names.append(signatures.NAMES[move])
+	if not names.is_empty():game.label_at('\n'.join(names),Vector2(825,745),23,game.TEAL)
 	game.label_at('WELLE %d / %.0f SEKUNDEN LIMIT\n\nGelb: Angriff wird vorbereitet.\nGrüne Ringöffnung: sicherer Durchgang.\n\nPhasen bei 70 %% und %d %% Leben.\nEin Sieg führt zum %s.' % [slot(),d.duration,40 if slot()==6 else 35,'Arenenabschluss' if slot()==10 else 'Shop'],Vector2(825,440),30)
 	game.button('KAMPF STARTEN',Vector2(825,930),Vector2(920,100),func():game.queue_ui_action(game.begin_wave),Color('#8A432E'))
 

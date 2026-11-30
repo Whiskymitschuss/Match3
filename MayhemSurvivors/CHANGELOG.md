@@ -1,3 +1,13 @@
+# 0.35.0 — animierte Arena-Endbosse
+
+- Drei individuelle Signaturen pro Arena-Endboss,insgesamt30.
+- Zehn neue bewegte Spezialattacken mit gemeinsamer Treffer-/Rendergeometrie.
+- Eigene Aushol- und Nachbewegungen,Emitter,Phasen- und Bodenanimationen.
+- Zehn originale Boss-Sound-Cues.
+- Neue Attacken mit Einmal-Trefferschutz,Owner-Cleanup und Checkpoint-Fortsetzung.
+- Boss bleibt beim Kanalisieren neben Adds verankert.
+- Freigeschaltete Video-Studio-APK aufCode45 aktualisiert.
+
 # 0.34.1 Video Studio (separate Debug-App)
 
 - Alle15 Kämpfer,10 Arenen,Ausrüstung und kosmetischen Varianten freigeschaltet.
