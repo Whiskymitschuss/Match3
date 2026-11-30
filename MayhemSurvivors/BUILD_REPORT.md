@@ -1,3 +1,20 @@
+APK:85854971 Bytes /SHA256 cfc7824374c5b81a6aa566ac3de4880dbe8bfb1391c74b73ec440f49ff787061
+
+# Animierte Arenen0.36.0 / Video-APK Code46
+
+Zehn eigene Hintergrundanimationen mit Rotoren,Wasser,Energie,Hitze,Pflanzen,Eis,
+Schatten und Kirmeslichtern. Eigene Ebene unter dem Kampf;HUD und Trefferflächen bleiben
+unverändert. MEDIUM/HIGH animiert,LOW/reduzierte Bewegung statisch. Pause,Shop und
+Levelwahl frieren die Kulisse ein. Details:[LIVING_ARENAS.md](LIVING_ARENAS.md).
+
+56 Suiten/10.749 Prüfungen,71 native Pixelprüfungen,Traces33/87 und Python5/0 bestanden.
+Alle zehn Arenen zusätzlich aus den tatsächlichen APK-Ressourcen animiert gerendert.
+Signiertes Video-APK gebaut;physischer Android-GPU-/FPS-Test bleibt offen.
+Store-Preset Code46 vorbereitet,kein neues Store-AAB gebaut/hochgeladen.
+Veröffentlichung/Downloadprüfung läuft.
+
+---
+
 APK:85850596 Bytes /SHA256 cebd8d59170759b4690f8de5df9d37e3be6f834c6afcbba3659f6b4a682f928e
 
 # Boss-Update0.35.0 / Video-APK Code45

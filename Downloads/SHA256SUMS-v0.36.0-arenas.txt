@@ -1,0 +1,3 @@
+a970d56468f5b42b5f5bf6e805f8d1866aaa58650b0e2fcaeb7aba87f6457607  MayhemSurvivors-v0.36.0-arenas-INFO.txt
+cfc7824374c5b81a6aa566ac3de4880dbe8bfb1391c74b73ec440f49ff787061  MayhemSurvivors-v0.36.0-arenas-video-debug.apk
+cc20fa93bb74d2c193fd5913b3fdfe6c56119ffc7c651dd01a9311d9706865a7  MayhemSurvivors-v0.36.0-living-arenas.mp4

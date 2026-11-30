@@ -36,8 +36,9 @@ static func dimensions(radius: float, kind: String = 'grunt') -> Vector2:
 	var width=radius*(2.9 if PACK_IDS.has(kind) else (3.4 if kind in ['ravox','breaker_axel'] else (2.2 if kind in ['grunt','runner'] else 2.6)))
 	return Vector2(width,width*source.y/source.x)
 func draw_arena():
+	if game.arena_backdrop:game.arena_backdrop.refresh()
 	if game.united and game.united.enabled:
-		game.draw_texture_rect(game.Arenas.texture(game.arena_id),Rect2(-300,-200,3000,2000),false)
+		if not game.arena_backdrop:game.draw_texture_rect(game.Arenas.texture(game.arena_id),Rect2(-300,-200,3000,2000),false)
 		preload('res://scripts/presentation/art_direction.gd').draw_ambient(game)
 		return
 	game.draw_texture_rect(DOCKS if game.arena_id=='docks' else (FOUNDRY if game.arena_id=='foundry' else (REACTOR_FLOOR if game.is_reactor() else FLOOR)),Rect2(0,0,2400,1600),false)

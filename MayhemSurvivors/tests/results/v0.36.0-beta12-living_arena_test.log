@@ -1,0 +1,138 @@
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+PASS Shader belongs only to background layer,below combat
+PASS Shared original painted texture scrapyard
+PASS Distinct arena recipe and deterministic run clock scrapyard
+PASS HIGH activates one bounded material scrapyard
+PASS MEDIUM keeps localized animation with lower reflection intensity scrapyard
+PASS LOW bypasses shader entirely scrapyard
+PASS Reduced motion restores original static illustration scrapyard
+PASS Preference switch reuses material and correct time scrapyard
+PASS Animation refresh preserves RNG,HP,timer,position,actors and economy scrapyard
+PASS Frozen environment clock in 7 scrapyard
+PASS Frozen environment clock in 5 scrapyard
+PASS Frozen environment clock in 6 scrapyard
+PASS Rotor source footprint stays inside its artwork scrapyard
+PASS Rotor source footprint stays inside its artwork scrapyard
+PASS Shared original painted texture reactor
+PASS Distinct arena recipe and deterministic run clock reactor
+PASS HIGH activates one bounded material reactor
+PASS MEDIUM keeps localized animation with lower reflection intensity reactor
+PASS LOW bypasses shader entirely reactor
+PASS Reduced motion restores original static illustration reactor
+PASS Preference switch reuses material and correct time reactor
+PASS Animation refresh preserves RNG,HP,timer,position,actors and economy reactor
+PASS Frozen environment clock in 7 reactor
+PASS Frozen environment clock in 5 reactor
+PASS Frozen environment clock in 6 reactor
+PASS Rotor source footprint stays inside its artwork reactor
+PASS Rotor source footprint stays inside its artwork reactor
+PASS Shared original painted texture docks
+PASS Distinct arena recipe and deterministic run clock docks
+PASS HIGH activates one bounded material docks
+PASS MEDIUM keeps localized animation with lower reflection intensity docks
+PASS LOW bypasses shader entirely docks
+PASS Reduced motion restores original static illustration docks
+PASS Preference switch reuses material and correct time docks
+PASS Animation refresh preserves RNG,HP,timer,position,actors and economy docks
+PASS Frozen environment clock in 7 docks
+PASS Frozen environment clock in 5 docks
+PASS Frozen environment clock in 6 docks
+PASS Rotor source footprint stays inside its artwork docks
+PASS Rotor source footprint stays inside its artwork docks
+PASS Shared original painted texture foundry
+PASS Distinct arena recipe and deterministic run clock foundry
+PASS HIGH activates one bounded material foundry
+PASS MEDIUM keeps localized animation with lower reflection intensity foundry
+PASS LOW bypasses shader entirely foundry
+PASS Reduced motion restores original static illustration foundry
+PASS Preference switch reuses material and correct time foundry
+PASS Animation refresh preserves RNG,HP,timer,position,actors and economy foundry
+PASS Frozen environment clock in 7 foundry
+PASS Frozen environment clock in 5 foundry
+PASS Frozen environment clock in 6 foundry
+PASS Rotor source footprint stays inside its artwork foundry
+PASS Rotor source footprint stays inside its artwork foundry
+PASS Shared original painted texture gardens
+PASS Distinct arena recipe and deterministic run clock gardens
+PASS HIGH activates one bounded material gardens
+PASS MEDIUM keeps localized animation with lower reflection intensity gardens
+PASS LOW bypasses shader entirely gardens
+PASS Reduced motion restores original static illustration gardens
+PASS Preference switch reuses material and correct time gardens
+PASS Animation refresh preserves RNG,HP,timer,position,actors and economy gardens
+PASS Frozen environment clock in 7 gardens
+PASS Frozen environment clock in 5 gardens
+PASS Frozen environment clock in 6 gardens
+PASS Rotor source footprint stays inside its artwork gardens
+PASS Rotor source footprint stays inside its artwork gardens
+PASS Shared original painted texture frost
+PASS Distinct arena recipe and deterministic run clock frost
+PASS HIGH activates one bounded material frost
+PASS MEDIUM keeps localized animation with lower reflection intensity frost
+PASS LOW bypasses shader entirely frost
+PASS Reduced motion restores original static illustration frost
+PASS Preference switch reuses material and correct time frost
+PASS Animation refresh preserves RNG,HP,timer,position,actors and economy frost
+PASS Frozen environment clock in 7 frost
+PASS Frozen environment clock in 5 frost
+PASS Frozen environment clock in 6 frost
+PASS Rotor source footprint stays inside its artwork frost
+PASS Rotor source footprint stays inside its artwork frost
+PASS Shared original painted texture storm
+PASS Distinct arena recipe and deterministic run clock storm
+PASS HIGH activates one bounded material storm
+PASS MEDIUM keeps localized animation with lower reflection intensity storm
+PASS LOW bypasses shader entirely storm
+PASS Reduced motion restores original static illustration storm
+PASS Preference switch reuses material and correct time storm
+PASS Animation refresh preserves RNG,HP,timer,position,actors and economy storm
+PASS Frozen environment clock in 7 storm
+PASS Frozen environment clock in 5 storm
+PASS Frozen environment clock in 6 storm
+PASS Rotor source footprint stays inside its artwork storm
+PASS Rotor source footprint stays inside its artwork storm
+PASS Shared original painted texture crystal
+PASS Distinct arena recipe and deterministic run clock crystal
+PASS HIGH activates one bounded material crystal
+PASS MEDIUM keeps localized animation with lower reflection intensity crystal
+PASS LOW bypasses shader entirely crystal
+PASS Reduced motion restores original static illustration crystal
+PASS Preference switch reuses material and correct time crystal
+PASS Animation refresh preserves RNG,HP,timer,position,actors and economy crystal
+PASS Frozen environment clock in 7 crystal
+PASS Frozen environment clock in 5 crystal
+PASS Frozen environment clock in 6 crystal
+PASS Rotor source footprint stays inside its artwork crystal
+PASS Rotor source footprint stays inside its artwork crystal
+PASS Shared original painted texture carnival
+PASS Distinct arena recipe and deterministic run clock carnival
+PASS HIGH activates one bounded material carnival
+PASS MEDIUM keeps localized animation with lower reflection intensity carnival
+PASS LOW bypasses shader entirely carnival
+PASS Reduced motion restores original static illustration carnival
+PASS Preference switch reuses material and correct time carnival
+PASS Animation refresh preserves RNG,HP,timer,position,actors and economy carnival
+PASS Frozen environment clock in 7 carnival
+PASS Frozen environment clock in 5 carnival
+PASS Frozen environment clock in 6 carnival
+PASS Rotor source footprint stays inside its artwork carnival
+PASS Rotor source footprint stays inside its artwork carnival
+PASS Shared original painted texture void
+PASS Distinct arena recipe and deterministic run clock void
+PASS HIGH activates one bounded material void
+PASS MEDIUM keeps localized animation with lower reflection intensity void
+PASS LOW bypasses shader entirely void
+PASS Reduced motion restores original static illustration void
+PASS Preference switch reuses material and correct time void
+PASS Animation refresh preserves RNG,HP,timer,position,actors and economy void
+PASS Frozen environment clock in 7 void
+PASS Frozen environment clock in 5 void
+PASS Frozen environment clock in 6 void
+PASS Rotor source footprint stays inside its artwork void
+PASS Rotor source footprint stays inside its artwork void
+PASS Historical render path hides the modern animated layer
+PASS File save/resume restores arena motion phase from existing run clock
+PASS Unknown id uses bounded fallback
+PASS Main menu avoids a hidden full-screen shader pass
+LIVING ARENA RESULT 135 passed, 0 failed

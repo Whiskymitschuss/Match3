@@ -1,3 +1,18 @@
+# Animierte Arenen0.36.0 / Video-APK Code46
+
+Zehn eigene Hintergrundanimationen mit Rotoren,Wasser,Energie,Hitze,Pflanzen,Eis,
+Schatten und Kirmeslichtern. Eigene Ebene unter dem Kampf;HUD und Trefferflächen bleiben
+unverändert. MEDIUM/HIGH animiert,LOW/reduzierte Bewegung statisch. Pause,Shop und
+Levelwahl frieren die Kulisse ein. Details:[LIVING_ARENAS.md](LIVING_ARENAS.md).
+
+56 Suiten/10.749 Prüfungen,71 native Pixelprüfungen,Traces33/87 und Python5/0 bestanden.
+Alle zehn Arenen zusätzlich aus den tatsächlichen APK-Ressourcen animiert gerendert.
+Signiertes Video-APK gebaut;physischer Android-GPU-/FPS-Test bleibt offen.
+Store-Preset Code46 vorbereitet,kein neues Store-AAB gebaut/hochgeladen.
+Veröffentlichung/Downloadprüfung läuft.
+
+---
+
 # Boss-Update0.35.0 / Video-APK Code45
 
 Zehn Arena-Endbosse mit je drei unterschiedlichen Signaturen:20 erweiterte Muster und
