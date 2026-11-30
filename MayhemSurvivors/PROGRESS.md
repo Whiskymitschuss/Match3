@@ -1,3 +1,20 @@
+Übergabe Video-Studio abgeschlossen. Nächster Schritt:APK auf dem Android-Handy installieren,
+Regie-Menü und Drei-Finger-Rückkehr prüfen und mit dem Handy-Bildschirmrekorder aufnehmen.
+
+# Separate Video-Debug-App 0.34.1-video1
+
+Installierbare APK mit allen Freischaltungen,Regie-Menü,Zeitlupe,Kamera/HUD-Steuerung,
+Waffen-/Outfit-/Zauberauswahl und gezielten Gegnern/Beute. Eigener Android-Paketname
+com.rfworlds.mayhemsurvivors.studio;Store-Preset und reguläre Spielstände getrennt.
+Anleitung und Einschränkungen:[VIDEO_STUDIO.md](VIDEO_STUDIO.md).
+54 Suiten/10.390 Prüfungen,Traces33/87,native Video-Bedienung44/0 und exportierter
+Ressourcen-Starttest bestanden. APK signiert und validiert;kein physischer Gerätetest.
+Veröffentlicht:feature/video-studio-debug-v0.34.1 /Draft-PR #23.
+APK,Anleitung und zwei Vorschauen vollständig anonym heruntergeladen;Bytezahlen und
+SHA256 stimmen. Nachweis:Downloads/VERIFY-v0.34.1-video1.txt. Kein Merge/Console-Upload.
+
+---
+
 Übergabe abgeschlossen: AAB/ZIP/TXT und drei Spielvorschauen vollständig anonym von
 GitHub heruntergeladen;Bytezahlen und SHA256 stimmen mit den lokalen Artefakten überein.
 Nachweis:Downloads/VERIFY-v0.34.0-beta10.txt. Draft-PR #22,kein Merge/Console-Upload.

@@ -1,3 +1,11 @@
+# 0.34.1 Video Studio (separate Debug-App)
+
+- Alle15 Kämpfer,10 Arenen,Ausrüstung und kosmetischen Varianten freigeschaltet.
+- Aufnahme-Regie mit freien Builds,Wellen,Boss-HP,gezielten Spawns und Beute.
+- Unverwundbarkeit,Timerstopp,Zeitlupe,Zoom und saubere Aufnahme ohne HUD/Regieknopf.
+- Drei-Finger-Rückkehr und weiterhin aktiver Touch-Joystick.
+- Eigenes Android-Paket;Debug-only-Feature;reguläres Google-Play-Preset bleibtCode43.
+
 # 0.34.0 Beta10
 
 - Zehn neue illustrierte Arenen mit Maschinen,Materialtiefe und erweitertem Außenbereich.

@@ -1,3 +1,17 @@
+# Separate Video-Debug-App 0.34.1-video1
+
+Installierbare APK mit allen Freischaltungen,Regie-Menü,Zeitlupe,Kamera/HUD-Steuerung,
+Waffen-/Outfit-/Zauberauswahl und gezielten Gegnern/Beute. Eigener Android-Paketname
+com.rfworlds.mayhemsurvivors.studio;Store-Preset und reguläre Spielstände getrennt.
+Anleitung und Einschränkungen:[VIDEO_STUDIO.md](VIDEO_STUDIO.md).
+54 Suiten/10.390 Prüfungen,Traces33/87,native Video-Bedienung44/0 und exportierter
+Ressourcen-Starttest bestanden. APK signiert und validiert;kein physischer Gerätetest.
+Veröffentlicht:feature/video-studio-debug-v0.34.1 /Draft-PR #23.
+APK,Anleitung und zwei Vorschauen vollständig anonym heruntergeladen;Bytezahlen und
+SHA256 stimmen. Nachweis:Downloads/VERIFY-v0.34.1-video1.txt. Kein Merge/Console-Upload.
+
+---
+
 Frischer Quellimport zusätzlich geprüft:262 Godot-Prüfungen und5 Python-Tests bestanden.
 Alle900 Laufzeit-/Konfigurationsdateien stimmen mit den Eingaben des signierten Builds
 und dem Quell-ZIP bytegenau überein. Nachweis:*source-parity.log.

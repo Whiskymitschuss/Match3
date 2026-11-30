@@ -1,0 +1,18 @@
+Anonymous complete public download verification — 2026-11-30T09:52:02.678042+00:00
+PASS MayhemSurvivors-v0.34.1-video-ANLEITUNG.txt
+3695 bytes
+SHA256 87a5137401ae6fdbfbb8840831aa69f2b659bcf43d23453631ff97c9ab854883
+https://github.com/Whiskymitschuss/Match3/raw/refs/heads/feature/video-studio-debug-v0.34.1/Downloads/MayhemSurvivors-v0.34.1-video-ANLEITUNG.txt
+PASS MayhemSurvivors-v0.34.1-video-clean.png
+1669450 bytes
+SHA256 1a4e2ee7ca42d344377f234f63db1cb1b7395a713a6362bcfc3116b5ccce4f2f
+https://github.com/Whiskymitschuss/Match3/raw/refs/heads/feature/video-studio-debug-v0.34.1/Downloads/MayhemSurvivors-v0.34.1-video-clean.png
+PASS MayhemSurvivors-v0.34.1-video-debug.apk
+85770284 bytes
+SHA256 795d829a11ff8f62cec3e858c5405132c89e35470c2cede113fa9b6c52058324
+https://github.com/Whiskymitschuss/Match3/raw/refs/heads/feature/video-studio-debug-v0.34.1/Downloads/MayhemSurvivors-v0.34.1-video-debug.apk
+PASS MayhemSurvivors-v0.34.1-video-settings.png
+190866 bytes
+SHA256 b2c0c06d7c638da1213b3ea5924b2dea31546aaf7b990d4cbc05d5aafd08fcc7
+https://github.com/Whiskymitschuss/Match3/raw/refs/heads/feature/video-studio-debug-v0.34.1/Downloads/MayhemSurvivors-v0.34.1-video-settings.png
+All four complete downloads match local bytes and published binary SHA256 values; no authentication.

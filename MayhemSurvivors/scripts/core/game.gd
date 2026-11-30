@@ -74,6 +74,7 @@ var selected = 1
 var player: CharacterBody2D
 var camera: Camera2D
 var camera_director
+var video_studio
 var ui: CanvasLayer
 var panel: Control
 var ui_root: Control
@@ -188,6 +189,7 @@ func change_state(next: int):
 	if audio_director:audio_director.state_changed(next)
 
 func _ready():
+	video_studio=preload('res://scripts/presentation/video_studio.gd').new(self)
 	run_session=preload('res://scripts/progression/run_session.gd').new(self)
 	profile_transfer=preload('res://scripts/ui/profile_transfer.gd').new(self)
 	touch_editor=preload('res://scripts/ui/touch_layout_editor.gd').new(self)
@@ -338,6 +340,7 @@ func apply_profile(data:Dictionary):
 	if touch_editor:touch_editor.dispose()
 	if profile_transfer:profile_transfer.cancel_dialog()
 	saved=data
+	if video_studio:video_studio.unlock()
 	var choice=saved.get('selection',{})
 	selected=maxi(0,Collection.HEROES.find(choice.get('character','sparky')))
 	if not saved.collection.heroes.has(characters[selected].id):selected=1
@@ -449,6 +452,7 @@ func _apply_ui_action(revision:int,action:Callable):
 	if revision==ui_revision and action.is_valid():action.call()
 
 func main_menu():
+	if video_studio:video_studio.exit_scene()
 	if practice and practice.active:practice.leave();return
 	if run_session and not run_session.suspend():return
 	if tutorial and tutorial.active:tutorial.stop(false);return
@@ -457,6 +461,7 @@ func main_menu():
 	player.position = Vector2(1200,800)
 	if camera_director:camera_director.reset()
 	UISkin.menu(self)
+	video_studio.menu_entry()
 
 func play():
 	if saved.games>0 or saved.settings.get('onboarding_seen',false) or saved.settings.tutorial_complete:character_select();return
@@ -764,6 +769,7 @@ func make_hud():
 	ability_button.modulate.a=touch_geometry().opacity
 	if is_instance_valid(spell_button):spell_button.modulate.a=touch_geometry().opacity
 	refresh_hud()
+	if video_studio:video_studio.ensure_controls()
 
 func refresh_hud():
 	if not is_instance_valid(hud): return
@@ -778,6 +784,7 @@ func refresh_hud():
 			break
 
 func _input(event):
+	if video_studio and video_studio.input(event):get_viewport().set_input_as_handled();return
 	if touch_editor and touch_editor.input(event):get_viewport().set_input_as_handled();return
 	if selection_swipe.handle(event):get_viewport().set_input_as_handled();return
 	if equipped_spell and equipped_spell.input(event):get_viewport().set_input_as_handled();return
@@ -862,6 +869,7 @@ func confirm_exit():
 		else:confirm_exit()))
 
 func pause_game():
+	if video_studio and video_studio.enabled:Engine.time_scale=1.0;ui_root.visible=true
 	if state != State.COMBAT: return
 	change_state(State.PAUSED)
 	if run_session.enabled():save_game()
@@ -889,6 +897,7 @@ func confirm_leave():
 
 func _physics_process(delta):
 	if camera_director:camera_director.tick(delta)
+	if video_studio:video_studio.tick()
 	if run_session:run_session.tick(delta)
 	if play_games:play_games.tick()
 	animation_clock += delta
@@ -912,7 +921,7 @@ func _physics_process(delta):
 	if state!=State.COMBAT:return
 	run_time += delta
 	recap.tick(delta)
-	remaining = maxf(0,remaining-delta)
+	remaining = maxf(0,remaining-(0.0 if video_studio.active and video_studio.freeze_timer else delta))
 	hurt_clock -= delta
 	if absf(move_input.x)>.08: facing = -1.0 if move_input.x<0 else 1.0
 	breaker.tick_player(delta)
@@ -920,7 +929,7 @@ func _physics_process(delta):
 	if state != State.COMBAT:return
 	orbit_angle += delta*3.5
 	spawn_clock -= delta
-	if spawn_clock <= 0:
+	if spawn_clock <= 0 and not (video_studio.active and not video_studio.auto_spawns):
 		var current_wave=rules.current_wave()
 		spawn_clock+=float(current_wave.interval)
 		spawn_cycle+=1
@@ -954,7 +963,7 @@ func _physics_process(delta):
 		effects[i].life -= delta
 		if effects[i].life <= 0: effects.remove_at(i)
 	if state != State.COMBAT: return
-	if level<999 and xp >= required_xp() and not (practice and practice.active): level_up(); return
+	if level<999 and xp >= required_xp() and not (practice and practice.active) and not (video_studio.active and video_studio.hold_level): level_up(); return
 	if remaining <= 0:
 		if rules.boss_wave(): finish(false)
 		else:
@@ -1081,6 +1090,7 @@ func update_enemies(dt: float):
 		if state!=State.COMBAT:return
 
 func hurt(amount: float):
+	if video_studio and video_studio.active and video_studio.invincible:return
 	if tutorial and tutorial.active:return
 	if state != State.COMBAT or hurt_clock>0 or hero_ability.invulnerable() or equipped_spell.invulnerability>0 or united.heroes.invulnerability>0: return
 	var received=maxf(1,amount-armor)*steelfist.damage_factor()
@@ -1105,6 +1115,7 @@ func nearest(pos: Vector2, reach: float):
 	return target
 
 func update_weapons(dt: float):
+	if video_studio and video_studio.active and not video_studio.auto_fire:return
 	weapon_manager.update(dt*united.heroes.rate())
 
 func shoot(pos: Vector2, direction: Vector2, power: float, hostile: bool, velocity: float, life: float, weapon_id: String = 'blaster'):

@@ -15,7 +15,7 @@ var worker_owner=''
 var worker_run=''
 var worker_copy_us=0
 func _init(g:Node):game_ref=weakref(g)
-func enabled() -> bool:return not game.test_mode or test_enabled
+func enabled() -> bool:return (not game.test_mode or test_enabled) and not (game.video_studio and game.video_studio.enabled)
 func active() -> bool:return live and game.run_mode in ['campaign','endless'] and not game.result_recorded and game.state in [game.State.COMBAT,game.State.PAUSED,game.State.LEVEL_UP,game.State.SHOP,game.State.WAVE_PREPARATION]
 func pending() -> bool:return game.saved.get('active_run') is Dictionary and not game.saved.active_run.is_empty()
 func begin():

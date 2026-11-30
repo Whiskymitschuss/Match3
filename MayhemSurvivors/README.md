@@ -1,3 +1,19 @@
+[Video-Debug-APK direkt herunterladen](https://github.com/Whiskymitschuss/Match3/raw/refs/heads/feature/video-studio-debug-v0.34.1/Downloads/MayhemSurvivors-v0.34.1-video-debug.apk). Anleitung:[VIDEO_STUDIO.md](VIDEO_STUDIO.md).
+
+# Separate Video-Debug-App 0.34.1-video1
+
+Installierbare APK mit allen Freischaltungen,Regie-Menü,Zeitlupe,Kamera/HUD-Steuerung,
+Waffen-/Outfit-/Zauberauswahl und gezielten Gegnern/Beute. Eigener Android-Paketname
+com.rfworlds.mayhemsurvivors.studio;Store-Preset und reguläre Spielstände getrennt.
+Anleitung und Einschränkungen:[VIDEO_STUDIO.md](VIDEO_STUDIO.md).
+54 Suiten/10.390 Prüfungen,Traces33/87,native Video-Bedienung44/0 und exportierter
+Ressourcen-Starttest bestanden. APK signiert und validiert;kein physischer Gerätetest.
+Veröffentlicht:feature/video-studio-debug-v0.34.1 /Draft-PR #23.
+APK,Anleitung und zwei Vorschauen vollständig anonym heruntergeladen;Bytezahlen und
+SHA256 stimmen. Nachweis:Downloads/VERIFY-v0.34.1-video1.txt. Kein Merge/Console-Upload.
+
+---
+
 Aktueller Download: [Store-AAB Code43](https://github.com/Whiskymitschuss/Match3/raw/refs/heads/feature/beast-arenas-camera-v0.34.0/Downloads/MayhemSurvivors-v0.34.0-beta10-store.aab).
 [Vollständiges Quellprojekt](https://github.com/Whiskymitschuss/Match3/raw/refs/heads/feature/beast-arenas-camera-v0.34.0/Downloads/MayhemSurvivors-v0.34.0-beta10-source.zip).
 Echte Spielbilder: [Schrottplatz](tests/art_beast_scrapyard.png),[Reaktor](tests/art_beast_reactor.png),[Glutwerk](tests/art_beast_foundry.png).
