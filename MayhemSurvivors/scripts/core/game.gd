@@ -1493,7 +1493,8 @@ func draw_player_character():
 	var accent = Color({'gold':'#FFD166','mayhem':'#FF33E0','reactor':'#2ED573'}.get(saved.settings.get('aura','class'),characters[selected].color))
 	draw_set_transform(pos+Vector2(0,26),0,Vector2(1,.3))
 	draw_circle(Vector2.ZERO,33,Color(0,0,0,.3))
-	draw_arc(Vector2.ZERO,35,0,TAU,32,Color(accent,.55),3,true)
+	# Broken ink brackets mark the controlled fighter without a generic neon halo.
+	for i in range(4):draw_arc(Vector2.ZERO,35,i*PI*.5+.15,i*PI*.5+1.0,8,Color(accent,.75),3,true)
 	draw_set_transform(pos,stride*.035,Vector2(character_facing(),1))
 	var tint = Color(2,2,2,1) if hurt_clock>.4 else Mastery.tint(Mastery.selected(saved,characters[selected].id))
 	var rect = Rect2(Vector2(-48,-64-absf(stride)*3),Vector2(96,96))

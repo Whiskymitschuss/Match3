@@ -1,0 +1,51 @@
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+PASS Bounded real arena artwork scrapyard
+PASS Independent composition, preserved world dimensions scrapyard
+PASS Arena selection and combat reuse one palette/texture scrapyard
+PASS Bounded real arena artwork reactor
+PASS Independent composition, preserved world dimensions reactor
+PASS Arena selection and combat reuse one palette/texture reactor
+PASS Bounded real arena artwork docks
+PASS Independent composition, preserved world dimensions docks
+PASS Arena selection and combat reuse one palette/texture docks
+PASS Bounded real arena artwork foundry
+PASS Independent composition, preserved world dimensions foundry
+PASS Arena selection and combat reuse one palette/texture foundry
+PASS Bounded real arena artwork gardens
+PASS Independent composition, preserved world dimensions gardens
+PASS Arena selection and combat reuse one palette/texture gardens
+PASS Bounded real arena artwork frost
+PASS Independent composition, preserved world dimensions frost
+PASS Arena selection and combat reuse one palette/texture frost
+PASS Bounded real arena artwork storm
+PASS Independent composition, preserved world dimensions storm
+PASS Arena selection and combat reuse one palette/texture storm
+PASS Bounded real arena artwork crystal
+PASS Independent composition, preserved world dimensions crystal
+PASS Arena selection and combat reuse one palette/texture crystal
+PASS Bounded real arena artwork carnival
+PASS Independent composition, preserved world dimensions carnival
+PASS Arena selection and combat reuse one palette/texture carnival
+PASS Bounded real arena artwork void
+PASS Independent composition, preserved world dimensions void
+PASS Arena selection and combat reuse one palette/texture void
+PASS Unknown ids cannot grow texture cache without bounds
+PASS Anticipation pose follows real attack state without mutating enemy
+PASS Finite ambient budget LOW
+PASS Reduced motion disables new motion, keeps gameplay surface LOW
+PASS Finite ambient budget MEDIUM
+PASS Reduced motion disables new motion, keeps gameplay surface MEDIUM
+PASS Finite ambient budget HIGH
+PASS Reduced motion disables new motion, keeps gameplay surface HIGH
+PASS Cosmetic queries preserve player values, timer and gameplay RNG
+PASS Menu uses the actual layered workshop LOW
+PASS Both visual layers leave menu touch available LOW
+PASS Parallax follows graphics quality LOW
+PASS Menu uses the actual layered workshop HIGH
+PASS Both visual layers leave menu touch available HIGH
+PASS Parallax follows graphics quality HIGH
+PASS Reduced motion stops both menu layers
+ART DIRECTION RESULT 46 passed, 0 failed
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories

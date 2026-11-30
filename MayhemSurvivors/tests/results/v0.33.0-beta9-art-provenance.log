@@ -1,0 +1,3 @@
+PASS all13 new artwork/palette files reproduce byte-for-byte
+PASS12 self-contained SVGs parse as XML without external images/links
+PASS all25 preexisting data files unchanged from Code41

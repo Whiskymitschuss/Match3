@@ -1,3 +1,29 @@
+# 0.33.0 Beta9 — eine eigene Comic-Welt
+
+Zehn neue Arena-Kompositionen mit gemeinsamem Maßstab,Konturen und ruhigen Kampfflächen.
+Reparaturbeton,Hafenplanken,Feuerziegel,Gartenstein,Eis,Metalldächer,Kristallfacetten,
+Karnevalsrauten und Basalt unterscheiden die Orte. Gedämpfte Paletten und celartige
+Kanten halten Figuren,Beute und Vorwarnungen lesbar. Einzelheiten: [ART_DIRECTION.md](ART_DIRECTION.md).
+
+Das Menü zeigt eine eigene Crew-Werkstatt mit zwei Bildebenen für Neigungsparallax.
+Die ausgewählte Figur steht direkt im Raum. Karten bekommen asymmetrische Ecken und
+flachere Konturschatten. Figuren-/Waffen-Vorlagen und Logo behalten ihre Identität.
+Gegner erhalten zusätzliche,gespiegelte Aushol-/Sturmposen aus ihrem tatsächlichen
+Angriffszustand; Spieler haben einen unterbrochenen Bodenmarker. Keine neue Trefferfläche.
+
+Alle25 vorherigen Datendateien unverändert gegenüberCode41. Sparky,Bruiser-Balance,
+Wellen,Gegnerwerte,Case-Chancen und Speicherregeln bleiben bestehen. Das offene HUD
+und seine Touchpositionen bleiben erhalten. LOW und reduzierte Bewegung begrenzen
+zusätzliche Bewegung. Neue SVG-Kompositionen sind aus dem mitgelieferten Werkzeug
+reproduzierbar. Die vorhandene Crew wurde dabei nicht vollständig neu gezeichnet.
+
+52 Suiten/10324 Prüfungen,Traces33/87,Python5/0,native Erstspiel-Navigation167/0 und
+Case-Navigation74/0 bestanden.16 GL-Aufnahmen bestätigen zusätzlich unveränderte
+Simulationswerte über das Rendern. Signiertes Store-AABCode42 gebaut und validiert.
+Keine physische Android-Geräte- oder FPS-Abnahme. Künstlerisches Feedback erwünscht.
+
+---
+
 # 0.32.2 Beta8 — Bruiser bekommt Raum und Rüstung
 
 Feedback: Sparky passt, Bruiser ist zu schwer. Bruisers Hammer sucht nun Ziele in
