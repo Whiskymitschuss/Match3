@@ -1,3 +1,33 @@
+# 0.33.0 Beta9 — eigene Comic-Bildsprache
+
+Implementiert:10 neue SVG-Arenen mit unterschiedlichen Materialien,gemeinsamen
+Konturen,Maßstab und ruhigen Kampfflächen. Eigene Werkstatt mit zwei Menüebenen,
+Neigungsparallax,freistehender Crew-Figur,flacheren Konturschatten und asymmetrischen
+Kartenkanten. Neuer unterbrochener Spieler-Bodenmarker. Zusätzliche Gegner-Aushol-/
+Sturmposen spiegeln sich passend zur Blickrichtung; tatsächliche Geometrie unverändert.
+Vorhandene Figuren-/Waffenbilder und Logo behalten. Herkunft/Technik: ART_DIRECTION.md.
+
+Alle25 bisherigen Datendateien unverändert gegenüberCode41,Palette als neue rein
+kosmetische Datei. Alle13 neuen Grafik-/Palettendateien bytegleich reproduzierbar.
+52 Suiten/10324 Prüfungen bestanden;Traces33/87;native Touch-Erstspiel167/0 und
+Case-Navigation74/0.16 native GL-Aufnahmen prüfen zusätzlich unveränderte Kampfwerte,
+Gegner,Positionen und RNG über das Rendern hinweg. LOW0/MEDIUM6/HIGH12 Ambient-Linien,
+reduzierte Bewegung stoppt zusätzliche Bewegung. Bodentexturcache auf10 IDs begrenzt.
+
+Signiertes AABCode42 gebaut und validiert;alle12 importierten neuen Texturen und der
+neue Controller nachweislich im Bundle.877 Laufzeit-/Konfigurationsdateien gehasht.
+Frischer Quellimport fehlerfrei;385 zusätzliche Prüfungen und Python5/0,
+877 bytegleiche Laufzeitdateien. Veröffentlicht: feature/comic-art-direction-v0.33.0 /Draft-PR #21,kein Merge.
+AAB/ZIP/TXT sowie drei Preview-Bilder komplett anonym heruntergeladen;Bytezahlen
+und SHA256 stimmen überein. Nachweis: Downloads/VERIFY-v0.33.0-beta9.txt. Quell-ZIP
+enthält den geprüften Stand vor diesem Übergabevermerk. Nächster Schritt: visueller
+Android-SpieltestCode42 mit den drei Testern.
+Offen: echter Android-Gerätetest zu Kontrast,Neigung,Speicher und Framezeiten sowie
+künstlerisches Feedback. Keine Behauptung einer vollständig neu gezeichneten Crew.
+Google Play Games weiter deaktiviert,kein Console-Upload.
+
+---
+
 # 0.32.2 Beta8 — Bruiser gezielt erleichtern
 
 Feedback: Sparky passt, Bruiser zu schwer. Ursache:100 Zielreichweite beim Hammer,

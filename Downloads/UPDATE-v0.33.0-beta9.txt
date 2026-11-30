@@ -1,0 +1,23 @@
+RF WORLDS / MAYHEM SURVIVORS0.33.0 Beta9 /Code42
+
+GRAFIK
+Zehn eigene Arena-Kompositionen mit einheitlichem Maßstab und unterschiedlichen
+Materialien:Beton,Metall,Hafenplanken,Feuerziegel,Gartenstein,Eis,Dachplatten,
+Kristallfacetten,Karnevalsrauten und Basalt. Ruhige Kampfflächen,Materialkanten,
+Randdetails und ortsspezifische Stempel verbessern die Übersicht.
+Eigene Crew-Werkstatt als Menükulisse mit getrennten Neigungsebenen.
+Freistehende Crew-Figur,asymmetrische Kartenkanten,flachere Konturschatten.
+Gegner-Aushol-/Sturmposen folgen ihren tatsächlichen Angriffszuständen.
+Unterbrochener Spieler-Bodenmarker. Zusätzliche Bewegung abschaltbar;LOW spart Ambient.
+Figuren-/Waffen-Vorlagen und Logo bleiben erhalten. Kein Komplett-Neuzeichnen der Crew.
+
+SPIEL
+Sparky,Bruiser-Balance,Wellen,Gegnerwerte,Käufe,Case-Chancen und Spielstände unverändert.
+Offenes HUD und Touchpositionen bleiben erhalten. Keine neuen Hindernisse oder Gefahren.
+
+GEPRÜFT
+52 Suiten /10324 Prüfungen,Traces33/87,Python5/0. Native Touch-Prüfungen167+74.
+16 native GL-Aufnahmen prüfen unveränderte Simulationswerte während des Renderns.
+Signiertes ARM64-AABCode42 validiert,alle zwölf neuen importierten Texturen vorhanden.
+Echter Android-Test zu Kontrast,Neigung,RAM und FPS noch offen. Kein Console-Upload.
+AAB ist für die Play Console. Google Play Games bleibt deaktiviert.

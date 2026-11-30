@@ -1,0 +1,5 @@
+RF Worlds — Mayhem Survivors0.33.0 vector environment compositions.
+Created by the project tooling tools/create_comic_environments.py from geometric
+shapes and the project's own palette. No external images, fonts or samples are
+embedded or linked. These original project graphics may be used and modified with
+Mayhem Survivors. Existing portrait/weapon artwork elsewhere retains its provenance.

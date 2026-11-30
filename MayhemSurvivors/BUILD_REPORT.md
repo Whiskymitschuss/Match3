@@ -1,3 +1,26 @@
+# Store-Build0.33.0-beta9 /Code42 — 30.11.2026
+
+Release-AAB tatsächlich gebaut,unveränderter privater Upload-Schlüssel.
+77965599 Bytes;SHA256 845830c2b118f4fce1e6e8eb72b0278fc491d80be89591ee3fe1d115745a0d49.
+Paket com.rfworlds.mayhemsurvivors /ARM64 /SDK24–36 /nur VIBRATE /kein INTERNET.
+Godot4.6.3 /JDK21 /Build-Tools36.1.0 /Gradle8.11.1. Bundletool validate,JAR-Signatur,
+Manifest,ZIP-CRC,26 eingebettete JSONs und16-KiB-ELF-Ausrichtung bestanden.
+Alle zwölf importierten neuen Texturdateien sowie der kompilierte Art-Direction-
+Controller sind im signierten Paket nachgewiesen.877 Laufzeit-/Konfigurationsdateien
+als Export-Quellstand gehasht. Keine Schlüssel,Passwörter,Profile oder Tests im Bundle.
+
+Kein Console-Upload,kein physischer Android-Test und kein neuer Debug-APK-Build.
+Google Play Games bleibt deaktiviert. ADB war ohne angeschlossenes Gerät nicht
+erreichbar. Regenerierbare Gradle-Ergebnisse entfernt;Vorlagen und Werkzeuge bleiben.
+Lokale veröffentlichte Release-Blobs wurden zusätzlich ohne History-/Ref-Änderung
+gepackt und der Pack geprüft,um Arbeitsplatz für den Grafik-Build freizuhalten.
+
+Quell-ZIP ohne Cache frisch importiert: keine Script-/Ressourcenfehler. Fünf Suiten
+mit385 Prüfungen und Python5/0 erneut bestanden;877 Laufzeit-/Konfigurationsdateien
+bytegleich zum signierten Export-Quellstand. Sechs aktuelle native Aufnahmen enthalten.
+
+---
+
 # Store-Build0.32.2-beta8 /Code41 — 29.11.2026
 
 Release-AAB tatsächlich gebaut, unveränderter privater Upload-Schlüssel.

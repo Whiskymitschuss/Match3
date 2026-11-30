@@ -1,3 +1,36 @@
+# Testbericht0.33.0 Beta9 — 30.11.2026
+
+**52 Suiten /10324 Prüfungen /0 Fehler.** Einzelprotokolle und Gesamtsumme unter
+ tests/results/v0.33.0-beta9-*.log. Nach letzter rein grafischer Spiegelkorrektur
+Art46,Waffenoptik28 und Produktion605 erneut grün. Traces33/87 unverändert.
+
+Neue Grafik-Suite46/0: zehn echte1200×800-Ressourcen,unterschiedliche Kompositionen,
+gleiche Weltfläche,gemeinsame Palette/Preview-Textur,maximal zehn Cache-Einträge auch
+bei vierzig ungültigen IDs,Posen ohne Gegner-Mutation,Ambient-Budgets0/6/12,
+reduzierte Bewegung,unveränderte Kampfwerte/RNG und tatsächliche Workshop-Ebenen
+mit durchlässiger Touchbehandlung. Alle13 neuen SVG-/Palettenquellen bytegleich
+reproduziert;zwölf SVGs als selbständige XMLs ohne externe Bildlinks validiert.
+Alle25 bisherigen Daten-Dateien bytegleich gegenüberCode41.
+
+Native Linux-X11/GL-Compatibility mit Mesa-Software-Renderer:16 Aufnahmen von Menü,
+Bruiser-Auswahl,allen zehn Arenen,Krit-/Beutekampf,Weltkarte,LOW und reduzierter
+Bewegung. Jede Aufnahme prüft vor/nach realem Rendern HP,Timer,Coins,Kills,Position,
+Gegner,Loot,Waffen und RNG auf Gleichheit. Kein Script-/Ressourcenfehler. VSync und
+Shadercache-Warnungen der Softwareumgebung sind keine Gameplay-Fehler.
+Native simulierte ScreenTouch-Erstspielnavigation167/0 und Case-Navigation74/0,
+einschließlich realer Menüs,Inventar,Rückwegen und unterschiedlichen Seitenverhältnissen.
+Python-Konfigurationsprüfungen5/0,kein reales Google-Login.
+
+Keine Android-Hardwaremessung. Kontrast im Außenlicht,Sensorneigung,RAM,Framezeiten
+und die künstlerische Wirkung brauchen den internen Gerätetest. Die bestehenden
+Figuren-Texturen sind erhalten;keine Behauptung einer komplett neu gezeichneten Crew.
+
+Quell-ZIP ohne Cache frisch importiert: keine Script-/Ressourcenfehler. Fünf Suiten
+mit385 Prüfungen und Python5/0 erneut bestanden;877 Laufzeit-/Konfigurationsdateien
+bytegleich zum signierten Export-Quellstand. Sechs aktuelle native Aufnahmen enthalten.
+
+---
+
 # Testbericht0.32.2 Beta8 — 29.11.2026
 
 **51 Suiten /10278 Prüfungen /0 Fehler.** Einzelprotokolle und suite-summary unter

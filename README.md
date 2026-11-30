@@ -1,12 +1,15 @@
-# Mayhem Survivors —0.32.2 Beta8
+# Mayhem Survivors —0.33.0 Beta9
 
-Bruiser: Hammerreichweite145 statt100 und3 Basisrüstung ab neuem Run.
-Sparky,alle anderen Figuren,Waffen und das zuletzt überarbeitete HUD bleiben erhalten.
+Zehn neu gestaltete Arena-Oberflächen,eigene Crew-Werkstatt mit Neigungsparallax,
+zusätzliche Gegnerposen und einheitlichere Konturen. Figuren und Logo bleiben erhalten;
+Kampfwerte,Spielgefühl und lokale Spielstände bleiben unverändert.
 
-[Store-AAB /Code41](https://github.com/Whiskymitschuss/Match3/raw/refs/heads/feature/bruiser-balance-v0.32.2/Downloads/MayhemSurvivors-v0.32.2-beta8-store.aab) · [Quellprojekt](https://github.com/Whiskymitschuss/Match3/raw/refs/heads/feature/bruiser-balance-v0.32.2/Downloads/MayhemSurvivors-v0.32.2-beta8-source.zip) · [Update-TXT](https://github.com/Whiskymitschuss/Match3/raw/refs/heads/feature/bruiser-balance-v0.32.2/Downloads/UPDATE-v0.32.2-beta8.txt)
+[Vorschau Menü](https://github.com/Whiskymitschuss/Match3/raw/refs/heads/feature/comic-art-direction-v0.33.0/MayhemSurvivors/tests/art_menu.png) · [Hafen](https://github.com/Whiskymitschuss/Match3/raw/refs/heads/feature/comic-art-direction-v0.33.0/MayhemSurvivors/tests/art_docks.png) · [Kampf](https://github.com/Whiskymitschuss/Match3/raw/refs/heads/feature/comic-art-direction-v0.33.0/MayhemSurvivors/tests/art_combat.png)
 
-51 Suiten/10278 Prüfungen,Traces33/87,Python5/0. Signiert und validiert.
-Kontrollierter Grunt-Test zeigt den behobenen Erstschlag-Nachteil; echter Bruiser-
-Durchlauf auf Android bleibt offen. Kein Console-Upload. Spielstände bleiben erhalten.
+[Store-AAB /Code42](https://github.com/Whiskymitschuss/Match3/raw/refs/heads/feature/comic-art-direction-v0.33.0/Downloads/MayhemSurvivors-v0.33.0-beta9-store.aab) · [Quellprojekt](https://github.com/Whiskymitschuss/Match3/raw/refs/heads/feature/comic-art-direction-v0.33.0/Downloads/MayhemSurvivors-v0.33.0-beta9-source.zip) · [Update-TXT](https://github.com/Whiskymitschuss/Match3/raw/refs/heads/feature/comic-art-direction-v0.33.0/Downloads/UPDATE-v0.33.0-beta9.txt)
 
-[Downloadnachweis](Downloads/VERIFY-v0.32.2-beta8.txt) · [Draft-PR #20](https://github.com/Whiskymitschuss/Match3/pull/20).
+52 Suiten/10324 Prüfungen,Traces33/87,native Touch-Prüfungen167+74,Pythontests5/0.
+16 native Renderaufnahmen bewahren gemessene Simulationswerte. Signiertes AAB geprüft.
+Kein physischer Android-Gerätetest oder Console-Upload. Google Play Games deaktiviert.
+
+[Downloadnachweis](Downloads/VERIFY-v0.33.0-beta9.txt) · [Draft-PR #21](https://github.com/Whiskymitschuss/Match3/pull/21).

@@ -8,7 +8,7 @@ const ICON=preload('res://assets/branding/app_icon.png')
 static func box(color:Color,accent:Color=Color('#795396')) -> StyleBoxFlat:
 	var s=StyleBoxFlat.new();s.bg_color=Color(color.r*.78,color.g*.65,maxf(.12,color.b*.95),.96)
 	s.border_color=accent;s.border_width_left=3;s.border_width_right=2;s.border_width_top=2;s.border_width_bottom=4
-	s.set_corner_radius_all(16);s.shadow_color=Color(.03,.005,.065,.65);s.shadow_size=8;s.shadow_offset=Vector2(0,5)
+	s.corner_radius_top_left=12;s.corner_radius_top_right=4;s.corner_radius_bottom_left=4;s.corner_radius_bottom_right=12;s.shadow_color=Color(.02,.025,.04,.45);s.shadow_size=5;s.shadow_offset=Vector2(0,5)
 	s.content_margin_left=24;s.content_margin_right=24
 	return s
 static func image(game:Node2D,texture:Texture2D,rect:Rect2) -> TextureRect:
@@ -43,12 +43,12 @@ static func menu(game:Node2D):
 	var selected=game.selected if game.saved.collection.heroes.has(game.characters[game.selected].id) else 0
 	var c=game.characters[selected]
 	game.label_at('15 KÄMPFER · 10 WELTEN · 2 MODI',Vector2(1090,210),29,Color('#D7C0EC'))
-	panel(game,Rect2(1080,270,710,620),Color(c.color))
+	# The selected fighter stands directly in the illustrated crew bay.
 	game.portrait(Vector2(1140,295),selected,1.52,'wardrobe')
 	game.label_at(c.name,Vector2(1110,845),38,Color(c.color))
 	game.button('SAMMLUNG',Vector2(1080,940),Vector2(340,90),func():game.queue_ui_action(func():game.garage.show(selected)))
 	game.button('EXTRAS',Vector2(1450,940),Vector2(340,90),func():game.queue_ui_action(func():game.extras.show()))
-	game.label_at('v0.32.2-beta8 / RF WORLDS',Vector2(110,1035),18,Color('#D6C4E6'))
+	game.label_at('v0.33.0-beta9 / RF WORLDS',Vector2(110,1035),18,Color('#D6C4E6'))
 	game.schedule_menu_reveal()
 static func decorate_screen(game:Node2D,title:String):
 	if title=='DEIN BUILD':

@@ -1,0 +1,11 @@
+art_direction_test 
+ART DIRECTION RESULT 46 passed, 0 failed
+first_arena_test 
+FIRST ARENA RESULT 167 passed, 0 failed; native_touch=false
+new_player_test 
+NEW PLAYER RESULT 37 passed, 0 failed
+run_resume_test 
+RUN RESUME RESULT 61 passed, 0 failed
+case_navigation_test 
+CASE NAVIGATION RESULT 74 passed, 0 failed; native_touch=false
+All requested suites passed.
