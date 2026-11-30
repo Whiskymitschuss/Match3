@@ -1,3 +1,6 @@
+[Aktualisierte Video-APK mit animierten Arenen herunterladen](https://github.com/Whiskymitschuss/Match3/raw/refs/heads/feature/living-arenas-v0.36.0/Downloads/MayhemSurvivors-v0.36.0-arenas-video-debug.apk).
+MEDIUM/HIGH verwenden und reduzierte Bewegung ausschalten.
+
 # Animierte Arenen0.36.0 / Video-APK Code46
 
 Zehn eigene Hintergrundanimationen mit Rotoren,Wasser,Energie,Hitze,Pflanzen,Eis,
@@ -9,7 +12,9 @@ Levelwahl frieren die Kulisse ein. Details:[LIVING_ARENAS.md](LIVING_ARENAS.md).
 Alle zehn Arenen zusätzlich aus den tatsächlichen APK-Ressourcen animiert gerendert.
 Signiertes Video-APK gebaut;physischer Android-GPU-/FPS-Test bleibt offen.
 Store-Preset Code46 vorbereitet,kein neues Store-AAB gebaut/hochgeladen.
-Veröffentlichung/Downloadprüfung läuft.
+Veröffentlicht:feature/living-arenas-v0.36.0 /Draft-PR #25.
+APK,INFO und vorbereitete MP4 vollständig anonym heruntergeladen;Bytezahlen und SHA256
+stimmen. Nachweis:Downloads/VERIFY-v0.36.0-arenas.txt. Kein Merge/Console-Upload.
 
 ---
 

@@ -1,3 +1,7 @@
+Übergabe abgeschlossen. Nächster Schritt:Video-App auf Android aktualisieren und
+Animationen an Arenarändern sowie Bildruhe,GPU-Leistung und Temperatur auf Geräten prüfen.
+Eine kurze Arenaübersicht ist vorbereitet und kann auf Wunsch gezeigt werden.
+
 # Animierte Arenen0.36.0 / Video-APK Code46
 
 Zehn eigene Hintergrundanimationen mit Rotoren,Wasser,Energie,Hitze,Pflanzen,Eis,
@@ -9,7 +13,9 @@ Levelwahl frieren die Kulisse ein. Details:[LIVING_ARENAS.md](LIVING_ARENAS.md).
 Alle zehn Arenen zusätzlich aus den tatsächlichen APK-Ressourcen animiert gerendert.
 Signiertes Video-APK gebaut;physischer Android-GPU-/FPS-Test bleibt offen.
 Store-Preset Code46 vorbereitet,kein neues Store-AAB gebaut/hochgeladen.
-Veröffentlichung/Downloadprüfung läuft.
+Veröffentlicht:feature/living-arenas-v0.36.0 /Draft-PR #25.
+APK,INFO und vorbereitete MP4 vollständig anonym heruntergeladen;Bytezahlen und SHA256
+stimmen. Nachweis:Downloads/VERIFY-v0.36.0-arenas.txt. Kein Merge/Console-Upload.
 
 ---
 
