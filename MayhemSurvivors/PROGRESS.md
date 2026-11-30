@@ -1,5 +1,12 @@
+Übergabe abgeschlossen: AAB/ZIP/TXT und drei Spielvorschauen vollständig anonym von
+GitHub heruntergeladen;Bytezahlen und SHA256 stimmen mit den lokalen Artefakten überein.
+Nachweis:Downloads/VERIFY-v0.34.0-beta10.txt. Draft-PR #22,kein Merge/Console-Upload.
+Quell-ZIP enthält den geprüften Stand vor diesem Übergabevermerk.
+AAB:83730678 Bytes /SHA256 46031f11185eb21ef3405d780bfef50b74b9c9bf3298f33aed235bcd4fac3580.
+Quell-ZIP:102492293 Bytes /SHA256 e52179818b80d8011f5a5404ae00e43adba5bca681a99ac42029e1d6cbb2d9c1.
+
 Fertiger Code43:signiertes AAB validiert;frischer Quellimport262+5 Prüfungen bestanden,
-900 identische Laufzeitdateien. Veröffentlichung/Downloadprüfung läuft. Quell-ZIP enthält
+900 identische Laufzeitdateien. Veröffentlicht:feature/beast-arenas-camera-v0.34.0,Draft-PR #22. Quell-ZIP enthält
 aktuelle Prüfprotokolle;ältere Logs und Vorschauvideos bleiben im Git-Verlauf erhalten.
 Nächste Geräteabnahme:Kamerakomfort,Warnflächen am Bildrand,Neigung,Frametimes und Speicher
 auf den drei Tester-Handys. Kein Merge/Console-Upload;Play Games weiter deaktiviert.
@@ -31,7 +38,7 @@ Native GL-Kameraprüfung25/0;Erstspiel-Touch167/0;Case-Touch74/0 bestanden.
 Signiertes Android-Store-AABCode43 gebaut und validiert. Physischer Android-Spieltest und FPS-Messung
 offen;kein Play-Console-Upload und kein Merge. Google Play Games weiterhin deaktiviert.
 
-Nächster Schritt: Quellarchiv frisch importieren,Downloads veröffentlichen und verifizieren;danach Android-Gerätetest mit den drei Testern.
+Nächster Schritt:Android-Gerätetest mit den drei Testern.
 
 ---
 
