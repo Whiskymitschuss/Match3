@@ -1,3 +1,40 @@
+Fertiger Code43:signiertes AAB validiert;frischer Quellimport262+5 Prüfungen bestanden,
+900 identische Laufzeitdateien. Veröffentlichung/Downloadprüfung läuft. Quell-ZIP enthält
+aktuelle Prüfprotokolle;ältere Logs und Vorschauvideos bleiben im Git-Verlauf erhalten.
+Nächste Geräteabnahme:Kamerakomfort,Warnflächen am Bildrand,Neigung,Frametimes und Speicher
+auf den drei Tester-Handys. Kein Merge/Console-Upload;Play Games weiter deaktiviert.
+
+# 0.34.0 Beta10 — Beast-Arenen und dynamische Kamera
+
+Zehn reich illustrierte Arenen ersetzen die flachen SVG-Kampfböden. Begehbare Fläche
+2400×1600 bleibt unverändert; Maschinen und Architektur liegen dahinter im erweiterten
+Bildbereich3000×2000. Die Weltkarte und Arenenvorschau zeigen dieselben Texturen.
+Themen: Schrottplatz, Reaktor, Hafen, Gießerei, Giftgärten, Frostdepot, Sturmdächer,
+Kristallmine, Chaoskirmes und Risskern. Reflektierte Randlichter, Ventilationsdunst und
+sparsame Regen-/Frost-/Glutspuren passen zur Arena. Keine neuen Dekorationshindernisse.
+
+Kamera: gedämpfter Vorlauf bis80 Einheiten; beim Laufen Zoom0,97×,bei Bossen0,89×
+(rund12% breiteres Sichtfeld). Starke Explosionen,Bodenstöße und eingehender Schaden lösen kurze,gedrosselte
+Impulse aus. Kein Hitstop. HUD bleibt im separaten Canvas. Bildgrenzen mit12 Einheiten
+Sicherheitsabstand verhindern sichtbare Außenränder. Reduzierte Bewegung schaltet
+Vorlauf,Zoomdynamik und Erschütterungen aus. LOW 0/MEDIUM6/HIGH12 Ambient-Elemente.
+
+Alle26 Daten-JSONs,Figuren-/Waffenwerte,Wellen,Währungen und Case-Chancen unverändert.
+Sparky bleibt Starter,Bruiser mit3 Rüstung/145 Hammer-Reichweite. Kamera verwendet keinen
+Kampf-RNG und ändert weder Zeit noch Position oder Schaden. Die größere Sicht kann
+natürlich beeinflussen,wann sichtbarkeitsabhängige Gegnerangriffe möglich werden;
+deren Vorwarnungen und Werte bleiben erhalten. Run-Checkpointformat und Profile bleiben.
+
+Status:53 automatisierte Suiten/10349 Prüfungen bestanden;historische Traces33/87.
+Native GL-Kameraprüfung25/0;Erstspiel-Touch167/0;Case-Touch74/0 bestanden.
+20 echte GL-Aufnahmen prüfen unveränderte Simulationswerte während des Renderns.
+Signiertes Android-Store-AABCode43 gebaut und validiert. Physischer Android-Spieltest und FPS-Messung
+offen;kein Play-Console-Upload und kein Merge. Google Play Games weiterhin deaktiviert.
+
+Nächster Schritt: Quellarchiv frisch importieren,Downloads veröffentlichen und verifizieren;danach Android-Gerätetest mit den drei Testern.
+
+---
+
 # 0.33.0 Beta9 — eigene Comic-Bildsprache
 
 Implementiert:10 neue SVG-Arenen mit unterschiedlichen Materialien,gemeinsamen

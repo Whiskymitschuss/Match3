@@ -1,0 +1,26 @@
+RF WORLDS | MAYHEM SURVIVORS
+0.34.0 Beta10 / Android-VersionCode43
+
+BEAST-ARENEN + DYNAMISCHE KAMERA
+Zehn neue illustrierte Schauplätze mit Maschinen,Materialtiefe und Licht.
+Sanfter Kameravorlauf,Boss-Weitwinkel und kurze gedrosselte Trefferimpulse.
+Passende Regen-,Frost-,Glut- und Dunstspuren.
+Reduzierte Bewegung in den Einstellungen hält die Kamera ruhig.
+Sparky bleibt Starter;Bruiser,Wellen,Fortschritt,Profile und Währungen unverändert.
+
+Das Store-AAB wird in Google Play Console hochgeladen,nicht direkt am Handy installiert.
+Paket:com.rfworlds.mayhemsurvivors /ARM64 /Offline /SDK24-36.
+Signatur und Bundle geprüft.53 Suiten/10349 Prüfungen bestanden.
+Native Kamera25/0,Touch167/0+74/0,20 gerenderte Bildprüfungen.
+Android-Gerätetest und FPS-Messung stehen aus.Kein Console-Upload erfolgt.
+
+Releasehinweise für Google Play:
+<de-DE>
+Zehn neu gestaltete Arenen mit detailreichen Kulissen und stimmungsvollen Lichteffekten.
+Dynamische Kamera mit sanftem Bewegungsvorlauf und mehr Übersicht bei Bosskämpfen.
+Kurze Trefferimpulse sowie passende Regen-,Frost- und Gluteffekte.
+Reduzierte Bewegung hält die Kamera auf Wunsch ruhig.
+Bestehende Spielstände und Freischaltungen bleiben erhalten.
+</de-DE>
+
+AAB SHA256:46031f11185eb21ef3405d780bfef50b74b9c9bf3298f33aed235bcd4fac3580

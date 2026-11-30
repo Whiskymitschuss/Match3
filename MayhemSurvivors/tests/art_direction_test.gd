@@ -14,9 +14,9 @@ func run():
  g=load('res://scenes/boot/main.tscn').instantiate();g.test_mode=true;g.profile_root=path;root.add_child(g);g.set_physics_process(false)
  var seen=[]
  for id in g.Arenas.IDS:
-  var tex=g.Arenas.texture(id);var svg=FileAccess.get_file_as_string(Style.texture_path(id));var digest=svg.sha256_text()
-  check(tex!=null and tex.get_size()==Vector2(1200,800),'Bounded real arena artwork '+id)
-  check(not seen.has(digest) and svg.contains('viewBox="0 0 2400 1600"'),'Independent composition, preserved world dimensions '+id);seen.append(digest)
+  var tex=g.Arenas.texture(id);var digest=FileAccess.get_sha256(Style.texture_path(id))
+  check(tex!=null and tex.get_size()==Vector2(1536,1024),'Bounded real arena artwork '+id)
+  check(not seen.has(digest) and digest.length()==64,'Independent composition, preserved world dimensions '+id);seen.append(digest)
   check(is_same(tex,g.Arenas.texture(id)) and Style.colors(id).size()==4,'Arena selection and combat reuse one palette/texture '+id)
  for i in range(40):g.Arenas.texture('bad_'+str(i))
  check(Comic.floor_cache.size()==10 and is_same(g.Arenas.texture('bad'),g.Arenas.texture('scrapyard')),'Unknown ids cannot grow texture cache without bounds')

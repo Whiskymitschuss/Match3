@@ -29,4 +29,12 @@ func run():
  g.arena_id='reactor';g.main_menu();g.world_map.show();await capture('world_route')
  arena('scrapyard');g.saved.settings.quality='LOW';await capture('low')
  g.saved.settings.quality='HIGH';g.saved.settings.reduced_motion=true;await capture('reduced_motion')
+ g.saved.settings.reduced_motion=false
+ for id in ['scrapyard','reactor','foundry']:
+  arena(id);g.player.position=Vector2(360,240);g.move_input=Vector2(-1,-.35).normalized()
+  for i in range(180):g.camera_director.tick(1.0/60)
+  g.camera.reset_smoothing();g.camera.force_update_scroll();await capture('beast_'+id)
+ arena('reactor');g.enemies.clear();g.spawn_enemy('boss');g.enemies.back().pos=g.player.position+Vector2(260,-80)
+ for i in range(180):g.camera_director.tick(1.0/60)
+ g.camera.reset_smoothing();g.camera.force_update_scroll();g.refresh_hud();await capture('beast_boss')
  g.free();await process_frame;Files.clear(path);quit()

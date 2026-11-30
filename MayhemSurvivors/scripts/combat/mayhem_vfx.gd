@@ -121,9 +121,11 @@ func impact(pos:Vector2,weapon:String,hostile:bool=false):
 	burst(pos,color,limits().burst,'spark',180)
 	if weapon=='orbit':event('slash',pos,color,45,Vector2.from_angle(game.orbit_angle),.18)
 func ground_impact(pos:Vector2,radius:float,color:Color):
+	if game.camera_director:game.camera_director.impulse(pos,.4 if radius>=100 else .15)
 	event('crack',pos,color,radius,Vector2.RIGHT,.5)
 	burst(pos,Color('#B7A8A0'),limits().burst,'smoke',80)
 func explosion(pos:Vector2,radius:float,color:Color):
+	if radius>=90 and game.camera_director:game.camera_director.impulse(pos,.35)
 	event('impact_wave',pos,color,radius*1.12,Vector2.RIGHT,.42)
 	if sound_clock<=0:game.sound('fx_boom');sound_clock=.09
 	event('explosion',pos,color,radius,Vector2.RIGHT,.38)

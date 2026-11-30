@@ -1,3 +1,56 @@
+Frischer Quellimport zusätzlich geprüft:262 Godot-Prüfungen und5 Python-Tests bestanden.
+Alle900 Laufzeit-/Konfigurationsdateien stimmen mit den Eingaben des signierten Builds
+und dem Quell-ZIP bytegenau überein. Nachweis:*source-parity.log.
+
+# Testergebnis 0.34.0-beta10
+
+- 53 Godot-Suiten:10.349 Prüfungen,0 Fehler.
+- Historische Regressionen:33+87 Kontrollpunkte,3.600+8.700 fixe Simulationsschritte.
+- Native GL-Kamera:25/0;Touch-Erstspiel167/0;Case-Navigation74/0.
+- 20 native GL-Aufnahmen:Rendern verändert weder Position,HP,Timer,Coins,Gegner noch RNG.
+- Python-Konfigurationstests:5/0;abschließende UI-Prüfungen113+53+46/0.
+- Alle26 Daten-JSONs unverändert gegenüberCode42;keine numerische Balanceänderung.
+- Kamera:80 Einheiten Vorlauf,größere Bossübersicht,Impulslimit/Abklingen,Pause/Shop/
+  Levelaufstieg,reduzierte Bewegung,Neustart,Legacy-Modus sowie tatsächliche Canvas-
+  Abdeckung an4 Ecken bei1280×720,1600×720 und1024×768 geprüft.
+- Signiertes Android-Bundle validiert,siehe BUILD_REPORT.md.
+
+Keine physische Android-Abnahme:Neigung,Temperatur,Frametimes,Speicherbedarf und
+Kamerakomfort müssen die drei Tester auf Geräten prüfen. Nativer GL-Test hier ist
+Linux mit virtueller Anzeige und Dummy-Audio;keine Behauptung über reale Android-FPS.
+Echte Google-Play-Games-Anmeldung mangels Console-Konfiguration nicht getestet.
+
+---
+
+# 0.34.0 Beta10 — Beast-Arenen und dynamische Kamera
+
+Zehn reich illustrierte Arenen ersetzen die flachen SVG-Kampfböden. Begehbare Fläche
+2400×1600 bleibt unverändert; Maschinen und Architektur liegen dahinter im erweiterten
+Bildbereich3000×2000. Die Weltkarte und Arenenvorschau zeigen dieselben Texturen.
+Themen: Schrottplatz, Reaktor, Hafen, Gießerei, Giftgärten, Frostdepot, Sturmdächer,
+Kristallmine, Chaoskirmes und Risskern. Reflektierte Randlichter, Ventilationsdunst und
+sparsame Regen-/Frost-/Glutspuren passen zur Arena. Keine neuen Dekorationshindernisse.
+
+Kamera: gedämpfter Vorlauf bis80 Einheiten; beim Laufen Zoom0,97×,bei Bossen0,89×
+(rund12% breiteres Sichtfeld). Starke Explosionen,Bodenstöße und eingehender Schaden lösen kurze,gedrosselte
+Impulse aus. Kein Hitstop. HUD bleibt im separaten Canvas. Bildgrenzen mit12 Einheiten
+Sicherheitsabstand verhindern sichtbare Außenränder. Reduzierte Bewegung schaltet
+Vorlauf,Zoomdynamik und Erschütterungen aus. LOW 0/MEDIUM6/HIGH12 Ambient-Elemente.
+
+Alle26 Daten-JSONs,Figuren-/Waffenwerte,Wellen,Währungen und Case-Chancen unverändert.
+Sparky bleibt Starter,Bruiser mit3 Rüstung/145 Hammer-Reichweite. Kamera verwendet keinen
+Kampf-RNG und ändert weder Zeit noch Position oder Schaden. Die größere Sicht kann
+natürlich beeinflussen,wann sichtbarkeitsabhängige Gegnerangriffe möglich werden;
+deren Vorwarnungen und Werte bleiben erhalten. Run-Checkpointformat und Profile bleiben.
+
+Status:53 automatisierte Suiten/10349 Prüfungen bestanden;historische Traces33/87.
+Native GL-Kameraprüfung25/0;Erstspiel-Touch167/0;Case-Touch74/0 bestanden.
+20 echte GL-Aufnahmen prüfen unveränderte Simulationswerte während des Renderns.
+Signiertes Android-Store-AABCode43 gebaut und validiert. Physischer Android-Spieltest und FPS-Messung
+offen;kein Play-Console-Upload und kein Merge. Google Play Games weiterhin deaktiviert.
+
+---
+
 # Testbericht0.33.0 Beta9 — 30.11.2026
 
 **52 Suiten /10324 Prüfungen /0 Fehler.** Einzelprotokolle und Gesamtsumme unter

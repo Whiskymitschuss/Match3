@@ -17,7 +17,7 @@ func _draw():
 		draw_style_box(game.UISkin.box(Color('#292038'),color if i==game.arena_cursor else Color('#624974')),rect)
 		if i<floors.size():
 			var texture=floors[i];var source=Vector2(texture.get_size());var crop=Vector2(source.x,minf(source.y,source.x/3))
-			draw_texture_rect_region(texture,Rect2(at+Vector2(6,6),Vector2(318,103)),Rect2((source-crop)*.5,crop),Color(.65,.65,.7) if open else Color(.23,.21,.3))
+			draw_texture_rect_region(texture,Rect2(at+Vector2(6,6),Vector2(318,103)),Rect2(Vector2.ZERO,source),Color(.65,.65,.7) if open else Color(.23,.21,.3))
 			draw_texture_rect(emblems[i],Rect2(at+Vector2(12,22),Vector2(64,64)),false,Color.WHITE if open else Color(.6,.6,.65))
 		draw_string(game.UISkin.HEADING,at+Vector2(87,30),'WELT %02d / %s' % [i+1,'SIEG' if cleared else ('BEREIT' if open else 'GESPERRT')],HORIZONTAL_ALIGNMENT_LEFT,-1,21,Color('#FFD166') if cleared else Color('#D6C9E3'))
 		draw_string(game.UISkin.HEADING,at+Vector2(87,66),game.Arenas.definition(id).name,HORIZONTAL_ALIGNMENT_LEFT,-1,25,color if open else Color('#AAA0B3'))

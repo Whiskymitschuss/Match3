@@ -73,6 +73,7 @@ var waves = read_data('waves/waves')
 var selected = 1
 var player: CharacterBody2D
 var camera: Camera2D
+var camera_director
 var ui: CanvasLayer
 var panel: Control
 var ui_root: Control
@@ -248,6 +249,7 @@ func _ready():
 	camera.limit_right = 2400
 	camera.limit_bottom = 1600
 	player.add_child(camera)
+	camera_director=preload('res://scripts/presentation/camera_director.gd').new(self)
 	ui = CanvasLayer.new()
 	add_child(ui)
 	ui_root = Control.new()
@@ -299,7 +301,7 @@ func update_safe_area():
 	ability_touch_ids.clear()
 	stick_pos=Vector2.ZERO
 	move_input=Vector2.ZERO
-	if camera:camera.zoom=Vector2.ONE*DisplayLayout.camera_zoom(viewport_size)
+	if camera_director:camera_director.reframe()
 func hud_top_left() -> Vector2:return safe_logical.position
 func hud_top_right() -> Vector2:return Vector2(safe_logical.end.x-1920,safe_logical.position.y)
 func touch_geometry() -> Dictionary:
@@ -453,6 +455,7 @@ func main_menu():
 	change_state(State.MAIN_MENU)
 	cleanup()
 	player.position = Vector2(1200,800)
+	if camera_director:camera_director.reset()
 	UISkin.menu(self)
 
 func play():
@@ -676,6 +679,7 @@ func start_run(force_new:bool=false):
 	weapons = [{'id':Collection.starter(saved,c.id) if run_mode!='tutorial' else c.weapon,'level':1,'clock':0.0}]
 	equipped_spell.reset();studio_reward=0
 	player.position = Vector2(1200,800)
+	if camera_director:camera_director.reset()
 	facing = 1.0
 	hurt_clock=0
 	result_recorded = false
@@ -884,6 +888,7 @@ func confirm_leave():
 	button('RUN BEENDEN',Vector2(120,570),Vector2(650,110),func():queue_ui_action(func():finish(false);main_menu()))
 
 func _physics_process(delta):
+	if camera_director:camera_director.tick(delta)
 	if run_session:run_session.tick(delta)
 	if play_games:play_games.tick()
 	animation_clock += delta
@@ -1086,6 +1091,7 @@ func hurt(amount: float):
 	hurt_clock = .65
 	if received<=0:sound('united_impact');return
 	sound('hit')
+	camera_director.impulse(player.position,.55)
 	hit_feedback.damage(player.position,received,false,true)
 	haptic('hurt')
 	if hp <= 0: hp=0; finish(false)

@@ -1,0 +1,25 @@
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:364)
+OpenGL API 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 19.1.7, 256 bits)
+
+PASS native render preserves simulation menu
+PASS native render preserves simulation bruiser_select
+PASS native render preserves simulation scrapyard
+PASS native render preserves simulation reactor
+PASS native render preserves simulation docks
+PASS native render preserves simulation foundry
+PASS native render preserves simulation gardens
+PASS native render preserves simulation frost
+PASS native render preserves simulation storm
+PASS native render preserves simulation crystal
+PASS native render preserves simulation carnival
+PASS native render preserves simulation void
+PASS native render preserves simulation combat
+PASS native render preserves simulation world_route
+PASS native render preserves simulation low
+PASS native render preserves simulation reduced_motion
+PASS native render preserves simulation beast_scrapyard
+PASS native render preserves simulation beast_reactor
+PASS native render preserves simulation beast_foundry
+PASS native render preserves simulation beast_boss

@@ -112,7 +112,7 @@ func resume_saved() -> bool:
 	game.rng.seed=int(d.rng.seed);game.rng.state=int(d.rng.state)
 	game.result_recorded=false;game.result_details.clear();game.stick_id=-1;game.stick_pos=Vector2.ZERO;game.move_input=Vector2.ZERO;game.ability_touch_ids.clear();game.equipped_spell.touch_ids.clear()
 	run_id=cp.run_id;live=true;elapsed=0
-	game.camera.reset_smoothing();game.camera.force_update_scroll()
+	game.camera_director.reset();game.camera.reset_smoothing();game.camera.force_update_scroll()
 	match cp.phase:
 		'combat':game.change_state(game.State.PAUSED);game.pause_menu()
 		'level':game.change_state(game.State.LEVEL_UP);game.show_level_choices()
