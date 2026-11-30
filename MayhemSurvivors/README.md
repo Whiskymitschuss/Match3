@@ -1,3 +1,5 @@
+[Boss-Update für Video Studio herunterladen](https://github.com/Whiskymitschuss/Match3/raw/refs/heads/feature/animated-bosses-v0.35.0/Downloads/MayhemSurvivors-v0.35.0-boss-video-debug.apk) · [40-Sekunden-Vorschau](https://github.com/Whiskymitschuss/Match3/raw/refs/heads/feature/animated-bosses-v0.35.0/Downloads/MayhemSurvivors-v0.35.0-boss-attacks.mp4).
+
 # Boss-Update0.35.0 / Video-APK Code45
 
 Zehn Arena-Endbosse mit je drei unterschiedlichen Signaturen:20 erweiterte Muster und
@@ -9,7 +11,9 @@ Details und alle Bossmuster:[BOSS_UPDATE.md](BOSS_UPDATE.md).
 30 native Angriffsrenders plus160 Eck-/Motion-Frames und tatsächlicher exportierter
 Ressourcen-Starttest bestanden. Video-APK gebaut und signiert;physischer Gerätetest offen.
 Store-Preset Code45 vorbereitet,kein neues Store-AAB gebaut/hochgeladen.
-Veröffentlichung/Downloadprüfung läuft.
+Veröffentlicht:feature/animated-bosses-v0.35.0 /Draft-PR #24.
+APK,MP4,INFO und zwei Spielbilder vollständig anonym heruntergeladen;Bytezahlen/SHA256
+stimmen. Nachweis:Downloads/VERIFY-v0.35.0-boss.txt. Kein Merge/Console-Upload.
 
 ---
 

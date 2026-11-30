@@ -1,0 +1,22 @@
+Anonymous complete public download verification — 2026-11-30T19:25:50.775424+00:00
+PASS MayhemSurvivors-v0.35.0-boss-INFO.txt
+5004 bytes
+SHA256 d6c5da3f97db293c72d99ded70ceb2ea91ca522792c5e913edb3cb269f70d87a
+https://github.com/Whiskymitschuss/Match3/raw/refs/heads/feature/animated-bosses-v0.35.0/Downloads/MayhemSurvivors-v0.35.0-boss-INFO.txt
+PASS MayhemSurvivors-v0.35.0-boss-attacks.mp4
+4410916 bytes
+SHA256 dd1e2445423189db5032f905f848c088415cd26b7f55675c34d206f943acb0d1
+https://github.com/Whiskymitschuss/Match3/raw/refs/heads/feature/animated-bosses-v0.35.0/Downloads/MayhemSurvivors-v0.35.0-boss-attacks.mp4
+PASS MayhemSurvivors-v0.35.0-boss-docks.png
+1775815 bytes
+SHA256 c04c330ac248ca53880ca7a32816654ff011df1e7d228f1b01391d93af7eaa10
+https://github.com/Whiskymitschuss/Match3/raw/refs/heads/feature/animated-bosses-v0.35.0/Downloads/MayhemSurvivors-v0.35.0-boss-docks.png
+PASS MayhemSurvivors-v0.35.0-boss-reactor.png
+1460276 bytes
+SHA256 f2af83fed5e7232004ff7578726b3b33105219ceaf1efc3306ee5da48d28fad0
+https://github.com/Whiskymitschuss/Match3/raw/refs/heads/feature/animated-bosses-v0.35.0/Downloads/MayhemSurvivors-v0.35.0-boss-reactor.png
+PASS MayhemSurvivors-v0.35.0-boss-video-debug.apk
+85850596 bytes
+SHA256 cebd8d59170759b4690f8de5df9d37e3be6f834c6afcbba3659f6b4a682f928e
+https://github.com/Whiskymitschuss/Match3/raw/refs/heads/feature/animated-bosses-v0.35.0/Downloads/MayhemSurvivors-v0.35.0-boss-video-debug.apk
+All five complete downloads match local bytes and published binary SHA256 values; no authentication.

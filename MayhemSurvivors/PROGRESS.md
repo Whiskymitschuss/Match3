@@ -1,3 +1,7 @@
+Boss-Update übergeben. Nächster Schritt:Video-App auf dem Android-Handy aktualisieren,
+pro Arena Welle10 und die drei Signaturen testen;Kamerakomfort,Warnungen und Framezeiten
+auf echten Geräten abnehmen. Store-AAB separat noch offen.
+
 # Boss-Update0.35.0 / Video-APK Code45
 
 Zehn Arena-Endbosse mit je drei unterschiedlichen Signaturen:20 erweiterte Muster und
@@ -9,7 +13,9 @@ Details und alle Bossmuster:[BOSS_UPDATE.md](BOSS_UPDATE.md).
 30 native Angriffsrenders plus160 Eck-/Motion-Frames und tatsächlicher exportierter
 Ressourcen-Starttest bestanden. Video-APK gebaut und signiert;physischer Gerätetest offen.
 Store-Preset Code45 vorbereitet,kein neues Store-AAB gebaut/hochgeladen.
-Veröffentlichung/Downloadprüfung läuft.
+Veröffentlicht:feature/animated-bosses-v0.35.0 /Draft-PR #24.
+APK,MP4,INFO und zwei Spielbilder vollständig anonym heruntergeladen;Bytezahlen/SHA256
+stimmen. Nachweis:Downloads/VERIFY-v0.35.0-boss.txt. Kein Merge/Console-Upload.
 
 ---
 
