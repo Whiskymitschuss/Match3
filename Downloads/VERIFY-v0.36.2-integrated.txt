@@ -1,0 +1,10 @@
+Anonymous complete public download verification — 2026-12-01T06:34:30.481522+00:00
+PASS MayhemSurvivors-v0.36.2-integrated-video-debug.apk
+85854971 bytes
+SHA256 7cc7bad74f652c06f731278dc6fb7d2a2ea2840515f26c3f9310413471aaf78a
+https://github.com/Whiskymitschuss/Match3/raw/refs/heads/fix/integrated-arena-art-v0.36.2/Downloads/MayhemSurvivors-v0.36.2-integrated-video-debug.apk
+PASS INFO-v0.36.2-integrated.txt
+1942 bytes
+SHA256 d28d7e20cd45112c2150f3713b6b197d6c85db635875cf61f0ad24d43d236bb6
+https://github.com/Whiskymitschuss/Match3/raw/refs/heads/fix/integrated-arena-art-v0.36.2/Downloads/INFO-v0.36.2-integrated.txt
+Both complete downloads match local bytes and published binary SHA256 values; no authentication.

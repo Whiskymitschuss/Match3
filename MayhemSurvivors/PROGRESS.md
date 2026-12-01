@@ -41,7 +41,9 @@ Darstellung, Bildrate und Temperatur auf einem Android-Handy bleiben offen.
 
 Nächster Schritt: Video-App aktualisieren und die Bildwirkung im echten Kampf prüfen.
 Details: [LIVING_ARENAS.md](LIVING_ARENAS.md).
-Branch: fix/integrated-arena-art-v0.36.2. Veröffentlichung/Downloadprüfung folgen.
+Branch: fix/integrated-arena-art-v0.36.2 / Draft-PR #27.
+APK und INFO vollständig anonym von GitHub heruntergeladen; Bytezahlen und SHA256
+stimmen. Nachweis: Downloads/VERIFY-v0.36.2-integrated.txt. Kein Merge/Console-Upload.
 
 Frühere Übergaben sind nachfolgend historisch dokumentiert.
 
