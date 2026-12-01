@@ -141,7 +141,7 @@ ADDING: kotlin/reflect/reflect.kotlin_builtins
 [   0% ] [90m[1mexport[22m | Adding files...[39m[0m
 [  97% ] [90m[1mexport[22m | Aligning APK...[39m[0m
 [  98% ] [90m[1mexport[22m | Signing debug APK...[39m[0m
-Signing binary using: 
+Signing binary using:
 /workspace/toolchain/android/build-tools/36.1.0/apksigner sign --verbose --ks <REDACTED> --ks-pass pass:<REDACTED> --ks-key-alias <REDACTED> /workspace/publish-match3/MayhemSurvivors/builds/android/MayhemSurvivors-v0.36.1-motionfix-video-debug.apk
 Signed
 

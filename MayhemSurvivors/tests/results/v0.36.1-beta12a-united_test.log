@@ -421,8 +421,8 @@ PASS Boss reward cannot duplicate void 10
 PASS Arena final victory recorded void
 PASS All first-clear gifts once only void
 PASS Ten-world campaign has complete end
-PASS Live weapon damage flamer 
-PASS Cooldown and suitable upgrades flamer 
+PASS Live weapon damage flamer
+PASS Cooldown and suitable upgrades flamer
 PASS Live weapon damage flamer solar_fan
 PASS Cooldown and suitable upgrades flamer solar_fan
 PASS Live weapon damage flamer ash_rain
@@ -430,8 +430,8 @@ PASS Cooldown and suitable upgrades flamer ash_rain
 PASS Actual active ability and cooldown 6
 PASS Firestorm causes bounded tick damage
 PASS New skill clocks freeze on pause 6
-PASS Live weapon damage cryo 
-PASS Cooldown and suitable upgrades cryo 
+PASS Live weapon damage cryo
+PASS Cooldown and suitable upgrades cryo
 PASS Live weapon damage cryo ice_lance
 PASS Cooldown and suitable upgrades cryo ice_lance
 PASS Live weapon damage cryo frost_burst
@@ -439,8 +439,8 @@ PASS Cooldown and suitable upgrades cryo frost_burst
 PASS Actual active ability and cooldown 7
 PASS Freeze hits and stops normal enemies
 PASS New skill clocks freeze on pause 7
-PASS Live weapon damage tesla 
-PASS Cooldown and suitable upgrades tesla 
+PASS Live weapon damage tesla
+PASS Cooldown and suitable upgrades tesla
 PASS Live weapon damage tesla thunder_prism
 PASS Cooldown and suitable upgrades tesla thunder_prism
 PASS Live weapon damage tesla storm_grid
@@ -448,8 +448,8 @@ PASS Cooldown and suitable upgrades tesla storm_grid
 PASS Actual active ability and cooldown 8
 PASS Overcharge speeds attacks and chains
 PASS New skill clocks freeze on pause 8
-PASS Live weapon damage lance 
-PASS Cooldown and suitable upgrades lance 
+PASS Live weapon damage lance
+PASS Cooldown and suitable upgrades lance
 PASS Live weapon damage lance solar_pike
 PASS Cooldown and suitable upgrades lance solar_pike
 PASS Live weapon damage lance aegis_sweep
@@ -457,8 +457,8 @@ PASS Cooldown and suitable upgrades lance aegis_sweep
 PASS Actual active ability and cooldown 9
 PASS Shield absorbs actual damage
 PASS New skill clocks freeze on pause 9
-PASS Live weapon damage chakram 
-PASS Cooldown and suitable upgrades chakram 
+PASS Live weapon damage chakram
+PASS Cooldown and suitable upgrades chakram
 PASS Live weapon damage chakram twin_moon
 PASS Cooldown and suitable upgrades chakram twin_moon
 PASS Live weapon damage chakram dusk_spiral
