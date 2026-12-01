@@ -34,7 +34,9 @@ Store-Preset Code 47 vorbereitet; kein Store-AAB gebaut oder hochgeladen.
 Physischer Android-Test zu Darstellung, Bildrate und Temperatur bleibt offen.
 Nächster Schritt: Video-App aktualisieren und Arena 1/6 im normalen Kampf testen.
 Details: [LIVING_ARENAS.md](LIVING_ARENAS.md).
-Branch: fix/visible-arena-motion-v0.36.1. Veröffentlichung/Downloadprüfung folgen.
+Branch: fix/visible-arena-motion-v0.36.1 / Draft-PR #26.
+APK und INFO vollständig anonym von GitHub heruntergeladen; Bytezahlen und SHA256
+stimmen. Nachweis: Downloads/VERIFY-v0.36.1-motionfix.txt. Kein Merge/Console-Upload.
 
 Frühere Übergaben sind nachfolgend historisch dokumentiert.
 

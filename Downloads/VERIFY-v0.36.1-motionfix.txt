@@ -1,0 +1,10 @@
+Anonymous complete public download verification — 2026-12-01T05:57:22.083969+00:00
+PASS MayhemSurvivors-v0.36.1-motionfix-video-debug.apk
+85863354 bytes
+SHA256 a7532a20c41cfd8518a764ad337fa3f3144b7e0a7534d814ee06de39a9f5b4e1
+https://github.com/Whiskymitschuss/Match3/raw/refs/heads/fix/visible-arena-motion-v0.36.1/Downloads/MayhemSurvivors-v0.36.1-motionfix-video-debug.apk
+PASS INFO-v0.36.1-motionfix.txt
+1751 bytes
+SHA256 254607b2547edc4b6e61e573b377fd963661aee1789f9e2cf112520228bd561e
+https://github.com/Whiskymitschuss/Match3/raw/refs/heads/fix/visible-arena-motion-v0.36.1/Downloads/INFO-v0.36.1-motionfix.txt
+Both complete downloads match local bytes and published binary SHA256 values; no authentication.
