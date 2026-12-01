@@ -1,0 +1,2 @@
+7cc7bad74f652c06f731278dc6fb7d2a2ea2840515f26c3f9310413471aaf78a  MayhemSurvivors-v0.36.2-integrated-video-debug.apk
+d28d7e20cd45112c2150f3713b6b197d6c85db635875cf61f0ad24d43d236bb6  INFO-v0.36.2-integrated.txt

@@ -26,6 +26,78 @@ vec2 speaker(vec2 uv, vec4 area, float clock) {
  }
  return uv;
 }
+// Smooth world-space turbulence for reflected light and ventilation haze.
+// This changes illumination, never floor UVs, collision, actors or HUD.
+float hash21(vec2 p) {
+ p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);
+ return fract(p.x*p.y);
+}
+float mist_noise(vec2 p) {
+ vec2 i=floor(p);vec2 f=fract(p);f=f*f*(3.0-2.0*f);
+ return mix(mix(hash21(i),hash21(i+vec2(1.0,0.0)),f.x),mix(hash21(i+vec2(0.0,1.0)),hash21(i+vec2(1.0)),f.x),f.y);
+}
+vec3 atmosphere(vec2 uv,vec3 albedo,float t,float floor_mask) {
+ vec2 p=uv*vec2(8.0,5.3);
+ float cloud=mist_noise(p+vec2(-t*.11,t*.045));
+ float grain=detail>.25 ? mist_noise(p*2.7+vec2(t*.06,-t*.09)) : cloud;
+ float veil=smoothstep(.35,.8,cloud*.65+grain*.35);
+ float edge=exp(-pow((uv.x-.14)*8.0,2.0))+exp(-pow((uv.x-.86)*8.0,2.0));
+ // A changing shadow retains the original brushwork and metal grain.
+ vec3 delta=-albedo*veil*.13;
+ vec3 tint=vec3(.67,.72,.75);
+ float haze=.0;
+ if(arena_kind==0) {
+  // Dust catches warm workshop light, with moving overhead crane shadows.
+  float shadow=smoothstep(.72,.86,sin(uv.x*9.0+uv.y*4.0-t*.28)*.5+.5);
+  delta-=albedo*shadow*.12;
+  haze=veil*edge*.06;tint=vec3(.62,.54,.42);
+ } else if(arena_kind==1) {
+  // Reactor reflections are broken by the painted floor, not floating panels.
+  float ripple=sin(uv.x*32.0+sin(uv.y*17.0+t*.7)*1.8-t*1.35);
+  float sweep=pow(max(0.0,ripple),8.0)*(.3+.7*grain);
+  float pool=.45+.55*sin(uv.y*8.0+uv.x*3.0);
+  delta+=albedo*vec3(.07,.72,.61)*sweep*pool;
+  haze=veil*edge*.10;tint=vec3(.40,.66,.64);
+ } else if(arena_kind==2) {
+  float a=sin(uv.x*53.0+sin(uv.y*29.0+t*.9)*1.6+t*1.2);
+  float b=sin(uv.y*47.0+sin(uv.x*24.0-t*.7)*1.3-t*1.4);
+  float caustic=pow(max(0.0,a*b),5.0);
+  delta+=albedo*vec3(.22,.38,.48)*caustic;
+  haze=veil*edge*.065;tint=vec3(.48,.65,.76);
+ } else if(arena_kind==3) {
+  float fire=.45+.25*sin(t*2.1+uv.x*9.0)+.16*sin(t*3.7-uv.y*13.0);
+  delta+=albedo*vec3(.36,.14,.025)*fire*(.25+.75*grain);
+  haze=veil*edge*.075;tint=vec3(.63,.39,.25);
+ } else if(arena_kind==4) {
+  float leaves=smoothstep(.32,.68,sin(uv.x*25.0+sin(uv.y*22.0-t*.5))+sin(uv.y*23.0+t*.6));
+  delta-=albedo*leaves*.18;
+  haze=veil*edge*.05;tint=vec3(.53,.63,.40);
+ } else if(arena_kind==5) {
+  // Cold air drifts across the floor in irregular, translucent wisps.
+  float snow=mist_noise(uv*vec2(16.0,34.0)+vec2(-t*.45,t*.12));
+  float ribbons=pow(max(0.0,sin(uv.y*46.0+cloud*4.0-t*.9)),8.0);
+  haze=veil*edge*.10+ribbons*(.10+.12*grain)+smoothstep(.40,.75,snow)*.04;
+  tint=vec3(.90,.95,.98);
+  delta+=albedo*vec3(.04,.10,.17)*grain;
+ } else if(arena_kind==6) {
+  delta-=albedo*smoothstep(.35,.72,cloud)*.22;
+  haze=veil*edge*.07;tint=vec3(.57,.67,.76);
+ } else if(arena_kind==7) {
+  float glint=pow(max(0.0,sin(uv.x*24.0-uv.y*16.0+sin(uv.y*13.0)+t*.85)),10.0);
+  delta+=albedo*vec3(.36,.17,.48)*glint*(.25+.75*grain);
+  haze=veil*edge*.055;tint=vec3(.63,.53,.74);
+ } else if(arena_kind==8) {
+  float sweep=pow(max(0.0,sin(uv.x*9.0+uv.y*5.0+t*.8)),8.0);
+  delta+=albedo*vec3(.38,.09,.24)*sweep;
+  delta+=albedo*vec3(.04,.20,.25)*pow(max(0.0,sin(uv.x*7.0-uv.y*6.0-t*.6)),8.0);
+  haze=veil*edge*.055;tint=vec3(.67,.48,.65);
+ } else {
+  float wave=pow(max(0.0,sin(uv.x*19.0-uv.y*17.0+cloud*4.0-t*.7)),6.0);
+  delta+=albedo*vec3(.24,.12,.42)*wave;
+  haze=veil*(.025+edge*.07);tint=vec3(.56,.48,.73);
+ }
+ return (delta+(tint-albedo)*haze)*floor_mask*(.65+.35*detail);
+}
 void fragment() {
  vec2 uv=UV;
  vec4 original=texture(TEXTURE,uv);
@@ -88,5 +160,7 @@ void fragment() {
  if (first_rotor.z>0.0) { surface=mix(surface,texture(TEXTURE,first_rotor.xy),first_rotor.z); }
  vec3 second_rotor=rotor(uv,rotor_b,-t*1.1);
  if (second_rotor.z>0.0) { surface=mix(surface,texture(TEXTURE,second_rotor.xy),second_rotor.z); }
+ float floor_mask=smoothstep(.09,.16,uv.x)*(1.0-smoothstep(.84,.91,uv.x))*smoothstep(.10,.18,uv.y)*(1.0-smoothstep(.82,.90,uv.y));
+ light+=atmosphere(uv,surface.rgb,t,floor_mask);
  COLOR=vec4(clamp(surface.rgb+light,vec3(0.0),vec3(1.0)),surface.a);
 }

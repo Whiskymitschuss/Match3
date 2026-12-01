@@ -1,3 +1,52 @@
+# Integrierte Arenabewegung 0.36.2 / Video-App Code 48
+
+Das visuelle Feedback zu 0.36.1 wurde umgesetzt: Die stilfremden Bodenmaschinen
+und ihr zusätzlicher Knoten sind entfernt. Bewegung kommt aus vorhandenen gemalten
+Randobjekten und texturgebundener Beleuchtung: Reaktorreflexe, Schneeschleier,
+Wasserlicht, Staub- und Blattschatten sowie arenaeigene Lichteffekte.
+LOW verwendet vereinfachte Turbulenz, reduzierte Bewegung zeigt das Originalbild.
+Spielfläche, Warnflächen und Charaktere bleiben frei; Boden-UVs werden nicht verformt.
+
+57 Godot-Suiten / 10.792 CPU-Prüfungen bestanden. 71 native Hintergrundprüfungen;
+56 Prüfungen im normalen Kameraausschnitt auf drei Formaten mit Schrottplatz,
+Reaktorzone und Frostdepot in LOW/MEDIUM/HIGH, plus alle zehn Motive.
+Lichtbewegung wird im 600×400-Weltbereich nach 1,35 s gemessen:
+mindestens 4 % Pixel mit RGB-Differenz > 0,02. Kein Kontrasttest an Rotor-Symbolen.
+Die erste Materialabstimmung zeigte zu schwache Frostbewegung und wurde vor
+Abnahme überarbeitet. Im finalen Lauf sind alle Grafikprüfungen bestanden.
+Spielbilder von Mitte und Rand der Reaktorzone sowie Schrottplatz und Frostdepot
+visuell geprüft. Pixelbewegung alleine ist ausdrücklich kein Qualitätsbeweis für Art.
+Historische Traces 33/87, Python 5/0. Alle 26 Daten-JSONs und ursprünglichen
+Arena-PNGs bytegleich. Keine Balance-, Speicher-, Kamera- oder Fortschrittsänderung.
+
+Signiertes Video-Debug-APK gebaut, aus den tatsächlich exportierten Ressourcen
+nativ gerendert. Sichtbare Bewegung in den drei genannten Arenen auf allen
+Qualitäten, reduzierte Bewegung stabil, kein zusätzlicher Maschinenknoten.
+Alle zehn Hintergründe und bisherige Boss-Signaturen geprüft.
+Die Shaderdatei im APK stimmt bytegenau mit dem geprüften Quellshader überein.
+
+APK: MayhemSurvivors-v0.36.2-integrated-video-debug.apk
+Version: 0.36.2-video5 / Code 48
+Paket: com.rfworlds.mayhemsurvivors.studio / ausschließlich ARM64-v8a
+Bytes: 85854971
+SHA256: 7cc7bad74f652c06f731278dc6fb7d2a2ea2840515f26c3f9310413471aaf78a
+
+Gleicher Debug-Signer; v2/v3-Signatur, 16-KiB-ZIP-/ELF-Ausrichtung geprüft.
+minSDK 24 / targetSDK 36; kein Internetrecht, keine Profile/Tests/Schlüssel im APK.
+Keine arena_machinery-Ressourcen im Paket. Export ohne Parser-/Ressourcenfehler.
+ADB meldet mangels verbundenem Gerät „Connection refused“; Export/Signatur erfolgreich.
+Store-Preset Code 48 vorbereitet; kein Store-AAB gebaut oder hochgeladen.
+Native Tests sind Linux/GL-Compatibility, kein physischer Android-GPU-/FPS-Test.
+Darstellung, Bildrate und Temperatur auf einem Android-Handy bleiben offen.
+
+Nächster Schritt: Video-App aktualisieren und die Bildwirkung im echten Kampf prüfen.
+Details: [LIVING_ARENAS.md](LIVING_ARENAS.md).
+Branch: fix/integrated-arena-art-v0.36.2. Veröffentlichung/Downloadprüfung folgen.
+
+Frühere Übergaben sind nachfolgend historisch dokumentiert.
+
+---
+
 # Arenabewegung 0.36.1 / Video-App Code 47
 
 Fehler in Arena 1 und 6 reproduziert: Hauptanimationen lagen außerhalb der normalen

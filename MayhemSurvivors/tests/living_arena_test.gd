@@ -23,7 +23,7 @@ func run():
   check(a.fx.get_shader_parameter('arena_kind')==Living.IDS.find(id) and is_equal_approx(a.clock,4.25),'Distinct arena recipe and deterministic run clock '+id)
   check(a.material==a.fx and a.fx.get_shader_parameter('detail')==1.0,'HIGH activates one bounded material '+id)
   g.saved.settings.quality='MEDIUM';a.refresh();check(a.animation_enabled and a.fx.get_shader_parameter('detail')==.5,'MEDIUM keeps localized animation with lower reflection intensity '+id)
-  g.saved.settings.quality='LOW';a.refresh();check(a.material==null and not a.animation_enabled,'LOW bypasses shader entirely '+id)
+  g.saved.settings.quality='LOW';a.refresh();check(a.material==a.fx and a.animation_enabled and a.fx.get_shader_parameter('detail')==.25,'LOW retains integrated floor lighting without extra geometry '+id)
   g.saved.settings.quality='HIGH';g.saved.settings.reduced_motion=true;a.refresh();check(a.material==null and not a.animation_enabled,'Reduced motion restores original static illustration '+id)
   g.saved.settings.reduced_motion=false;a.refresh();check(a.material==a.fx and a.fx.get_instance_id()==material_id,'Preference switch reuses material and correct time '+id)
   for i in range(50):a.refresh()

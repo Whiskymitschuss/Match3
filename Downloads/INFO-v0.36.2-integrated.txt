@@ -1,0 +1,37 @@
+MAYHEM SURVIVORS — INTEGRIERTE ARENABEWEGUNG 0.36.2
+RF WORLDS | separate Video-Studio-App | Code 48
+
+Die aufgesetzten Bodenmaschinen aus 0.36.1 sind vollständig entfernt.
+Die Bewegung ist in die vorhandenen Arenaillustrationen eingearbeitet.
+
+NEU
+- Reaktorzone: türkise Bodenreflexe, Lichtfluss und vorhandene gemalte Lüfter.
+- Frostdepot: verwehte Schneeschleier auf Eis und vorhandene Kühltechnik.
+- Schrottplatz: warme Staubbeleuchtung und bewegte Kranschatten.
+- Alle zehn Arenen: passende Licht-, Wasser-, Pflanzen- oder Spektraleffekte.
+- Ursprüngliche Bodenstruktur bleibt erkennbar, Spielfläche bleibt frei.
+- Keine Verformung der Spieler, Gegner oder Warnflächen.
+- LOW vereinfacht Beleuchtung; reduzierte Bewegung zeigt das Originalbild.
+
+INSTALLATION
+Die bestehende Mayhem Video Studio App mit dieser APK aktualisieren.
+Gleiches separates Paket und Debug-Signer. Alle bisherigen Regie-Funktionen,
+15 Kämpfer und zehn Arenen bleiben freigeschaltet.
+Neue Szene starten; für animierte Kulisse reduzierte Bewegung ausschalten.
+Die normale Store-App und deren Spielstand bleiben separat.
+
+PRÜFUNG
+57 CPU-Suiten / 10.792 Prüfungen bestanden.
+56 native Prüfungen im normalen Kameraausschnitt, 71 Hintergrund-/Pausenprüfungen.
+Historische Ablaufvergleiche 33/87, Python 5/0.
+Die tatsächlich exportierten APK-Ressourcen zeigen dieselbe Bewegung in
+Schrottplatz, Reaktorzone und Frostdepot bei LOW/MEDIUM/HIGH.
+Alle zehn Hintergrundanimationen und bestehende Boss-Signaturen geprüft.
+Signatur, ARM64 und 16-KiB-Ausrichtung geprüft; kein Internetrecht.
+Kein Maschinen-Skript, keine Testprofile oder Schlüssel im APK.
+Kein neuer Store-Build oder Upload. Physischer Android-Test für Darstellung,
+Bildrate und Temperatur bleibt offen; native Grafikprüfung erfolgte unter Linux.
+
+APK: MayhemSurvivors-v0.36.2-integrated-video-debug.apk
+Bytes: 85854971
+SHA256: 7cc7bad74f652c06f731278dc6fb7d2a2ea2840515f26c3f9310413471aaf78a

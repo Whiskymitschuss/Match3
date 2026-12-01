@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b5l0uv6vtjc7u"
-path="res://.godot/imported/visible_scrapyard.png-543b003615eb0de4ad495d15646a098e.ctex"
+uid="uid://u4lw66ye36ir"
+path="res://.godot/imported/integrated_reactor_corner.png-f1d12964bdce3ea7e49f03cc68372a21.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://tests/visible_scrapyard.png"
-dest_files=["res://.godot/imported/visible_scrapyard.png-543b003615eb0de4ad495d15646a098e.ctex"]
+source_file="res://tests/integrated_reactor_corner.png"
+dest_files=["res://.godot/imported/integrated_reactor_corner.png-f1d12964bdce3ea7e49f03cc68372a21.ctex"]
 
 [params]
 

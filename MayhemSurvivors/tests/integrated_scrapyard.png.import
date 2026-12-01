@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://u0jaw8yjshpc"
-path="res://.godot/imported/visible_frost.png-e61024505f46d23b864d8fef96599619.ctex"
+uid="uid://d4mt3nitbbj2h"
+path="res://.godot/imported/integrated_scrapyard.png-36a000472faf851ffa30dd6d3f48a788.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://tests/visible_frost.png"
-dest_files=["res://.godot/imported/visible_frost.png-e61024505f46d23b864d8fef96599619.ctex"]
+source_file="res://tests/integrated_scrapyard.png"
+dest_files=["res://.godot/imported/integrated_scrapyard.png-36a000472faf851ffa30dd6d3f48a788.ctex"]
 
 [params]
 

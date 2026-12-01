@@ -1,0 +1,46 @@
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+PASS Only the original painted floor is animated: scrapyard LOW
+PASS Only the original painted floor is animated: scrapyard MEDIUM
+PASS Only the original painted floor is animated: scrapyard HIGH
+PASS Reduced motion restores unmodified original artwork: scrapyard
+PASS Only the original painted floor is animated: reactor LOW
+PASS Only the original painted floor is animated: reactor MEDIUM
+PASS Only the original painted floor is animated: reactor HIGH
+PASS Reduced motion restores unmodified original artwork: reactor
+PASS Only the original painted floor is animated: docks LOW
+PASS Only the original painted floor is animated: docks MEDIUM
+PASS Only the original painted floor is animated: docks HIGH
+PASS Reduced motion restores unmodified original artwork: docks
+PASS Only the original painted floor is animated: foundry LOW
+PASS Only the original painted floor is animated: foundry MEDIUM
+PASS Only the original painted floor is animated: foundry HIGH
+PASS Reduced motion restores unmodified original artwork: foundry
+PASS Only the original painted floor is animated: gardens LOW
+PASS Only the original painted floor is animated: gardens MEDIUM
+PASS Only the original painted floor is animated: gardens HIGH
+PASS Reduced motion restores unmodified original artwork: gardens
+PASS Only the original painted floor is animated: frost LOW
+PASS Only the original painted floor is animated: frost MEDIUM
+PASS Only the original painted floor is animated: frost HIGH
+PASS Reduced motion restores unmodified original artwork: frost
+PASS Only the original painted floor is animated: storm LOW
+PASS Only the original painted floor is animated: storm MEDIUM
+PASS Only the original painted floor is animated: storm HIGH
+PASS Reduced motion restores unmodified original artwork: storm
+PASS Only the original painted floor is animated: crystal LOW
+PASS Only the original painted floor is animated: crystal MEDIUM
+PASS Only the original painted floor is animated: crystal HIGH
+PASS Reduced motion restores unmodified original artwork: crystal
+PASS Only the original painted floor is animated: carnival LOW
+PASS Only the original painted floor is animated: carnival MEDIUM
+PASS Only the original painted floor is animated: carnival HIGH
+PASS Reduced motion restores unmodified original artwork: carnival
+PASS Only the original painted floor is animated: void LOW
+PASS Only the original painted floor is animated: void MEDIUM
+PASS Only the original painted floor is animated: void HIGH
+PASS Reduced motion restores unmodified original artwork: void
+PASS Environment alters no actors,RNG,HP,timer,movement or economy
+PASS No overlay above combat or distortion of actors
+PASS No background rendering in main menu
+ARENA ATMOSPHERE RESULT 43 passed, 0 failed

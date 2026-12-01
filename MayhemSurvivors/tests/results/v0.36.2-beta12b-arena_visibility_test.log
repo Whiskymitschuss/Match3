@@ -1,0 +1,99 @@
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:364)
+OpenGL API 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 19.1.7, 256 bits)
+
+MEASURE scrapyard (1280, 720) LOW changed_pixels=0.16876953680023
+PASS Visible texture-integrated light movement scrapyard LOW (1280, 720)
+MEASURE scrapyard (1280, 720) MEDIUM changed_pixels=0.19116226200625
+PASS Visible texture-integrated light movement scrapyard MEDIUM (1280, 720)
+MEASURE scrapyard (1280, 720) HIGH changed_pixels=0.20897982381358
+PASS Visible texture-integrated light movement scrapyard HIGH (1280, 720)
+PASS Reduced motion remains still scrapyard (1280, 720)
+MEASURE reactor (1280, 720) LOW changed_pixels=0.09371980676329
+PASS Visible texture-integrated light movement reactor LOW (1280, 720)
+MEASURE reactor (1280, 720) MEDIUM changed_pixels=0.04720090934925
+PASS Visible texture-integrated light movement reactor MEDIUM (1280, 720)
+MEASURE reactor (1280, 720) HIGH changed_pixels=0.16660983233873
+PASS Visible texture-integrated light movement reactor HIGH (1280, 720)
+PASS Reduced motion remains still reactor (1280, 720)
+MEASURE frost (1280, 720) LOW changed_pixels=0.36618357487923
+PASS Visible texture-integrated light movement frost LOW (1280, 720)
+MEASURE frost (1280, 720) MEDIUM changed_pixels=0.37598749644785
+PASS Visible texture-integrated light movement frost MEDIUM (1280, 720)
+MEASURE frost (1280, 720) HIGH changed_pixels=0.43699914748508
+PASS Visible texture-integrated light movement frost HIGH (1280, 720)
+PASS Reduced motion remains still frost (1280, 720)
+MEASURE scrapyard (1600, 720) LOW changed_pixels=0.16876953680023
+PASS Visible texture-integrated light movement scrapyard LOW (1600, 720)
+MEASURE scrapyard (1600, 720) MEDIUM changed_pixels=0.19116226200625
+PASS Visible texture-integrated light movement scrapyard MEDIUM (1600, 720)
+MEASURE scrapyard (1600, 720) HIGH changed_pixels=0.20897982381358
+PASS Visible texture-integrated light movement scrapyard HIGH (1600, 720)
+PASS Reduced motion remains still scrapyard (1600, 720)
+MEASURE reactor (1600, 720) LOW changed_pixels=0.09371980676329
+PASS Visible texture-integrated light movement reactor LOW (1600, 720)
+MEASURE reactor (1600, 720) MEDIUM changed_pixels=0.04720090934925
+PASS Visible texture-integrated light movement reactor MEDIUM (1600, 720)
+MEASURE reactor (1600, 720) HIGH changed_pixels=0.16660983233873
+PASS Visible texture-integrated light movement reactor HIGH (1600, 720)
+PASS Reduced motion remains still reactor (1600, 720)
+MEASURE frost (1600, 720) LOW changed_pixels=0.36618357487923
+PASS Visible texture-integrated light movement frost LOW (1600, 720)
+MEASURE frost (1600, 720) MEDIUM changed_pixels=0.37598749644785
+PASS Visible texture-integrated light movement frost MEDIUM (1600, 720)
+MEASURE frost (1600, 720) HIGH changed_pixels=0.43699914748508
+PASS Visible texture-integrated light movement frost HIGH (1600, 720)
+PASS Reduced motion remains still frost (1600, 720)
+MEASURE scrapyard (1024, 768) LOW changed_pixels=0.16865500176741
+PASS Visible texture-integrated light movement scrapyard LOW (1024, 768)
+MEASURE scrapyard (1024, 768) MEDIUM changed_pixels=0.19202898550725
+PASS Visible texture-integrated light movement scrapyard MEDIUM (1024, 768)
+MEASURE scrapyard (1024, 768) HIGH changed_pixels=0.20957051961824
+PASS Visible texture-integrated light movement scrapyard HIGH (1024, 768)
+PASS Reduced motion remains still scrapyard (1024, 768)
+MEASURE reactor (1024, 768) LOW changed_pixels=0.0951307882644
+PASS Visible texture-integrated light movement reactor LOW (1024, 768)
+MEASURE reactor (1024, 768) MEDIUM changed_pixels=0.04882467302934
+PASS Visible texture-integrated light movement reactor MEDIUM (1024, 768)
+MEASURE reactor (1024, 768) HIGH changed_pixels=0.16830151997172
+PASS Visible texture-integrated light movement reactor HIGH (1024, 768)
+PASS Reduced motion remains still reactor (1024, 768)
+MEASURE frost (1024, 768) LOW changed_pixels=0.36558854718982
+PASS Visible texture-integrated light movement frost LOW (1024, 768)
+MEASURE frost (1024, 768) MEDIUM changed_pixels=0.37473488865323
+PASS Visible texture-integrated light movement frost MEDIUM (1024, 768)
+MEASURE frost (1024, 768) HIGH changed_pixels=0.43624072110286
+PASS Visible texture-integrated light movement frost HIGH (1024, 768)
+PASS Reduced motion remains still frost (1024, 768)
+MOTIF scrapyard motion=0.20897982381358
+PASS Integrated environment moves in normal camera scrapyard
+PASS No added floor machinery or panels scrapyard
+MOTIF reactor motion=0.16660983233873
+PASS Integrated environment moves in normal camera reactor
+PASS No added floor machinery or panels reactor
+MOTIF docks motion=0.28405797101449
+PASS Integrated environment moves in normal camera docks
+PASS No added floor machinery or panels docks
+MOTIF foundry motion=0.32958226768968
+PASS Integrated environment moves in normal camera foundry
+PASS No added floor machinery or panels foundry
+MOTIF gardens motion=0.17374254049446
+PASS Integrated environment moves in normal camera gardens
+PASS No added floor machinery or panels gardens
+MOTIF frost motion=0.43699914748508
+PASS Integrated environment moves in normal camera frost
+PASS No added floor machinery or panels frost
+MOTIF storm motion=0.23725490196078
+PASS Integrated environment moves in normal camera storm
+PASS No added floor machinery or panels storm
+MOTIF crystal motion=0.18712702472293
+PASS Integrated environment moves in normal camera crystal
+PASS No added floor machinery or panels crystal
+MOTIF carnival motion=0.85569764137539
+PASS Integrated environment moves in normal camera carnival
+PASS No added floor machinery or panels carnival
+MOTIF void motion=0.50417732310315
+PASS Integrated environment moves in normal camera void
+PASS No added floor machinery or panels void
+ARENA VISIBILITY RESULT 56 passed, 0 failed
