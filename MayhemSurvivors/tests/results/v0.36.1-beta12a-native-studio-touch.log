@@ -1,0 +1,50 @@
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:364)
+OpenGL API 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 19.1.7, 256 bits)
+
+PASS Ordinary build keeps video feature disabled
+PASS No unlocks or director entry outside feature build
+PASS Video studio is the primary menu entry without overlap
+PASS All 15 heroes and 10 arenas available
+PASS Every collection item,skin,spell and budget unlocked
+PASS Mastery style bruiser
+PASS Mastery style sparky
+PASS Mastery style shade
+PASS Mastery style twinkle
+PASS Mastery style kicksy
+PASS Mastery style steelfist
+PASS Mastery style cinder
+PASS Mastery style frosty
+PASS Mastery style volt
+PASS Mastery style rook
+PASS Mastery style nyx
+PASS Mastery style viper
+PASS Mastery style echo
+PASS Mastery style nova
+PASS Mastery style rivet
+PASS Scrollable director setup actually constructed
+PASS Independent weapon slot callback
+PASS Independent outfit callback
+PASS Start directly into selected boss wave
+PASS Configured health,level,power,rate and slots applied
+PASS Weapon evolution installed without shop
+PASS Real wave boss starts at chosen health/phase
+PASS Video runs never create campaign resume snapshots
+PASS Invulnerability prevents real incoming damage
+PASS Frozen timer,no automatic spawns,no XP modal
+PASS Twelve real enemies spawned on demand
+PASS Manual spawn cap remains 100
+PASS Four coin tiers and XP available for footage
+PASS Clean video view and slow motion active
+PASS Three fingers restore paused director from clean view
+PASS Continue applies settings and restores clean recording
+PASS Android pause path restores visible UI and ordinary clock
+PASS Regie remains reachable from pause
+PASS Arbitrary later wave uses real endless rules
+PASS Scene can restart with another hero and matching rig
+PASS Leaving studio resets clock,HUD and active cheats
+PASS Actual hidden-HUD joystick still moves analog input
+PASS Actual native three-finger gesture opens director
+PASS Actual touch applies director settings and resumes
+VIDEO STUDIO RESULT 44 passed, 0 failed

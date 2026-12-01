@@ -124,7 +124,7 @@ func show():
  Engine.time_scale=1;game.ui_root.visible=true
  if is_instance_valid(director_button):director_button.hide()
  game.stick_id=-1;game.stick_pos=Vector2.ZERO;game.move_input=Vector2.ZERO;game.ability_touch_ids.clear();game.equipped_spell.touch_ids.clear()
- game.backdrop('VIDEO STUDIO','Alles frei / eigene Video-App / Regie jederzeit mit 3 Fingern öffnen')
+ game.backdrop('VIDEO STUDIO','Alles frei / '+('KULISSE: RUHIG' if game.saved.settings.reduced_motion else 'KULISSE: BEWEGUNG IM KAMPF')+' / Regie mit 3 Fingern')
  var scroll=ScrollContainer.new();scroll.name='StudioSettings';scroll.position=Vector2(100,260);scroll.size=Vector2(1720,645);scroll.horizontal_scroll_mode=ScrollContainer.SCROLL_MODE_DISABLED;game.ui_root.add_child(scroll)
  var box=VBoxContainer.new();box.custom_minimum_size.x=1660;box.add_theme_constant_override('separation',12);scroll.add_child(box)
  choice(box,'KÄMPFER',R.HEROES,R.HEROES[fighter],func(id):fighter=R.HEROES.find(id);weapon_ids=[R.STARTERS[id],'','',''];weapon_specs=['','','',''];show())
@@ -153,6 +153,7 @@ func show():
  number(box,'RUN-COINS',run_coins,0,1000000,100,func(v):run_coins=int(v))
  number(box,'ZEITLUPE / TEMPO ×',timescale,.1,2,.1,func(v):timescale=v)
  number(box,'KAMERA-ZOOM × (1 = dynamisch)',zoom,.6,1.8,.05,func(v):zoom=v)
+ toggle(box,'REDUZIERTE BEWEGUNG (auch Kulisse)',bool(game.saved.settings.reduced_motion),func(v):game.saved.settings.reduced_motion=v)
  toggle(box,'UNVERWUNDBAR',invincible,func(v):invincible=v)
  toggle(box,'WELLENTIMER ANHALTEN',freeze_timer,func(v):freeze_timer=v)
  toggle(box,'LEVEL-UP-MENÜS VERHINDERN',hold_level,func(v):hold_level=v)

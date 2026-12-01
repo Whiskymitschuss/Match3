@@ -1,0 +1,86 @@
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:364)
+OpenGL API 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 19.1.7, 256 bits)
+
+MEASURE scrapyard (1280, 720) LOW old=0.0 fixed=0.23655913978495 pixels=[P: (264, 122), S: (107, 61)]
+PASS Reproduced weak old animation in actual camera view scrapyard LOW (1280, 720)
+PASS Visible high-contrast mechanical motion in actual camera view scrapyard LOW (1280, 720)
+MEASURE scrapyard (1280, 720) MEDIUM old=0.0 fixed=0.37873357228196 pixels=[P: (264, 122), S: (107, 61)]
+PASS Reproduced weak old animation in actual camera view scrapyard MEDIUM (1280, 720)
+PASS Visible high-contrast mechanical motion in actual camera view scrapyard MEDIUM (1280, 720)
+MEASURE scrapyard (1280, 720) HIGH old=0.0 fixed=0.37873357228196 pixels=[P: (264, 122), S: (107, 61)]
+PASS Reproduced weak old animation in actual camera view scrapyard HIGH (1280, 720)
+PASS Visible high-contrast mechanical motion in actual camera view scrapyard HIGH (1280, 720)
+PASS Reduced motion remains still in normal view scrapyard (1280, 720)
+MEASURE frost (1280, 720) LOW old=0.0 fixed=0.23655913978495 pixels=[P: (264, 122), S: (107, 61)]
+PASS Reproduced weak old animation in actual camera view frost LOW (1280, 720)
+PASS Visible high-contrast mechanical motion in actual camera view frost LOW (1280, 720)
+MEASURE frost (1280, 720) MEDIUM old=0.0 fixed=0.37096774193548 pixels=[P: (264, 122), S: (107, 61)]
+PASS Reproduced weak old animation in actual camera view frost MEDIUM (1280, 720)
+PASS Visible high-contrast mechanical motion in actual camera view frost MEDIUM (1280, 720)
+MEASURE frost (1280, 720) HIGH old=0.0 fixed=0.37096774193548 pixels=[P: (264, 122), S: (107, 61)]
+PASS Reproduced weak old animation in actual camera view frost HIGH (1280, 720)
+PASS Visible high-contrast mechanical motion in actual camera view frost HIGH (1280, 720)
+PASS Reduced motion remains still in normal view frost (1280, 720)
+MEASURE scrapyard (1600, 720) LOW old=0.0 fixed=0.23655913978495 pixels=[P: (424, 122), S: (107, 61)]
+PASS Reproduced weak old animation in actual camera view scrapyard LOW (1600, 720)
+PASS Visible high-contrast mechanical motion in actual camera view scrapyard LOW (1600, 720)
+MEASURE scrapyard (1600, 720) MEDIUM old=0.0 fixed=0.37873357228196 pixels=[P: (424, 122), S: (107, 61)]
+PASS Reproduced weak old animation in actual camera view scrapyard MEDIUM (1600, 720)
+PASS Visible high-contrast mechanical motion in actual camera view scrapyard MEDIUM (1600, 720)
+MEASURE scrapyard (1600, 720) HIGH old=0.0 fixed=0.37873357228196 pixels=[P: (424, 122), S: (107, 61)]
+PASS Reproduced weak old animation in actual camera view scrapyard HIGH (1600, 720)
+PASS Visible high-contrast mechanical motion in actual camera view scrapyard HIGH (1600, 720)
+PASS Reduced motion remains still in normal view scrapyard (1600, 720)
+MEASURE frost (1600, 720) LOW old=0.0 fixed=0.23655913978495 pixels=[P: (424, 122), S: (107, 61)]
+PASS Reproduced weak old animation in actual camera view frost LOW (1600, 720)
+PASS Visible high-contrast mechanical motion in actual camera view frost LOW (1600, 720)
+MEASURE frost (1600, 720) MEDIUM old=0.0 fixed=0.37096774193548 pixels=[P: (424, 122), S: (107, 61)]
+PASS Reproduced weak old animation in actual camera view frost MEDIUM (1600, 720)
+PASS Visible high-contrast mechanical motion in actual camera view frost MEDIUM (1600, 720)
+MEASURE frost (1600, 720) HIGH old=0.0 fixed=0.37096774193548 pixels=[P: (424, 122), S: (107, 61)]
+PASS Reproduced weak old animation in actual camera view frost HIGH (1600, 720)
+PASS Visible high-contrast mechanical motion in actual camera view frost HIGH (1600, 720)
+PASS Reduced motion remains still in normal view frost (1600, 720)
+MEASURE scrapyard (1024, 768) LOW old=0.0 fixed=0.21953488372093 pixels=[P: (211, 193), S: (85, 49)]
+PASS Reproduced weak old animation in actual camera view scrapyard LOW (1024, 768)
+PASS Visible high-contrast mechanical motion in actual camera view scrapyard LOW (1024, 768)
+MEASURE scrapyard (1024, 768) MEDIUM old=0.0 fixed=0.37488372093023 pixels=[P: (211, 193), S: (85, 49)]
+PASS Reproduced weak old animation in actual camera view scrapyard MEDIUM (1024, 768)
+PASS Visible high-contrast mechanical motion in actual camera view scrapyard MEDIUM (1024, 768)
+MEASURE scrapyard (1024, 768) HIGH old=0.0 fixed=0.37488372093023 pixels=[P: (211, 193), S: (85, 49)]
+PASS Reproduced weak old animation in actual camera view scrapyard HIGH (1024, 768)
+PASS Visible high-contrast mechanical motion in actual camera view scrapyard HIGH (1024, 768)
+PASS Reduced motion remains still in normal view scrapyard (1024, 768)
+MEASURE frost (1024, 768) LOW old=0.0 fixed=0.21953488372093 pixels=[P: (211, 193), S: (85, 49)]
+PASS Reproduced weak old animation in actual camera view frost LOW (1024, 768)
+PASS Visible high-contrast mechanical motion in actual camera view frost LOW (1024, 768)
+MEASURE frost (1024, 768) MEDIUM old=0.0 fixed=0.37767441860465 pixels=[P: (211, 193), S: (85, 49)]
+PASS Reproduced weak old animation in actual camera view frost MEDIUM (1024, 768)
+PASS Visible high-contrast mechanical motion in actual camera view frost MEDIUM (1024, 768)
+MEASURE frost (1024, 768) HIGH old=0.0 fixed=0.37767441860465 pixels=[P: (211, 193), S: (85, 49)]
+PASS Reproduced weak old animation in actual camera view frost HIGH (1024, 768)
+PASS Visible high-contrast mechanical motion in actual camera view frost HIGH (1024, 768)
+PASS Reduced motion remains still in normal view frost (1024, 768)
+MOTIF scrapyard motion=0.37488372093023
+PASS Recognizable floor motion for scrapyard
+MOTIF reactor motion=0.21023255813953
+PASS Recognizable floor motion for reactor
+MOTIF docks motion=0.31720930232558
+PASS Recognizable floor motion for docks
+MOTIF foundry motion=0.06418604651163
+PASS Recognizable floor motion for foundry
+MOTIF gardens motion=0.2
+PASS Recognizable floor motion for gardens
+MOTIF frost motion=0.37767441860465
+PASS Recognizable floor motion for frost
+MOTIF storm motion=0.37488372093023
+PASS Recognizable floor motion for storm
+MOTIF crystal motion=0.27162790697674
+PASS Recognizable floor motion for crystal
+MOTIF carnival motion=0.37116279069767
+PASS Recognizable floor motion for carnival
+MOTIF void motion=0.33674418604651
+PASS Recognizable floor motion for void
+ARENA VISIBILITY RESULT 52 passed, 0 failed
