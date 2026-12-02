@@ -26,7 +26,9 @@ Bytes: 83831543
 SHA256: 981ff9209b74a478f687ef1e6ad539d2e8380ebd4f11d7527089295dc10b651a
 Upload-Zertifikat SHA256: 2a1895fa8d27ed97530ce018f9ccaed3e7b28243625cf1efb4aceaf74d234f8c
 
-Branch: feature/tester-feedback-v0.37.0. Veröffentlichung/Downloadprüfung folgen.
+Branch: feature/tester-feedback-v0.37.0 / Draft-PR #28.
+AAB, Versionshinweise und INFO vollständig anonym von GitHub heruntergeladen;
+Bytezahlen und SHA256 stimmen. Nachweis: Downloads/VERIFY-v0.37.0-beta13.txt.
 Kein Console-Upload, keine Freigabe und kein Merge ausgeführt.
 Nächster Schritt: AAB im vorhandenen internen Test hochladen, Bruiser/Sparky vergleichen.
 
