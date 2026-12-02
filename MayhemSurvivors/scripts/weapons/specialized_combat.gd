@@ -35,7 +35,7 @@ func fire(w:Dictionary,d:Dictionary,power:float,dt:float):
 	w.clock-=dt
 	if w.clock>0:return
 	var reach:float=(float(base.reach)+10*(w.level-1))*float(d.get('reach',1.0))
-	var target=game.nearest(game.player.position,reach)
+	var target=game.weapon_manager.melee_target(float(d.radius) if w.spec=='quake' else reach) if w.id=='hammer' and game.united.enabled else game.nearest(game.player.position,reach)
 	if target==null:return
 	w.clock=float(base.cooldown)/game.attack_mult/(1+.06*(w.level-1))*float(d.get('cooldown',1.0))
 	var direction:Vector2=(target.pos-game.player.position).normalized()

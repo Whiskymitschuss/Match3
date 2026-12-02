@@ -19,4 +19,5 @@ func show():
 		var action=actions[i];game.button('ÖFFNEN',Vector2(x+25,770),Vector2(500,85),func():game.queue_ui_action(action))
 	game.button('HAUPTMENÜ',Vector2(100,965),Vector2(530,85),func():game.queue_ui_action(game.main_menu))
 	game.button('BESTENLISTEN',Vector2(660,965),Vector2(580,85),func():game.queue_ui_action(func():game.leaderboards_view.show()))
+	game.button('STATISTIK',Vector2(1270,965),Vector2(550,85),func():game.queue_ui_action(game.statistics))
 	game.ui_back_action=game.main_menu;game.ui_back_priority=3

@@ -1,0 +1,39 @@
+RF WORLDS | MAYHEM SURVIVORS | BETA 13
+
+Datei: MayhemSurvivors-v0.37.0-beta13-store.aab
+Version: 0.37.0-beta13 / Versionscode 49
+Paket: com.rfworlds.mayhemsurvivors
+Build: signiertes Release-App-Bundle für Google Play, ARM64-v8a
+Kein Video-Studio-Build. Neue Profile starten mit Sparky, Bruiser als weiterem
+Starter und null Währungen. Bestehender Fortschritt wird nicht zurückgesetzt.
+
+PLAY CONSOLE
+Vorhandene App öffnen > Testen > Interner Test > Neues Release erstellen.
+Die AAB-Datei hochladen. Release-Name: 0.37.0-beta13.
+Versionshinweise aus RELEASE_NOTES-v0.37.0-beta13.txt einfügen, prüfen und
+für die Tester bereitstellen. Dieses Bundle ist keine direkt installierbare APK.
+Es wurde von uns nicht in Play Console hochgeladen.
+
+ÄNDERUNGEN
+Der dynamische Joystick reagiert auf die ganze Bewegungshälfte. Er sitzt exakt
+unter dem Finger und startet auch nahe dem Rand ohne ungewollte Bewegung.
+Pause und Fähigkeitsbuttons bleiben geschützt. Fester Joystick ist weiterhin
+wählbar: Einstellungen > Steuerung > Touchlayout anpassen.
+Bruiser: Hammerreichweite 190 statt 145; die Zielsuche berücksichtigt Gegnerkörper.
+Schaden und Cooldown bleiben gleich. Treffer-VFX und Shopanzeige sind angepasst.
+Das Hauptmenü hat weniger Einstiege. Spielen > Kämpfer > Weiter zur Arena.
+Statistik liegt in Extras. Sammlung kehrt zum passenden Ausgangsmenü zurück.
+Die zuletzt überarbeiteten Arenen und Bossangriffe sind ebenfalls enthalten.
+
+PRÜFUNG
+Vollständiger Lauf mit 58 CPU-Suiten; abschließende gezielte Prüfungen und
+98 native Prüfungen mit echten Touch-Ereignissen aus den AAB-Ressourcen bestanden.
+Neue Profilwerte und deaktiviertes Video-Studio aus dem Export geprüft.
+Signatur stimmt mit dem bestehenden Upload-Schlüssel überein; bundletool validate,
+ARM64/16-KiB-ELF-Ausrichtung, Version/Paket und Ausschluss von Profilen/Schlüsseln geprüft.
+Kein Internetrecht. Physischer Android-Test und menschlicher Balancevergleich
+Sparky/Bruiser stehen weiterhin aus.
+
+Bytes: 83831543
+SHA256: 981ff9209b74a478f687ef1e6ad539d2e8380ebd4f11d7527089295dc10b651a
+Upload-Zertifikat SHA256: 2a1895fa8d27ed97530ce018f9ccaed3e7b28243625cf1efb4aceaf74d234f8c

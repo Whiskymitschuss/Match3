@@ -1,0 +1,140 @@
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+[   0% ] [90m[1mfirst_scan_filesystem[22m | Started Project initialization (5 steps)[39m[0m
+[   0% ] [90m[1mfirst_scan_filesystem[22m | Scanning file structure...[39m[0m
+[  16% ] [90m[1mfirst_scan_filesystem[22m | Loading global class names...[39m[0m
+[  33% ] [90m[1mfirst_scan_filesystem[22m | Verifying GDExtensions...[39m[0m
+[  50% ] [90m[1mfirst_scan_filesystem[22m | Creating autoload scripts...[39m[0m
+[  66% ] [90m[1mfirst_scan_filesystem[22m | Initializing plugins...[39m[0m
+[  83% ] [90m[1mfirst_scan_filesystem[22m | Starting file scan...[39m[0m
+[92m[ DONE ][39m [1mfirst_scan_filesystem[22m
+[0m
+[   0% ] [90m[1mupdate_scripts_classes[22m | Started Registering global classes... (5 steps)[39m[0m
+[   0% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  16% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  33% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  50% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  66% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[92m[ DONE ][39m [1mupdate_scripts_classes[22m
+[0m
+[   0% ] [90m[1mexport[22m | Started Exporting for Android (105 steps)[39m[0m
+0 param: --xr_mode_regular
+1 param: --xr-mode
+2 param: off
+3 param: --fullscreen
+4 param: --edge_to_edge
+5 param: --background_color
+6 param: #000000
+ERROR: Export: Building of Android project failed, check output for the error:
+
+Starting a Gradle Daemon (subsequent builds will be faster)
+
+> Configure project :
+Unable to initialize metrics, ensure /home/agent/.android is writable, details: /home/agent/.android/analytics.settings (No such file or directory)
+WARNING: The option setting 'android.overridePathCheck=true' is experimental.
+The current default is 'false'.
+WARNING: We recommend using a newer Android Gradle plugin to use compileSdk = 36
+
+This Android Gradle plugin (8.6.1) was tested up to compileSdk = 35.
+
+You are strongly encouraged to update your project to use a newer
+Android Gradle plugin that has been tested with compileSdk = 36.
+
+If you are already using the latest version of the Android Gradle plugin,
+you may need to wait until a newer version with support for compileSdk = 36 is available.
+
+For more information refer to the compatibility table:
+https://d.android.com/r/tools/api-level-support
+
+To suppress this warning, add/update
+    android.suppressUnsupportedCompileSdk=36
+to this project's gradle.properties.
+
+> Task :validateJavaVersion UP-TO-DATE
+> Task :clean UP-TO-DATE
+> Task :assetPackInstallTime:clean
+> Task :preBuild UP-TO-DATE
+> Task :preStandardReleaseBuild UP-TO-DATE
+> Task :assetPackInstallTime:generateAssetPackManifest
+> Task :generateStandardReleaseResValues
+> Task :processStandardReleaseAssetPackManifests
+> Task :mapStandardReleaseSourceSetPaths
+> Task :generateStandardReleaseResources
+> Task :linkStandardReleaseManifestForAssetPacks
+> Task :mergeStandardReleaseResources
+> Task :createStandardReleaseCompatibleScreenManifests
+> Task :extractDeepLinksStandardRelease
+
+> Task :processStandardReleaseMainManifest
+/workspace/publish-match3/MayhemSurvivors/android/build/src/release/AndroidManifest.xml:22:9-124 Warning:
+	meta-data#org.godotengine.rendering.method was tagged at AndroidManifest.xml:22 to replace another declaration but no other declaration present
+/workspace/publish-match3/MayhemSurvivors/android/build/src/release/AndroidManifest.xml:23:9-118 Warning:
+	meta-data#org.godotengine.editor.version was tagged at AndroidManifest.xml:23 to replace another declaration but no other declaration present
+
+> Task :assetPackStandardReleasePreBundleTask
+> Task :processStandardReleaseManifest
+> Task :processApplicationManifestStandardReleaseForBundle
+> Task :checkStandardReleaseAarMetadata
+> Task :packageStandardReleaseResources
+> Task :processStandardReleaseManifestForPackage
+> Task :parseStandardReleaseLocalResources
+> Task :extractStandardReleaseVersionControlInfo
+> Task :checkStandardReleaseDuplicateClasses
+> Task :processStandardReleaseResources
+> Task :buildKotlinToolingMetadata
+> Task :checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :generateStandardReleaseBuildConfig
+> Task :compileStandardReleaseKotlin NO-SOURCE
+> Task :javaPreCompileStandardRelease
+> Task :bundleStandardReleaseResources
+> Task :compileStandardReleaseJavaWithJavac
+> Task :dexBuilderStandardRelease
+> Task :mergeStandardReleaseStartupProfile UP-TO-DATE
+> Task :mergeStandardReleaseShaders
+> Task :compileStandardReleaseShaders NO-SOURCE
+> Task :generateStandardReleaseAssets UP-TO-DATE
+> Task :mergeStandardReleaseAssets
+> Task :processStandardReleaseJavaRes
+> Task :mergeStandardReleaseJavaResource
+> Task :mergeStandardReleaseJniLibFolders
+> Task :mergeStandardReleaseNativeLibs
+
+> Task :stripStandardReleaseDebugSymbols
+Unable to strip the following libraries, packaging them as they are: libc++_shared.so, libgodot_android.so.
+
+> Task :writeStandardReleaseAppMetadata
+> Task :mergeStandardReleaseArtProfile
+> Task :collectStandardReleaseDependencies
+> Task :configureStandardReleaseDependencies
+> Task :parseStandardReleaseIntegrityConfig UP-TO-DATE
+> Task :validateSigningStandardRelease
+> Task :desugarStandardReleaseFileDependencies
+> Task :mergeExtDexStandardRelease
+> Task :mergeStandardReleaseGlobalSynthetics
+> Task :mergeDexStandardRelease
+> Task :buildStandardReleasePreBundle
+> Task :compileStandardReleaseArtProfile
+> Task :packageStandardReleaseBundle
+> Task :signStandardReleaseBundle FAILED
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':signStandardReleaseBundle'.
+> Failed to create parent directory '/workspace/publish-match3/MayhemSurvivors/android/build/build/outputs/bundle' when creating directory '/workspace/publish-match3/MayhemSurvivors/android/build/build/outputs/bundle/standardRelease'
+
+* Try:
+> Run with --stacktrace option to get the stack trace.
+> Run with --info or --debug option to get more log output.
+> Run with --scan to get full insights.
+> Get more help at https://help.gradle.org.
+
+BUILD FAILED in 2m 14s
+50 actionable tasks: 47 executed, 3 up-to-date
+
+   at: add_message (./editor/export/editor_export_platform.h:255)
+[92m[ DONE ][39m [1mexport[22m
+[0m
+ERROR: Project export for preset "Google Play" failed.
+   at: _fs_changed (editor/editor_node.cpp:1348)
+cannot connect to daemon at tcp:5037: Connection refused

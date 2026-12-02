@@ -108,8 +108,11 @@ func shot(weapon:String,direction:Vector2):
 		burst(origin,color,limits().burst,'spark',180)
 		particle(origin,-direction*30,Color('#9AA6BA'),'smoke',6)
 	elif weapon=='hammer':
-		event('sweep',game.player.position,Color('#FFB347'),105,direction,.24)
-		ground_impact(game.player.position+direction*70,95,Color('#FFB347'))
+		var reach=float(game.weapon_data.hammer.reach)
+		for w in game.weapons:
+			if w.id=='hammer':reach+=12*maxi(0,w.level-1);break
+		event('sweep',game.player.position,Color('#FFB347'),reach,direction,.24)
+		ground_impact(game.player.position+direction*minf(140,reach*.65),95,Color('#FFB347'))
 	elif weapon=='arc':event('charge',origin,Color('#45F7FF'),32,direction,.2)
 	elif weapon=='flamer':event('sweep',game.player.position,Color('#FF9F45'),180,direction,.22);burst(origin,Color('#FFB553'),limits().burst,'wisp',140)
 	elif weapon=='cryo':event('charge',origin,Color('#98EDFF'),30,direction,.18);burst(origin,Color('#C9F8FF'),limits().burst,'spark',140)

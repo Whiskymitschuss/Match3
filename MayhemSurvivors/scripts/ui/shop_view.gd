@@ -95,7 +95,8 @@ func weapon_details(id:String):
 	var reach=(float(d.reach)+10*(w.level-1))*float(spec.get('reach',1.0))
 	if id=='orbit':reach=game.specialized_combat.orbit_pose(w).radius
 	if id=='tools':reach=game.steelfist.reach(w)
-	var range_label='Orbit-Radius' if id=='orbit' else 'Zielreichweite'
+	if id=='hammer' and spec.is_empty():reach=float(d.reach)+12*(w.level-1)
+	var range_label='Orbit-Radius' if id=='orbit' else ('Schlagreichweite' if id=='hammer' else 'Zielreichweite')
 	if id=='hammer' and w.get('spec','')=='quake':reach=float(spec.radius);range_label='Schlagradius'
 	text('Schaden pro Treffer: %.1f (ohne Krit)\n%s: %.2f s\n%s: %.0f\nKrit-Chance: %.0f %%' % [damage,'Trefferintervall' if id=='orbit' else 'Abklingzeit',cooldown,range_label,reach,game.crit*100],Vector2(760,285),1000,32)
 	text('SET: '+game.run_items.FAMILIES[game.run_items.family(id)].name,Vector2(760,520),1000,29,game.TEAL)

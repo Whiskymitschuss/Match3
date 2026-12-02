@@ -21,7 +21,7 @@ func run():
 	check(Unlocks.available(g.saved,'steelfist') and g.saved.unlocked.has('steelfist'),'Legacy combat fixture has owned Steelfist')
 	g.character_select(5)
 	for node in g.ui_root.get_children():
-		if node is Button and node.text=='AUSWÄHLEN':node.pressed.emit();break
+		if node is Button and node.text=='WEITER ZUR ARENA':node.pressed.emit();break
 	check(g.selected==5 and g.state==g.State.ARENA_SELECT,'Real selection button selects Steelfist')
 	g.character_select(g.characters.size()-1);g.selection_shift('hero',1);check(g.hero_cursor==0,'Swipe carousel wraps after the last of fifteen fighters')
 	fresh();g.crit=.05

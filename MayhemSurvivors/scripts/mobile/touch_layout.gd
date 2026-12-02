@@ -23,7 +23,7 @@ static func geometry(safe:Rect2,source) -> Dictionary:
 	center=center.clamp(safe.position+button_size*.5+Vector2(20,320),safe.end-button_size*.5-Vector2(20,50))
 	var ability=Rect2(center-button_size*.5,button_size)
 	var spell=Rect2(ability.position-Vector2(0,170*scale),Vector2(300,140)*scale)
-	var zone=Rect2(Vector2(safe.end.x-700 if d.left_handed else safe.position.x,safe.end.y-540),Vector2(700,540))
+	var zone=Rect2(Vector2(safe.position.x+safe.size.x*.5 if d.left_handed else safe.position.x,safe.position.y),Vector2(safe.size.x*.5,safe.size.y))
 	return {'joy':joy,'radius':110.0*scale,'visual_radius':140.0*scale,'ability':ability,'spell':spell,'zone':zone,'scale':scale,'opacity':d.opacity,'deadzone':d.deadzone,'dynamic':d.dynamic}
 static func analog(offset:Vector2,radius:float,deadzone:float) -> Vector2:
 	var length=clampf(offset.length()/maxf(1,radius),0,1)

@@ -1,3 +1,37 @@
+# Testerfeedback 0.37.0 / Beta 13 / Code 49
+
+Umgesetzt: freie dynamische Bewegungshälfte mit neutralem Start am Rand,
+Button-Schutz und gespiegeltem Modus; Hammer 190 statt 145, Zielwahl am Gegnerkörper,
+angepasste VFX/Shopwerte; klarerer Menüweg und passender Sammlung-Rückweg.
+Neue Spieler: Sparky, Bruiser ebenfalls frei, null Währungen. Bestehende Profile bleiben.
+Details und technische Abnahme: [TESTER_FEEDBACK.md](TESTER_FEEDBACK.md).
+
+Vollständiger Lauf mit 58 CPU-Suiten bestanden, danach gezielte Abschlussprüfungen.
+98/0 Prüfungen nativ mit echten Touch-Ereignissen aus den tatsächlich exportierten
+AAB-Ressourcen, einschließlich Pause und Sammlung-Rückweg. Export-Starttest für
+Starterwerte und deaktiviertes Studio bestanden. Historische Traces 33/87 bestanden.
+Die native Pauseprüfung wurde um das Abwarten verzögerter UI-Aktionen ergänzt.
+Android-Hardwaretest, Bildrate und menschlicher Bruiser-/Sparky-Vergleich bleiben offen.
+
+Signiertes Release-AAB für com.rfworlds.mayhemsurvivors gebaut; bundletool validate,
+JAR-Signatur mit gleichem Upload-Zertifikat, Manifest Code 49 / API 24–36,
+ARM64 / 16-KiB-ELF, keine Testprofile/Schlüssel/Studio-Freischaltung geprüft.
+Arenashader bytegleich zur zuletzt freigegebenen Quelldatei. Keine neue Berechtigung.
+Erster Build am Speicherlimit gescheitert; nach Cache-/Packbereinigung und Offline-
+Nutzung der vorhandenen Gradle-Abhängigkeiten erfolgreich exportiert. Importcache
+wird nach dem Build wiederhergestellt. Keine privaten Signierdateien im Projekt.
+
+Datei: MayhemSurvivors-v0.37.0-beta13-store.aab
+Bytes: 83831543
+SHA256: 981ff9209b74a478f687ef1e6ad539d2e8380ebd4f11d7527089295dc10b651a
+Upload-Zertifikat SHA256: 2a1895fa8d27ed97530ce018f9ccaed3e7b28243625cf1efb4aceaf74d234f8c
+
+Branch: feature/tester-feedback-v0.37.0. Veröffentlichung/Downloadprüfung folgen.
+Kein Console-Upload, keine Freigabe und kein Merge ausgeführt.
+Nächster Schritt: AAB im vorhandenen internen Test hochladen, Bruiser/Sparky vergleichen.
+
+--- Frühere Übergaben ---
+
 # Integrierte Arenabewegung 0.36.2 / Video-App Code 48
 
 Das visuelle Feedback zu 0.36.1 wurde umgesetzt: Die stilfremden Bodenmaschinen

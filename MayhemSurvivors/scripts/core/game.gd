@@ -495,10 +495,11 @@ func portrait(pos: Vector2, index: int, factor: float = 1.0, mode: String = 'por
 	ui_root.add_child(art)
 
 func character_select(index:int=-1):
+	garage.return_to_home=false
 	if index>=0:hero_cursor=index
 	hero_cursor=posmod(hero_cursor,characters.size())
 	change_state(State.CHARACTER_SELECT)
-	backdrop('DEINE MAYHEM CREW','Links oder rechts wischen / %d von %d' % [hero_cursor+1,characters.size()])
+	backdrop('DEINE MAYHEM CREW','1 / KÄMPFER WÄHLEN · Wischen zum Wechseln · %d von %d' % [hero_cursor+1,characters.size()])
 	selection_swipe.set_context('hero')
 	button('CASES',Vector2(1420,75),Vector2(400,85),garage.cases)
 	var c=characters[hero_cursor]
@@ -518,7 +519,7 @@ func character_select(index:int=-1):
 		quote.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART;quote.set_deferred('size',Vector2(695,65))
 	var available=Unlocks.available(saved,c.id)
 	if not available:label_at('Freischalten: CREW-CASE / Chancen im Case-Menü',Vector2(925,750),25,GOLD)
-	var enter=button('AUSWÄHLEN' if available else 'NOCH GESPERRT',Vector2(925,810),Vector2(850,105),func():selected=hero_cursor;arena_select(),Color(c.color).darkened(.65))
+	var enter=button('WEITER ZUR ARENA' if available else 'NOCH GESPERRT',Vector2(925,810),Vector2(850,105),func():selected=hero_cursor;arena_select(),Color(c.color).darkened(.65))
 	enter.disabled=not available
 	button('ZURÜCK',Vector2(100,965),Vector2(350,85),main_menu)
 	button('VORHERIGER',Vector2(500,965),Vector2(300,85),func():selection_shift('hero',-1))
@@ -702,7 +703,7 @@ func prepare_wave():
 	if united.enabled and rules.boss_wave():united.bosses.intro();return
 	if breaker.scheduled():breaker.intro();return
 	backdrop(('WELLE %d / ENDLOS' if run_mode=='endless' else 'WELLE %d / 10') % wave_number,arena_definition.boss_name+' ERWACHT' if rules.boss_wave() else arena_definition.name+(' / Verstärkte Gegnergruppen ab Welle 4' if wave_number>=4 else ' / Bewege dich, sammle Kristalle und überlebe!'))
-	label_at('Automatische Waffen • '+('Rechts' if TouchLayout.clean(saved.settings.get('touch_layout')).left_handed else 'Links')+' unten bewegen\nXP sammeln → Upgrades wählen\nZwischen den Wellen: Ausrüstung kaufen',Vector2(120,350),36)
+	label_at('Automatische Waffen • '+('Rechts' if TouchLayout.clean(saved.settings.get('touch_layout')).left_handed else 'Links')+' bewegen: antippen und ziehen\nXP sammeln → Upgrades wählen\nZwischen den Wellen: Ausrüstung kaufen',Vector2(120,350),36)
 	var ability=hero_ability.definition()
 	label_at(('LINKS UNTEN: ' if TouchLayout.clean(saved.settings.get('touch_layout')).left_handed else 'RECHTS UNTEN: ')+ability.name+' / %.0f s Abklingzeit' % ability.cooldown,Vector2(120,525),30,Color(ability.color))
 	var help=label_at(ability.description,Vector2(120,575),26)
@@ -786,6 +787,15 @@ func refresh_hud():
 			boss_hud.text='BREAKER AXEL' if e.kind=='breaker_axel' else e.get('boss_name',arena_definition.boss_name)
 			break
 
+func touch_over_button(pos:Vector2,node:Node=null) -> bool:
+	if node==null:node=ui_root
+	if node is BaseButton and node.is_visible_in_tree() and not node.disabled and node.mouse_filter!=Control.MOUSE_FILTER_IGNORE:
+		var local=node.get_global_transform().affine_inverse()*(ui_root.get_global_transform()*pos)
+		if Rect2(Vector2.ZERO,node.size).has_point(local):return true
+	for child in node.get_children():
+		if touch_over_button(pos,child):return true
+	return false
+
 func _input(event):
 	if video_studio and video_studio.input(event):get_viewport().set_input_as_handled();return
 	if touch_editor and touch_editor.input(event):get_viewport().set_input_as_handled();return
@@ -804,10 +814,9 @@ func _input(event):
 			get_viewport().set_input_as_handled()
 			return
 		var geom=touch_geometry()
-		if state == State.COMBAT and event.pressed and stick_id == -1 and safe_logical.has_point(pos) and geom.zone.has_point(pos) and (geom.dynamic or pos.distance_to(geom.joy)<=geom.visual_radius):
+		if state == State.COMBAT and event.pressed and stick_id == -1 and safe_logical.has_point(pos) and not touch_over_button(pos) and geom.zone.has_point(pos) and (geom.dynamic or pos.distance_to(geom.joy)<=geom.visual_radius):
 			stick_id = event.index
-			var edge=Vector2.ONE*geom.visual_radius
-			stick_origin=pos.clamp(safe_logical.position+edge,safe_logical.end-edge) if geom.dynamic else geom.joy
+			stick_origin=pos if geom.dynamic else geom.joy
 			stick_pos=(pos-stick_origin).limit_length(geom.radius)
 			move_input=TouchLayout.analog(stick_pos,geom.radius,geom.deadzone)
 			get_viewport().set_input_as_handled()
