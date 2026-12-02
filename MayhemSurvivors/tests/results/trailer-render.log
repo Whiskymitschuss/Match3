@@ -1,0 +1,22 @@
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:364)
+OpenGL API 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 19.1.7, 256 bits)
+
+Movie Maker mode enabled, recording movie in 1920×1080 @ 24 FPS...
+WARNING: Current available space on disk is low (331.5 MiB). MovieWriter will fail during movie recording if the disk runs out of available space.
+     at: begin (servers/movie_writer/movie_writer.cpp:113)
+TRAILER SHOT WELLE 01  /  SPARKY from real run time=41.1999999999989 HP=90.0 kills=19
+TRAILER SHOT WELLE 07  /  BLASTER from real run time=282.066666666739 HP=58.5352 kills=252
+TRAILER SHOT WELLE 04  /  SCHROTTWALZE from real run time=130.583333333329 HP=90.0 kills=90
+TRAILER SHOT WELLE 06  /  BREAKER AXEL from real run time=213.733333333396 HP=85.932 kills=174
+TRAILER SHOT WELLE 10  /  THE OVERLORD from real run time=385.633333333311 HP=71.3968 kills=439
+TRAILER SHOT WELLE 09  /  VOLLE ESKALATION from real run time=368.46666666666 HP=31.3968 kills=391
+TRAILER RENDER COMPLETE frames=672 fps=24; real checkpoint replays, editorial framing only
+--------------------------------------------------------------------------------
+Done recording movie at path: /tmp/mayhem-trailer-master.avi
+673 frames at 24 FPS (movie length: 00:00:28:01), recorded in 00:02:00 (23% of real-time speed).
+CPU render time: 40.88 seconds (average: 60.74 ms/frame)
+GPU render time: 45.42 seconds (average: 67.49 ms/frame)
+Encoding time: 27.30 seconds (average: 40.57 ms/frame)
+--------------------------------------------------------------------------------

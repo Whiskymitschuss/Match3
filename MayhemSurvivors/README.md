@@ -1,3 +1,13 @@
+[Gameplay-Trailer in Full HD](https://github.com/Whiskymitschuss/Match3/raw/refs/heads/feature/gameplay-trailer-v0.37.0/Downloads/MayhemSurvivors-Gameplay-Trailer-1080p.mp4) · [Kleinere Handyversion](https://github.com/Whiskymitschuss/Match3/raw/refs/heads/feature/gameplay-trailer-v0.37.0/Downloads/MayhemSurvivors-Gameplay-Trailer-720p.mp4).
+
+28 Sekunden mit eigenen Spielszenen, Musik und animierter Wortmarke. Basis ist ein
+vollständiger automatisierter Normal-Run über zehn Wellen; endgültiger Lauf 7:09,73,
+459 Kills, Level 16. Aufnahme aus gesicherten Kampfzuständen bei echten 60-Hz-Schritten;
+keine menschliche Android-Aufnahme. Medienquellen: [EDIT.md](media/trailer/EDIT.md).
+Die bestehende App und ihr Store-Bundle bleiben unverändert.
+
+--- Vorherige Übergaben ---
+
 [Store-Update 0.37.0-beta13 / Code 49 herunterladen](https://github.com/Whiskymitschuss/Match3/raw/refs/heads/feature/tester-feedback-v0.37.0/Downloads/MayhemSurvivors-v0.37.0-beta13-store.aab).
 [Versionshinweise für Play Console](https://github.com/Whiskymitschuss/Match3/raw/refs/heads/feature/tester-feedback-v0.37.0/Downloads/RELEASE_NOTES-v0.37.0-beta13.txt).
 

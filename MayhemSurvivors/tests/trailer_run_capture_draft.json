@@ -1,0 +1,558 @@
+[
+  {
+    "damage": 95208.5988849977,
+    "earned": 1193,
+    "hp": 0,
+    "kills": 448,
+    "level": 17,
+    "loadout": "SPRENGKERN Lv.5  ",
+    "rules": "normal campaign, fresh Sparky profile, real upgrades/offers, no inflated HP, no invulnerability or forced kills",
+    "seed": 370013,
+    "simulation_steps": 21624,
+    "time": 360.400000000001,
+    "victory": false,
+    "wave": 9,
+    "waves": [
+      {
+        "coins": 0,
+        "hp": 90.0,
+        "kills": 0,
+        "level": 1,
+        "max_hp": 90.0,
+        "start": 0,
+        "wave": 1,
+        "weapons": [
+          {
+            "clock": 0.0,
+            "id": "blaster",
+            "level": 1
+          }
+        ]
+      },
+      {
+        "coins": 43,
+        "hp": 90.0,
+        "kills": 38,
+        "level": 5,
+        "max_hp": 90.0,
+        "start": 60.0166666666645,
+        "wave": 2,
+        "weapons": [
+          {
+            "clock": 0.12,
+            "id": "blaster",
+            "level": 1
+          }
+        ]
+      },
+      {
+        "coins": 44,
+        "hp": 90.0,
+        "kills": 42,
+        "level": 6,
+        "max_hp": 90.0,
+        "start": 70.2499999999973,
+        "wave": 3,
+        "weapons": [
+          {
+            "clock": 0.27,
+            "id": "blaster",
+            "level": 1
+          }
+        ]
+      },
+      {
+        "coins": 65,
+        "hp": 60.72,
+        "kills": 87,
+        "level": 9,
+        "max_hp": 90.0,
+        "start": 130.266666666662,
+        "wave": 4,
+        "weapons": [
+          {
+            "clock": 0.331481481481481,
+            "id": "blaster",
+            "level": 2
+          }
+        ]
+      },
+      {
+        "coins": 73,
+        "hp": 47.77,
+        "kills": 94,
+        "level": 9,
+        "max_hp": 90.0,
+        "start": 145.266666666674,
+        "wave": 5,
+        "weapons": [
+          {
+            "clock": 0.254227812718379,
+            "id": "blaster",
+            "level": 3
+          }
+        ]
+      },
+      {
+        "coins": 100,
+        "hp": 59.762,
+        "kills": 167,
+        "level": 12,
+        "max_hp": 90.0,
+        "start": 205.283333333389,
+        "wave": 6,
+        "weapons": [
+          {
+            "clock": 0.296560846560847,
+            "id": "blaster",
+            "level": 4
+          }
+        ]
+      },
+      {
+        "coins": 132,
+        "hp": 29.962,
+        "kills": 175,
+        "level": 13,
+        "max_hp": 90.0,
+        "start": 223.133333333403,
+        "wave": 7,
+        "weapons": [
+          {
+            "clock": 0.12989479836353,
+            "id": "blaster",
+            "level": 4
+          }
+        ]
+      },
+      {
+        "coins": 47,
+        "hp": 63.7764,
+        "kills": 273,
+        "level": 15,
+        "max_hp": 160.0,
+        "start": 283.150000000071,
+        "wave": 8,
+        "weapons": [
+          {
+            "clock": 0.27989479836353,
+            "id": "blaster",
+            "level": 5,
+            "spec": "blast"
+          }
+        ]
+      },
+      {
+        "coins": 4,
+        "hp": 104.3764,
+        "kills": 282,
+        "level": 16,
+        "max_hp": 220.0,
+        "start": 301.183333333388,
+        "wave": 9,
+        "weapons": [
+          {
+            "clock": 0.211512791991101,
+            "id": "blaster",
+            "level": 5,
+            "spec": "blast"
+          }
+        ]
+      }
+    ],
+    "timing_status": "authoring draft without fixed process clock; not acceptance evidence"
+  },
+  {
+    "damage": 17549.6334000001,
+    "earned": 452,
+    "hp": 0,
+    "kills": 160,
+    "level": 12,
+    "loadout": "SPRENGKERN Lv.5  ",
+    "rules": "normal campaign, fresh Sparky profile, real upgrades/offers, no inflated HP, no invulnerability or forced kills",
+    "seed": 370014,
+    "simulation_steps": 15180,
+    "time": 253.000000000093,
+    "victory": false,
+    "wave": 5,
+    "waves": [
+      {
+        "coins": 0,
+        "hp": 90.0,
+        "kills": 0,
+        "level": 1,
+        "max_hp": 90.0,
+        "start": 0,
+        "wave": 1,
+        "weapons": [
+          {
+            "clock": 0.0,
+            "id": "blaster",
+            "level": 1
+          }
+        ]
+      },
+      {
+        "coins": 35,
+        "hp": 90.0,
+        "kills": 32,
+        "level": 5,
+        "max_hp": 90.0,
+        "start": 60.0166666666645,
+        "wave": 2,
+        "weapons": [
+          {
+            "clock": 0.114942528735632,
+            "id": "blaster",
+            "level": 2
+          }
+        ]
+      },
+      {
+        "coins": 56,
+        "hp": 75.6,
+        "kills": 43,
+        "level": 6,
+        "max_hp": 90.0,
+        "start": 86.0333333333297,
+        "wave": 3,
+        "weapons": [
+          {
+            "clock": 0.239568423335502,
+            "id": "blaster",
+            "level": 3
+          }
+        ]
+      },
+      {
+        "coins": 43,
+        "hp": 60.96,
+        "kills": 75,
+        "level": 8,
+        "max_hp": 90.0,
+        "start": 146.050000000008,
+        "wave": 4,
+        "weapons": [
+          {
+            "clock": 0.141090629800307,
+            "id": "blaster",
+            "level": 4
+          }
+        ]
+      },
+      {
+        "coins": 23,
+        "hp": 37.01,
+        "kills": 99,
+        "level": 9,
+        "max_hp": 90.0,
+        "start": 203.183333333387,
+        "wave": 5,
+        "weapons": [
+          {
+            "clock": 0.138718789866958,
+            "id": "blaster",
+            "level": 5,
+            "spec": "blast"
+          }
+        ]
+      }
+    ],
+    "timing_status": "authoring draft without fixed process clock; not acceptance evidence"
+  },
+  {
+    "damage": 23703.1660999999,
+    "earned": 575,
+    "hp": 0,
+    "kills": 169,
+    "level": 13,
+    "loadout": "BLASTER Lv.4  ",
+    "rules": "normal campaign, fresh Sparky profile, real upgrades/offers, no inflated HP, no invulnerability or forced kills",
+    "seed": 370015,
+    "simulation_steps": 13595,
+    "time": 226.583333333406,
+    "victory": false,
+    "wave": 6,
+    "waves": [
+      {
+        "coins": 0,
+        "hp": 90.0,
+        "kills": 0,
+        "level": 1,
+        "max_hp": 90.0,
+        "start": 0,
+        "wave": 1,
+        "weapons": [
+          {
+            "clock": 0.0,
+            "id": "blaster",
+            "level": 1
+          }
+        ]
+      },
+      {
+        "coins": 29,
+        "hp": 90.0,
+        "kills": 39,
+        "level": 5,
+        "max_hp": 90.0,
+        "start": 60.0166666666645,
+        "wave": 2,
+        "weapons": [
+          {
+            "clock": 0.486666666666667,
+            "id": "blaster",
+            "level": 1
+          }
+        ]
+      },
+      {
+        "coins": 31,
+        "hp": 90.0,
+        "kills": 45,
+        "level": 6,
+        "max_hp": 90.0,
+        "start": 73.1166666666638,
+        "wave": 3,
+        "weapons": [
+          {
+            "clock": 0.22,
+            "id": "blaster",
+            "level": 1
+          }
+        ]
+      },
+      {
+        "coins": 66,
+        "hp": 77.36,
+        "kills": 91,
+        "level": 10,
+        "max_hp": 90.0,
+        "start": 133.133333333331,
+        "wave": 4,
+        "weapons": [
+          {
+            "clock": 0.0981481481481482,
+            "id": "blaster",
+            "level": 2
+          }
+        ]
+      },
+      {
+        "coins": 78,
+        "hp": 66.41,
+        "kills": 99,
+        "level": 10,
+        "max_hp": 90.0,
+        "start": 155.900000000016,
+        "wave": 5,
+        "weapons": [
+          {
+            "clock": 0.220894479385045,
+            "id": "blaster",
+            "level": 3
+          }
+        ]
+      },
+      {
+        "coins": 99,
+        "hp": 37.326,
+        "kills": 165,
+        "level": 13,
+        "max_hp": 100.0,
+        "start": 215.916666666731,
+        "wave": 6,
+        "weapons": [
+          {
+            "clock": 0.235064935064935,
+            "id": "blaster",
+            "level": 4
+          }
+        ]
+      }
+    ],
+    "timing_status": "authoring draft without fixed process clock; not acceptance evidence"
+  },
+  {
+    "damage": 109484.215814998,
+    "earned": 1634,
+    "hp": 84.4424,
+    "kills": 487,
+    "level": 19,
+    "loadout": "SPRENGKERN Lv.5  ",
+    "rules": "normal campaign, fresh Sparky profile, real upgrades/offers, no inflated HP, no invulnerability or forced kills",
+    "seed": 370016,
+    "simulation_steps": 25096,
+    "time": 418.266666666615,
+    "victory": true,
+    "wave": 10,
+    "waves": [
+      {
+        "coins": 0,
+        "hp": 90.0,
+        "kills": 0,
+        "level": 1,
+        "max_hp": 90.0,
+        "start": 0,
+        "wave": 1,
+        "weapons": [
+          {
+            "clock": 0.0,
+            "id": "blaster",
+            "level": 1
+          }
+        ]
+      },
+      {
+        "coins": 37,
+        "hp": 130.0,
+        "kills": 28,
+        "level": 3,
+        "max_hp": 130.0,
+        "start": 60.0166666666645,
+        "wave": 2,
+        "weapons": [
+          {
+            "clock": 0.565217391304348,
+            "id": "blaster",
+            "level": 1
+          }
+        ]
+      },
+      {
+        "coins": 23,
+        "hp": 114.0,
+        "kills": 49,
+        "level": 6,
+        "max_hp": 130.0,
+        "start": 110.733333333328,
+        "wave": 3,
+        "weapons": [
+          {
+            "clock": 0.281884057971014,
+            "id": "blaster",
+            "level": 3
+          }
+        ]
+      },
+      {
+        "coins": 78,
+        "hp": 119.36,
+        "kills": 102,
+        "level": 10,
+        "max_hp": 150.0,
+        "start": 170.750000000028,
+        "wave": 4,
+        "weapons": [
+          {
+            "clock": 0.387991718426501,
+            "id": "blaster",
+            "level": 3
+          }
+        ]
+      },
+      {
+        "coins": 73,
+        "hp": 108.36,
+        "kills": 103,
+        "level": 10,
+        "max_hp": 150.0,
+        "start": 179.083333333368,
+        "wave": 5,
+        "weapons": [
+          {
+            "clock": 0.321325051759834,
+            "id": "blaster",
+            "level": 4
+          }
+        ]
+      },
+      {
+        "coins": 43,
+        "hp": 95.472,
+        "kills": 188,
+        "level": 13,
+        "max_hp": 150.0,
+        "start": 239.100000000082,
+        "wave": 6,
+        "weapons": [
+          {
+            "clock": 0.278997789240973,
+            "id": "blaster",
+            "level": 5,
+            "spec": "blast"
+          }
+        ]
+      },
+      {
+        "coins": 14,
+        "hp": 105.472,
+        "kills": 194,
+        "level": 14,
+        "max_hp": 170.0,
+        "start": 252.166666666759,
+        "wave": 7,
+        "weapons": [
+          {
+            "clock": 0.209506949908209,
+            "id": "blaster",
+            "level": 5,
+            "spec": "blast"
+          }
+        ]
+      },
+      {
+        "coins": 30,
+        "hp": 108.6336,
+        "kills": 313,
+        "level": 16,
+        "max_hp": 240.0,
+        "start": 312.183333333378,
+        "wave": 8,
+        "weapons": [
+          {
+            "clock": 0.323018254563641,
+            "id": "blaster",
+            "level": 5,
+            "spec": "blast"
+          }
+        ]
+      },
+      {
+        "coins": 42,
+        "hp": 111.8536,
+        "kills": 323,
+        "level": 17,
+        "max_hp": 260.0,
+        "start": 332.500000000026,
+        "wave": 9,
+        "weapons": [
+          {
+            "clock": 0.215956361353112,
+            "id": "blaster",
+            "level": 5,
+            "spec": "blast"
+          }
+        ]
+      },
+      {
+        "coins": 7,
+        "hp": 98.5424,
+        "kills": 475,
+        "level": 19,
+        "max_hp": 280.0,
+        "start": 392.516666666638,
+        "wave": 10,
+        "weapons": [
+          {
+            "clock": 0.232623028019779,
+            "id": "blaster",
+            "level": 5,
+            "spec": "blast"
+          }
+        ]
+      }
+    ],
+    "timing_status": "authoring draft without fixed process clock; not acceptance evidence"
+  }
+]

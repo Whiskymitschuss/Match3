@@ -1,3 +1,38 @@
+# Gameplay-Trailer fertig
+
+Eigenständige 28-Sekunden-Datei in 1080p und kleinere 720p-Kopie. Eigene Musik,
+Studio-SFX, tatsächliche Kampfszenen aus dem verifizierten Run, Boss-Nahaufnahme,
+editoriale Kamerafahrten und animierter Logo-Abschluss. Cover-JPEG beigelegt.
+
+Verifizierter automatisierter Durchlauf: Schrottplatz / Normal / frisches Sparky-Profil,
+alle zehn Wellen bis Victory, 429,733 s / 459 Kills / Level 16 / 1487 Run-Coins.
+Keine HP-Erhöhung, Unverwundbarkeit oder erzwungenen Kills. Die anfänglichen
+Autorentests ohne festen Prozesstakt wurden ausdrücklich verworfen. Finale QA:
+--fixed-fps 60; Aufnahme im echten 60-Hz-Physics-Callback bei separaten 24 FPS.
+Der Pilot prüft den Simulationsdelta. Dies ist kein menschlicher Android-Test.
+
+Alle sechs Spielszenen stammen aus den finalen Run-Checkpoints. Für die Darstellung
+werden HUD und Bildkamera angepasst; Simulation nutzt die normale Kamera.
+Der Schnitt ist eine Montage, kein durchgehendes Video des ganzen Durchlaufs.
+
+Beide MP4s: 28,00 s / 672 Bilder / H.264 yuv420p / TV-Bereich BT.709 /
+AAC 48 kHz Stereo / Faststart. Vollständige Decoderprüfung bestanden.
+Ton nach Encoding: -16,69 LUFS / -1,83 dBTP; kein Clipping. Aufnahmen und Boss-Framing
+visuell geprüft, Godot-Import ohne Parserfehler. QA: Downloads/TRAILER_QA.json.
+Render-, Playthrough- und Prüflogs liegen unter tests/results/trailer-*.log.
+
+Spielcode, Daten, Originalassets und project.godot bleiben unverändert. Exportfilter
+schließt die neuen Medienquellen aus künftigen Android-Paketen aus. Kein neuer
+APK-/AAB-Build und kein Store-Upload. Physischer Android-Test bleibt offen.
+Quellen: media/trailer/EDIT.md, render.gd, compositor.gd, score.py und validate.py;
+Checkpoint-Journal: tests/trailer_run_report.json und tests/trailer_run/.
+
+Branch: feature/gameplay-trailer-v0.37.0. Veröffentlichung/Downloadprüfung folgen.
+
+--- Vorherige Übergaben ---
+
+
+
 # Testerfeedback 0.37.0 / Beta 13 / Code 49
 
 Umgesetzt: freie dynamische Bewegungshälfte mit neutralem Start am Rand,
