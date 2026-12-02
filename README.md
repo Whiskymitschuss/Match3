@@ -18,3 +18,5 @@ Bestehende Waffenpfade, Arenamechaniken und lokale Profile bleiben erhalten.
 33 und 87 Kontrollpunkten. Native Rezeptnavigation und Darstellung in drei
 Displayformaten geprüft. Physischer Android-Test und manueller Play-Console-Upload
 bleiben ausstehend. Google Play Games ist weiterhin deaktiviert.
+
+[Downloadnachweis](Downloads/VERIFY-v0.38.0-beta14.txt) · [Draft-PR #30](https://github.com/Whiskymitschuss/Match3/pull/30).
