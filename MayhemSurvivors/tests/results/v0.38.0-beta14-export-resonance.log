@@ -1,0 +1,60 @@
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+PASS Optional delivery appears without advancing combat RNG
+PASS Choice circles cannot overlap
+PASS Pause freezes collection and expiration
+PASS Changing reward restarts collection
+PASS Coin choice awards correct wallet and earned totals once
+PASS Claim is idempotent
+PASS Full HP does not waste the healing choice
+PASS Healing caps at missing HP and never grants coins
+PASS Ignoring delivery expires without penalty or payout
+PASS Delivery supports scrapyard
+PASS Delivery supports reactor
+PASS Delivery supports docks
+PASS Delivery supports foundry
+PASS Delivery supports gardens
+PASS Delivery supports frost
+PASS Delivery supports storm
+PASS Delivery supports crystal
+PASS Delivery supports carnival
+PASS Delivery supports void
+PASS Boss wave never receives delivery
+PASS Endless cycles receive delivery
+PASS Tutorial remains focused
+PASS Evolution alone does not grant resonance
+PASS Matching evolution and item activate resonance
+PASS Wrong development path remains distinct
+PASS Weapon must reach level five
+PASS Three hits charge without early discharge
+PASS Fourth hit chains to two other enemies within reach
+PASS Secondary hits do not recursively charge resonance
+PASS Cooldown bounds multishot and piercing bursts
+PASS Pause preserves resonance cooldown
+PASS Combat resumes cooldown
+PASS Real primary damage path triggers resonance and secondary damage stays isolated
+PASS Hammer schedules three eruptions before damage
+PASS Crack windup never damages early
+PASS Delayed eruption uses visible circular geometry
+PASS Pending eruptions serialize with resolution flags
+PASS Active expansion state writes to disk
+PASS Disk reload retains supply choice and partial collection
+PASS Already resolved eruption cannot pay damage twice after restore
+PASS Expired fields release their budget
+PASS Beta13 version-one checkpoint migrates without losing old fields
+PASS Version-two checkpoint rejects missing new state
+PASS Malformed reward state is rejected
+PASS Recipe label stays inside safe content width
+PASS Recipe label stays inside safe content width
+PASS Recipe label stays inside safe content width
+PASS Recipe label stays inside safe content width
+PASS Recipe label stays inside safe content width
+PASS Recipe label stays inside safe content width
+PASS Recipe label stays inside safe content width
+PASS Recipe label stays inside safe content width
+PASS Recipe label stays inside safe content width
+PASS Recipe label stays inside safe content width
+PASS Recipe label stays inside safe content width
+PASS Recipe page provides one clear return action
+PASS Wave cleanup clears transient expansion state
+RESULT 57 passed / 0 failed

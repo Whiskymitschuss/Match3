@@ -1,0 +1,30 @@
+{
+  "bytes": 83871016,
+  "sha256": "4ff95a73c6bd3a9689340ea546b4275466a3933b28a2ce67ae1630f94412ca0f",
+  "certificate_sha256": "2a1895fa8d27ed97530ce018f9ccaed3e7b28243625cf1efb4aceaf74d234f8c",
+  "suites": 59,
+  "checks": 10939,
+  "world_trace_checkpoints": 33,
+  "effects_trace_checkpoints": 87,
+  "feature_checks": 57,
+  "native_touch_display_formats": [
+    "1280x720",
+    "1600x720",
+    "1024x768"
+  ],
+  "physical_android_test": false,
+  "version": "0.38.0-beta14",
+  "version_code": 50,
+  "package": "com.rfworlds.mayhemsurvivors",
+  "bundletool_validation": true,
+  "upload_certificate_matches": true,
+  "arm64_only": true,
+  "elf_16k_alignment": true,
+  "network_permission": false,
+  "video_studio": false,
+  "store_upload": false,
+  "exported_resource_smoke": true,
+  "exported_mechanic_checks": 57,
+  "exported_native_touch_checks": 98,
+  "exported_render_three_formats": true
+}

@@ -1,0 +1,25 @@
+MAYHEM SURVIVORS — BETA 14
+Version: 0.38.0-beta14 / Versionscode 50
+Paket: com.rfworlds.mayhemsurvivors
+Datei: MayhemSurvivors-v0.38.0-beta14-store.aab
+
+Google Play Console > bestehende App > Testen > Interner Test > Neues Release.
+AAB hochladen. Release-Name: 0.38.0-beta14.
+Versionshinweise aus RELEASE_NOTES-v0.38.0-beta14.txt einfügen.
+Vor der Freigabe prüfen und anschließend für eure Tester bereitstellen.
+Das AAB ist keine direkt installierbare APK. Kein automatischer Console-Upload.
+
+Neu: zwei kostenlose Build-Resonanzen, Rezeptübersicht, optionale Versorgung
+auf allen zehn Arenen, eigene Symbole, Waffenakzente und vier neue Sound-Cues.
+Details: BETA14-TESTHINWEISE.txt und MayhemSurvivors/UPDATE_0.38.md.
+
+59 Suiten / 10.939 Prüfungen bestanden, historische Vergleiche 33/87.
+Signatur, bestehender Upload-Schlüssel, Paket/Version, ARM64 und 16-KiB-
+Ausrichtung geprüft. Keine Internetberechtigung, kein Video-Studio im Store-Build.
+Exportierte Spielressourcen: Startprüfung, 57 Mechanikprüfungen, 98 echte
+Touchprüfungen und Darstellung in drei Formaten bestanden.
+Neue Profile starten mit Sparky und null Währungen; bestehende Profile bleiben.
+Physischer Android-Test zu Bedienung, Balance, Temperatur und FPS steht aus.
+
+Bytes: 83871016
+SHA256: 4ff95a73c6bd3a9689340ea546b4275466a3933b28a2ce67ae1630f94412ca0f
