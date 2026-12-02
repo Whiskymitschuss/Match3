@@ -27,7 +27,9 @@ APK-/AAB-Build und kein Store-Upload. Physischer Android-Test bleibt offen.
 Quellen: media/trailer/EDIT.md, render.gd, compositor.gd, score.py und validate.py;
 Checkpoint-Journal: tests/trailer_run_report.json und tests/trailer_run/.
 
-Branch: feature/gameplay-trailer-v0.37.0. Veröffentlichung/Downloadprüfung folgen.
+Branch: feature/gameplay-trailer-v0.37.0 / Draft-PR #29.
+Beide MP4s, Cover, INFO und QA vollständig anonym von GitHub heruntergeladen;
+Bytezahlen und SHA256 stimmen. Nachweis: Downloads/VERIFY-gameplay-trailer.txt.
 
 --- Vorherige Übergaben ---
 

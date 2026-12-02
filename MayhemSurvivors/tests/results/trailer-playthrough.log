@@ -1,13 +1,13 @@
 Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
 
-RUN 0 WAVE 1 hp=90.0 level=1 loadout=BLASTER Lv.1  
-RUN 0 WAVE 2 hp=90.0 level=4 loadout=BLASTER Lv.2  
-RUN 0 WAVE 3 hp=80.8 level=5 loadout=BLASTER Lv.2  
-RUN 0 WAVE 4 hp=90.0 level=5 loadout=BLASTER Lv.2  
-RUN 0 WAVE 5 hp=64.0 level=7 loadout=BLASTER Lv.3  
-RUN 0 WAVE 6 hp=85.932 level=9 loadout=BLASTER Lv.3  
-RUN 0 WAVE 7 hp=80.932 level=11 loadout=BLASTER Lv.4  
-RUN 0 WAVE 8 hp=41.636 level=13 loadout=SPRENGKERN Lv.5  
-RUN 0 WAVE 9 hp=20.936 level=14 loadout=SPRENGKERN Lv.5  
-RUN 0 WAVE 10 hp=71.3968 level=15 loadout=SPRENGKERN Lv.5  
+RUN 0 WAVE 1 hp=90.0 level=1 loadout=BLASTER Lv.1
+RUN 0 WAVE 2 hp=90.0 level=4 loadout=BLASTER Lv.2
+RUN 0 WAVE 3 hp=80.8 level=5 loadout=BLASTER Lv.2
+RUN 0 WAVE 4 hp=90.0 level=5 loadout=BLASTER Lv.2
+RUN 0 WAVE 5 hp=64.0 level=7 loadout=BLASTER Lv.3
+RUN 0 WAVE 6 hp=85.932 level=9 loadout=BLASTER Lv.3
+RUN 0 WAVE 7 hp=80.932 level=11 loadout=BLASTER Lv.4
+RUN 0 WAVE 8 hp=41.636 level=13 loadout=SPRENGKERN Lv.5
+RUN 0 WAVE 9 hp=20.936 level=14 loadout=SPRENGKERN Lv.5
+RUN 0 WAVE 10 hp=71.3968 level=15 loadout=SPRENGKERN Lv.5
 PLAYTHROUGH RESULT {"damage":102532.267522503,"earned":1487,"hp":77.9968,"kills":459,"level":16,"loadout":"SPRENGKERN Lv.5  ","rules":"normal campaign, fresh Sparky profile, real upgrades/offers, no inflated HP, no invulnerability or forced kills","seed":370013,"simulation_steps":25784,"time":429.733333333271,"victory":true,"wave":10,"waves":[{"coins":0,"hp":90.0,"kills":0,"level":1,"max_hp":90.0,"start":0,"wave":1,"weapons":[{"clock":0.0,"id":"blaster","level":1}]},{"coins":12,"hp":90.0,"kills":37,"level":4,"max_hp":90.0,"start":60.0166666666645,"wave":2,"weapons":[{"clock":0.37,"id":"blaster","level":2}]},{"coins":44,"hp":80.8,"kills":41,"level":5,"max_hp":90.0,"start":68.5666666666641,"wave":3,"weapons":[{"clock":0.123899371069182,"id":"blaster","level":2}]},{"coins":48,"hp":90.0,"kills":89,"level":5,"max_hp":90.0,"start":128.583333333328,"wave":4,"weapons":[{"clock":0.357232704402516,"id":"blaster","level":2}]},{"coins":73,"hp":64.0,"kills":99,"level":7,"max_hp":90.0,"start":151.71666666668,"wave":5,"weapons":[{"clock":0.223899371069182,"id":"blaster","level":3}]},{"coins":51,"hp":85.932,"kills":174,"level":9,"max_hp":90.0,"start":211.733333333394,"wave":6,"weapons":[{"clock":0.42989417989418,"id":"blaster","level":3}]},{"coins":103,"hp":80.932,"kills":184,"level":11,"max_hp":90.0,"start":234.166666666745,"wave":7,"weapons":[{"clock":0.163227513227513,"id":"blaster","level":4}]},{"coins":32,"hp":41.636,"kills":276,"level":13,"max_hp":110.0,"start":294.183333333394,"wave":8,"weapons":[{"clock":0.374701820464532,"id":"blaster","level":5,"spec":"blast"}]},{"coins":41,"hp":20.936,"kills":289,"level":14,"max_hp":130.0,"start":323.600000000034,"wave":9,"weapons":[{"clock":0.144846125324435,"id":"blaster","level":5,"spec":"blast"}]},{"coins":5,"hp":71.3968,"kills":438,"level":15,"max_hp":190.0,"start":383.616666666646,"wave":10,"weapons":[{"clock":0.0448461253244346,"id":"blaster","level":5,"spec":"blast"}]}]}
