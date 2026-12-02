@@ -1,0 +1,15 @@
+{
+  "file": "MayhemSurvivors-Trailer-1080x1920.mp4",
+  "width": 1080,
+  "height": 1920,
+  "fps": 24,
+  "frames": 672,
+  "duration_seconds": 28,
+  "bytes": 12967224,
+  "sha256": "cfcb45c3e15cffa47d08f996cf8f80c56c57a2c8f0d19b621cb7b91b91afba4a",
+  "decode_errors": 0,
+  "audio": "AAC, 48000 Hz, stereo; unchanged from source (packet MD5 verified)",
+  "audio_packet_md5": "f6c5c101f9a2f8fe08b387052169f244",
+  "layout": "Full landscape gameplay preserved, blurred purple video background, logo and footer branding",
+  "visual_review": "Frame at 14 seconds checked"
+}

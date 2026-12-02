@@ -30,3 +30,7 @@ for sharing. Verify the final media with ffprobe, full decoder checks, frame ins
 and audio loudness/true-peak measurements. Final encode converts JPEG full-range/601 to
 TV-range BT.709, H.264 yuv420p. Use loudnorm I=-15:TP=-3.5:LRA=8 before AAC,
 then verify the encoded true peak. The extra headroom handles AAC overshoot.
+
+## Portrait adaptation
+
+`portrait.py` creates the 1080 × 1920, 24 FPS, 28-second portrait trailer. The full landscape composition is preserved inside a branded purple layout with a blurred moving background. AAC audio is copied unchanged. Output: `Downloads/MayhemSurvivors-Trailer-1080x1920.mp4`. No Android game build is changed.
