@@ -23,6 +23,7 @@ func show():
 	game.button('? HILFE',Vector2(1550,75),Vector2(260,85),func():help_page(0))
 	if game.characters[game.selected].id=='bruiser':game.button('HAMMER-PFADE',Vector2(865,75),Vector2(350,85),func():game.queue_ui_action(game.bruiser_builds.show))
 	if not game.synergies.module_id().is_empty():game.button('KLASSENMODUL / REGELN',Vector2(865,169),Vector2(680,65),func():game.queue_ui_action(func():game.synergies.show_help(show)))
+	game.button('BUILD-REZEPTE',Vector2(100,169),Vector2(440,65),func():game.queue_ui_action(func():game.build_resonance.show(show)))
 	for i in range(game.offers.size()):
 		var o=game.offers[i];var x=100+i*435
 		panel(Vector2(x,245),Vector2(400,495),Color('#19222F'))
@@ -103,6 +104,7 @@ func weapon_details(id:String):
 	text(spec.description if not spec.is_empty() else 'Auf Stufe 5 wählst du eine kostenlose Entwicklung. Die Klassenbindung bleibt erhalten.',Vector2(760,590),1000,28)
 	if game.united.bosses.weapon_factor(w)>1:text('Gegen Bosse: ×%.2f / %.1f Schaden vor Krit' % [game.united.bosses.weapon_factor(w),damage*game.united.bosses.weapon_factor(w)],Vector2(760,740),1000,26,game.GOLD)
 	if id=='tools':text('Jeder 4. Angriff: 150 % Schaden + schwerer Rückstoß.\nSchlüssel und Zange bilden eine gemeinsame Waffe.',Vector2(760,725),1000,26,game.TEAL)
+	if id in ['hammer','blaster']:game.button('RESONANZ-REZEPT',Vector2(130,690),Vector2(530,85),func():game.queue_ui_action(func():game.build_resonance.show(func():weapon_details(id))))
 	game.button('ZURÜCK',Vector2(100,840),Vector2(440,105),show)
 	var upgrade=game.button('STUFE 5 ERREICHT' if w.level>=5 else 'AUFRÜSTEN • %d ●' % game.run_items.upgrade_price(w),Vector2(610,840),Vector2(570,105),func():game.run_items.upgrade(id))
 	upgrade.disabled=w.level>=5 or game.coins<game.run_items.upgrade_price(w)
@@ -138,7 +140,7 @@ func stats():
 func help_page(page:int):
 	game.backdrop('DEINE WERKSTATT','SHOP-HILFE / %d von 3' % [page+1])
 	var titles=['ANGEBOTE PRÜFEN','DEINEN BUILD FORMEN','BEREIT FÜR DIE WELLE']
-	var descriptions=['Karten zeigen Preis, Seltenheit und Wirkung. Gegenstände haben Vorteile und Nachteile. Der erste Reroll jedes Shopbesuchs ist gratis.','Tippe unten auf eine Waffe: Werte ansehen, aufrüsten oder verwerten. Deine letzte Waffe bleibt geschützt. Auf Stufe 5 wählst du eine Entwicklung.','Gegenstände und passende Waffen aktivieren Set-Boni ab zwei und drei Teilen. Unter WERTE siehst du die aktuellen Gesamtwerte. Erst NÄCHSTE WELLE setzt den Kampf fort.']
+	var descriptions=['Karten zeigen Preis, Seltenheit und Wirkung. Gegenstände haben Vorteile und Nachteile. Der erste Reroll jedes Shopbesuchs ist gratis.','Tippe unten auf eine Waffe: Werte ansehen, aufrüsten oder verwerten. Deine letzte Waffe bleibt geschützt. Auf Stufe 5 wählst du eine Entwicklung. BUILD-REZEPTE zeigt zusätzliche Kombinationen mit Gegenständen.','Gegenstände und passende Waffen aktivieren Set-Boni ab zwei und drei Teilen. Unter WERTE siehst du die aktuellen Gesamtwerte. Erst NÄCHSTE WELLE setzt den Kampf fort.']
 	icon(game.run_items.icon(['grip','lens','battery'][page]),Vector2(170,300),Vector2(250,250))
 	text(titles[page],Vector2(650,300),1100,42,game.GOLD)
 	text(descriptions[page],Vector2(650,405),1080,34)

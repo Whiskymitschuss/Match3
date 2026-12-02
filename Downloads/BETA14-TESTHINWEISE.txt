@@ -1,0 +1,34 @@
+MAYHEM SURVIVORS — BETA 14 / 0.38.0 / CODE 50
+
+Neu: zwei Build-Resonanzen und optionale Versorgung.
+
+BRUISER
+Hammer auf Stufe 5 bringen und ERDBEBEN wählen. Dazu WUCHTGRIFF kaufen.
+Jeder dritte Hammertreffer erzeugt eine versetzte Bruchlinie vor dem Ziel.
+
+SPARKY
+Blaster auf Stufe 5 bringen und DURCHBRECHER wählen. Dazu ÜBERLASTZELLE kaufen.
+Jeder vierte Blastertreffer verkettet Strom auf zwei weitere Gegner.
+
+Die Kombinationen kosten keine zusätzliche Währung. Es gelten weiterhin die
+normalen Kaufpreise sowie Vor- und Nachteile der Gegenstände. Andere Pfade
+bleiben verfügbar. BUILD-REZEPTE im Shop und Pausenmenü zeigt die Voraussetzungen.
+
+VERSORGUNG
+In Welle 3 und 7 kann eine Lieferung erscheinen: Coins oder Heilung wählen.
+Zwei Sekunden im gewünschten Kreis bleiben. Bewegung im Kreis ist erlaubt;
+Gegner greifen weiter an. Verlassen/Wechseln setzt die Sammlung zurück.
+Genau eine Belohnung; 16 Sekunden Zeit. Ignorieren verursacht keinen Nachteil.
+Gilt für alle zehn Arenen und entsprechende Endlos-Zyklen. Keine Lieferung
+im Tutorial oder während Bosswellen.
+
+BITTE PRÜFEN
+- Sind Rezepte und Gegenstände verständlich auffindbar?
+- Sind die zusätzlichen Angriffe sichtbar, aber nicht störend?
+- Ist die Wahl zwischen Coins und Heilung interessant?
+- Lässt sich ein gespeicherter Run einschließlich neuer Effekte fortsetzen?
+- Bleibt das Spiel bei vielen Gegnern flüssig? Wird das Handy ungewöhnlich warm?
+
+Bei Feedback bitte Spielversion, Handymodell, Arena und Welle nennen.
+Alte lokale Profile bleiben erhalten. Bitte die App zum Aktualisieren nicht
+vorher deinstallieren, damit lokale Spielstände erhalten bleiben.

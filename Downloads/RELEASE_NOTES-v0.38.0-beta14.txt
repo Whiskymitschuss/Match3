@@ -1,0 +1,8 @@
+<de-DE>
+- Neue Build-Resonanzen: Bruchlinie für Bruiser und Ionensprung für Sparky.
+- Waffenentwicklung und passendes Item aktivieren zusätzliche Angriffe.
+- Build-Rezepte im Shop und Pausenmenü zeigen Voraussetzungen und Fortschritt.
+- Optionale Versorgung in Welle 3 und 7: Coins oder Heilung wählen.
+- Eigene Symbole, Waffenakzente und vier neue Soundeffekte.
+- Bestehende lokale Profile und gespeicherte Runs bleiben nutzbar.
+</de-DE>

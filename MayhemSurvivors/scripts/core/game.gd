@@ -99,6 +99,8 @@ var effects: Array = []
 var weapons: Array = []
 const Specs=preload('res://scripts/weapons/specializations.gd')
 var specialized_combat
+var build_resonance
+var supply_drop
 var weapon_manager
 var combat_visuals
 var world_visuals
@@ -202,6 +204,8 @@ func _ready():
 	rules=preload('res://scripts/gameplay/run_rules.gd').new(self)
 	rng.randomize()
 	run_items=preload('res://scripts/economy/run_items.gd').new(self)
+	build_resonance=preload('res://scripts/weapons/build_resonance.gd').new(self)
+	supply_drop=preload('res://scripts/gameplay/supply_drop.gd').new(self)
 	synergies=preload('res://scripts/combat/build_synergies.gd').new(self)
 	recap=preload('res://scripts/progression/run_recap.gd').new(self)
 	crew=preload('res://scripts/characters/crew_combat.gd').new(self)
@@ -615,6 +619,8 @@ func cleanup():
 	if recap:recap.close()
 	if crew:crew.clear()
 	if synergies:synergies.clear()
+	if build_resonance:build_resonance.clear()
+	if supply_drop:supply_drop.clear()
 	if united:united.clear()
 	axel_shop_pending=false
 	if breaker:breaker.clear()
@@ -893,6 +899,7 @@ func pause_menu():
 	button('EINSTELLUNGEN',Vector2(120,460),Vector2(620,110),func():queue_ui_action(func():settings(pause_menu)))
 	button('HANDBUCH',Vector2(120,740),Vector2(620,110),func():queue_ui_action(func():game_guide.show('rules',0,pause_menu)))
 	button('SICHERN & HAUPTMENÜ',Vector2(120,600),Vector2(620,110),func():queue_ui_action(main_menu))
+	button('BUILD-REZEPTE',Vector2(1000,460),Vector2(620,100),func():queue_ui_action(func():build_resonance.show(pause_menu)))
 	if not synergies.module_id().is_empty():button('KLASSENMODUL',Vector2(1000,320),Vector2(620,110),func():queue_ui_action(func():synergies.show_help(pause_menu)))
 	button('RUN ABBRECHEN',Vector2(1000,740),Vector2(720,110),func():queue_ui_action(confirm_leave))
 	if save_error!='':label_at(save_error,Vector2(1000,885),23,GOLD)
@@ -956,6 +963,8 @@ func _physics_process(delta):
 	arena_hazards.update(delta)
 	arena_events.update(delta)
 	scrapyard_salvage.update(delta)
+	supply_drop.update(delta)
+	build_resonance.update(delta)
 	arena_mechanics.update(delta)
 	if state != State.COMBAT:return
 	united.update(delta)
@@ -1170,11 +1179,11 @@ func damage_enemy(e: Dictionary, power: float, source:String='weapon', weapon_id
 	if e.hp<=0 or not enemies.has(e): return
 	var combo=synergies.before_hit(e,weapon_id) if source=='weapon' else {}
 	power*=float(combo.get('multiplier',1.0))
-	var critical = source not in ['arena','synergy','toxin'] and rng.randf()<crit
+	var critical = source not in ['arena','synergy','toxin','resonance'] and rng.randf()<crit
 	var amount = power*(2 if critical else 1)*enemy_roles.damage_factor(e)*united.enemies.factor(e)*(1.0-float(breaker.data.resistance) if e.kind=='breaker_axel' else 1.0)
 	var actual=minf(e.hp,amount)
 	var combo_multiplier=float(combo.get('multiplier',1.0))
-	if source=='synergy':recap.bonus(actual)
+	if source in ['synergy','resonance']:recap.bonus(actual)
 	elif combo_multiplier>1:recap.bonus(maxf(0,actual-minf(e.hp,amount/combo_multiplier)))
 	dealt += actual
 	e.hp -= amount
@@ -1219,6 +1228,7 @@ func damage_enemy(e: Dictionary, power: float, source:String='weapon', weapon_id
 	if state==State.COMBAT and source=='weapon':
 		synergies.after_hit(e,weapon_id,power,combo)
 		crew.after_hit(e,weapon_id)
+		build_resonance.after_hit(e,weapon_id,power)
 
 func update_loot(dt: float):
 	for i in range(loot.size()-1,-1,-1):
@@ -1553,6 +1563,8 @@ func _draw():
 	arena_hazards.draw()
 	arena_mechanics.draw()
 	scrapyard_salvage.draw()
+	supply_drop.draw()
+	build_resonance.draw()
 	if is_reactor():reactor_guardian.draw()
 	world_visuals.draw_telegraph()
 	enemy_roles.draw_telegraphs()

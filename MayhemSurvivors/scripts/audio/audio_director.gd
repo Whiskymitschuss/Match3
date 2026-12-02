@@ -38,7 +38,7 @@ func play(id:String):
 	last_played[id]=now
 	if id in CUES:
 		game.alert_audio.stop();game.alert_audio.stream=stream(id);game.alert_audio.volume_db=linear_to_db(sfx_gain());game.alert_audio.play();return
-	var voices=ui_voices if id in ['arena_ready','elite_reward','click','buy','level','spec_evolve','salvage_offer','salvage_complete','core_collect','valve_ready','valve_turn'] else game.sfx_players
+	var voices=ui_voices if id in ['arena_ready','elite_reward','click','buy','level','spec_evolve','salvage_offer','salvage_complete','core_collect','valve_ready','valve_turn','supply_arrive','supply_claim'] else game.sfx_players
 	for voice in voices:
 		if not voice.playing:
 			voice.stream=stream(id);voice.volume_db=linear_to_db(sfx_gain())+(-7 if id in ['xp','coin'] else -4);voice.play();return
