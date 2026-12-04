@@ -1,0 +1,2 @@
+a7532a20c41cfd8518a764ad337fa3f3144b7e0a7534d814ee06de39a9f5b4e1  MayhemSurvivors-v0.36.1-motionfix-video-debug.apk
+254607b2547edc4b6e61e573b377fd963661aee1789f9e2cf112520228bd561e  INFO-v0.36.1-motionfix.txt

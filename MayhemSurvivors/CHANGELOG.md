@@ -1,3 +1,15 @@
+# 0.36.1 — Arenabewegung im normalen Spielausschnitt
+
+- Schrottplatz/Frostdepot: Fehler reproduziert; bisherige Rotoren lagen außerhalb der normalen Kamera.
+- Vier flache, begehbare Installationen mit sichtbarer Mechanik; zehn arenaeigene Motive.
+- LOW behält einfache Bewegung, MEDIUM/HIGH zusätzlich die bisherigen Shader.
+- Reduzierte Bewegung direkt in der Video-Regie mit Statusanzeige erreichbar.
+- Neue Pixelabnahme im echten Kameraausschnitt statt nur in der Gesamtübersicht.
+- Gleiche Balance, Speicherformate, Bossangriffe und ursprüngliche Arena-Texturen.
+- Video-App Code 47; Store-AAB in diesem Hotfix nicht gebaut.
+
+---
+
 # 0.36.0 — lebendige Arenen
 
 - Zehn animierte Kulissen mit arenaeigenen Masken und Materialbewegungen.

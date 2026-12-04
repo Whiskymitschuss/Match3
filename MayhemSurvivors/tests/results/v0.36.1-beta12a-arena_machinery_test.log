@@ -1,0 +1,80 @@
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+PASS Scenery has no collider and no inherited distortion material
+PASS Floor installations remain below enemies,player and warnings
+PASS Obvious floor animation enabled scrapyard LOW
+PASS Bounded four installations without actor nodes scrapyard LOW
+PASS Obvious floor animation enabled scrapyard MEDIUM
+PASS Bounded four installations without actor nodes scrapyard MEDIUM
+PASS Obvious floor animation enabled scrapyard HIGH
+PASS Bounded four installations without actor nodes scrapyard HIGH
+PASS Reduced motion stops machines scrapyard
+PASS Obvious floor animation enabled reactor LOW
+PASS Bounded four installations without actor nodes reactor LOW
+PASS Obvious floor animation enabled reactor MEDIUM
+PASS Bounded four installations without actor nodes reactor MEDIUM
+PASS Obvious floor animation enabled reactor HIGH
+PASS Bounded four installations without actor nodes reactor HIGH
+PASS Reduced motion stops machines reactor
+PASS Obvious floor animation enabled docks LOW
+PASS Bounded four installations without actor nodes docks LOW
+PASS Obvious floor animation enabled docks MEDIUM
+PASS Bounded four installations without actor nodes docks MEDIUM
+PASS Obvious floor animation enabled docks HIGH
+PASS Bounded four installations without actor nodes docks HIGH
+PASS Reduced motion stops machines docks
+PASS Obvious floor animation enabled foundry LOW
+PASS Bounded four installations without actor nodes foundry LOW
+PASS Obvious floor animation enabled foundry MEDIUM
+PASS Bounded four installations without actor nodes foundry MEDIUM
+PASS Obvious floor animation enabled foundry HIGH
+PASS Bounded four installations without actor nodes foundry HIGH
+PASS Reduced motion stops machines foundry
+PASS Obvious floor animation enabled gardens LOW
+PASS Bounded four installations without actor nodes gardens LOW
+PASS Obvious floor animation enabled gardens MEDIUM
+PASS Bounded four installations without actor nodes gardens MEDIUM
+PASS Obvious floor animation enabled gardens HIGH
+PASS Bounded four installations without actor nodes gardens HIGH
+PASS Reduced motion stops machines gardens
+PASS Obvious floor animation enabled frost LOW
+PASS Bounded four installations without actor nodes frost LOW
+PASS Obvious floor animation enabled frost MEDIUM
+PASS Bounded four installations without actor nodes frost MEDIUM
+PASS Obvious floor animation enabled frost HIGH
+PASS Bounded four installations without actor nodes frost HIGH
+PASS Reduced motion stops machines frost
+PASS Obvious floor animation enabled storm LOW
+PASS Bounded four installations without actor nodes storm LOW
+PASS Obvious floor animation enabled storm MEDIUM
+PASS Bounded four installations without actor nodes storm MEDIUM
+PASS Obvious floor animation enabled storm HIGH
+PASS Bounded four installations without actor nodes storm HIGH
+PASS Reduced motion stops machines storm
+PASS Obvious floor animation enabled crystal LOW
+PASS Bounded four installations without actor nodes crystal LOW
+PASS Obvious floor animation enabled crystal MEDIUM
+PASS Bounded four installations without actor nodes crystal MEDIUM
+PASS Obvious floor animation enabled crystal HIGH
+PASS Bounded four installations without actor nodes crystal HIGH
+PASS Reduced motion stops machines crystal
+PASS Obvious floor animation enabled carnival LOW
+PASS Bounded four installations without actor nodes carnival LOW
+PASS Obvious floor animation enabled carnival MEDIUM
+PASS Bounded four installations without actor nodes carnival MEDIUM
+PASS Obvious floor animation enabled carnival HIGH
+PASS Bounded four installations without actor nodes carnival HIGH
+PASS Reduced motion stops machines carnival
+PASS Obvious floor animation enabled void LOW
+PASS Bounded four installations without actor nodes void LOW
+PASS Obvious floor animation enabled void MEDIUM
+PASS Bounded four installations without actor nodes void MEDIUM
+PASS Obvious floor animation enabled void HIGH
+PASS Bounded four installations without actor nodes void HIGH
+PASS Reduced motion stops machines void
+PASS Installation remains on accessible flat arena floor
+PASS Installation remains on accessible flat arena floor
+PASS Installation remains on accessible flat arena floor
+PASS Installation remains on accessible flat arena floor
+PASS Machinery changes no gameplay or RNG
+ARENA MACHINERY RESULT 77 passed, 0 failed

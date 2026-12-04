@@ -1,0 +1,77 @@
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:364)
+OpenGL API 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 19.1.7, 256 bits)
+
+PASS Separate material uniforms share one shader resource
+PASS Actual shader animates scrapyard
+PASS Animated surface differs from static painting scrapyard
+PASS Pause is pixel-stable scrapyard
+PASS Reduced motion holds the complete scenery still scrapyard
+PASS LOW keeps mechanical movement without the shader scrapyard
+PASS MEDIUM retains real arena motion scrapyard
+PASS GPU rendering preserves gameplay scrapyard
+PASS Actual shader animates reactor
+PASS Animated surface differs from static painting reactor
+PASS Pause is pixel-stable reactor
+PASS Reduced motion holds the complete scenery still reactor
+PASS LOW keeps mechanical movement without the shader reactor
+PASS MEDIUM retains real arena motion reactor
+PASS GPU rendering preserves gameplay reactor
+PASS Actual shader animates docks
+PASS Animated surface differs from static painting docks
+PASS Pause is pixel-stable docks
+PASS Reduced motion holds the complete scenery still docks
+PASS LOW keeps mechanical movement without the shader docks
+PASS MEDIUM retains real arena motion docks
+PASS GPU rendering preserves gameplay docks
+PASS Actual shader animates foundry
+PASS Animated surface differs from static painting foundry
+PASS Pause is pixel-stable foundry
+PASS Reduced motion holds the complete scenery still foundry
+PASS LOW keeps mechanical movement without the shader foundry
+PASS MEDIUM retains real arena motion foundry
+PASS GPU rendering preserves gameplay foundry
+PASS Actual shader animates gardens
+PASS Animated surface differs from static painting gardens
+PASS Pause is pixel-stable gardens
+PASS Reduced motion holds the complete scenery still gardens
+PASS LOW keeps mechanical movement without the shader gardens
+PASS MEDIUM retains real arena motion gardens
+PASS GPU rendering preserves gameplay gardens
+PASS Actual shader animates frost
+PASS Animated surface differs from static painting frost
+PASS Pause is pixel-stable frost
+PASS Reduced motion holds the complete scenery still frost
+PASS LOW keeps mechanical movement without the shader frost
+PASS MEDIUM retains real arena motion frost
+PASS GPU rendering preserves gameplay frost
+PASS Actual shader animates storm
+PASS Animated surface differs from static painting storm
+PASS Pause is pixel-stable storm
+PASS Reduced motion holds the complete scenery still storm
+PASS LOW keeps mechanical movement without the shader storm
+PASS MEDIUM retains real arena motion storm
+PASS GPU rendering preserves gameplay storm
+PASS Actual shader animates crystal
+PASS Animated surface differs from static painting crystal
+PASS Pause is pixel-stable crystal
+PASS Reduced motion holds the complete scenery still crystal
+PASS LOW keeps mechanical movement without the shader crystal
+PASS MEDIUM retains real arena motion crystal
+PASS GPU rendering preserves gameplay crystal
+PASS Actual shader animates carnival
+PASS Animated surface differs from static painting carnival
+PASS Pause is pixel-stable carnival
+PASS Reduced motion holds the complete scenery still carnival
+PASS LOW keeps mechanical movement without the shader carnival
+PASS MEDIUM retains real arena motion carnival
+PASS GPU rendering preserves gameplay carnival
+PASS Actual shader animates void
+PASS Animated surface differs from static painting void
+PASS Pause is pixel-stable void
+PASS Reduced motion holds the complete scenery still void
+PASS LOW keeps mechanical movement without the shader void
+PASS MEDIUM retains real arena motion void
+PASS GPU rendering preserves gameplay void
+LIVING ARENA RENDER RESULT 71 passed, 0 failed

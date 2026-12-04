@@ -1,3 +1,14 @@
+[Korrigierte Video-APK 0.36.1 herunterladen](https://github.com/Whiskymitschuss/Match3/raw/refs/heads/fix/visible-arena-motion-v0.36.1/Downloads/MayhemSurvivors-v0.36.1-motionfix-video-debug.apk).
+
+Arena 1 und 6 zeigen jetzt deutliche mechanische Bewegung im normalen Spielausschnitt,
+auch auf LOW. „Reduzierte Bewegung“ hält die Kulisse weiterhin still und lässt sich
+nun direkt im Video-Studio umstellen. Details: [LIVING_ARENAS.md](LIVING_ARENAS.md).
+Das ist die separate, vollständig freigeschaltete Video-App; kein neuer Store-Upload.
+
+Die nachfolgenden Einträge beschreiben frühere Übergaben.
+
+---
+
 [Aktualisierte Video-APK mit animierten Arenen herunterladen](https://github.com/Whiskymitschuss/Match3/raw/refs/heads/feature/living-arenas-v0.36.0/Downloads/MayhemSurvivors-v0.36.0-arenas-video-debug.apk).
 MEDIUM/HIGH verwenden und reduzierte Bewegung ausschalten.
 

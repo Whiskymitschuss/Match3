@@ -1,0 +1,33 @@
+MAYHEM SURVIVORS — ARENA-MOTIONFIX 0.36.1
+RF WORLDS | separate Video-Studio-App | Code 47
+
+INSTALLATION
+Die bestehende Mayhem Video Studio App mit dieser APK aktualisieren.
+Gleiche separate App-ID und Debug-Signatur; normale Store-App bleibt getrennt.
+Arena 1 (Schrottplatz) oder 6 (Frostdepot) wählen und neue Szene starten.
+LOW, MEDIUM und HIGH zeigen jetzt Bewegung. Reduzierte Bewegung hält sie still;
+diese Option ist direkt im VIDEO STUDIO / REGIE erreichbar.
+
+KORREKTUR
+Die alten großen Rotoren lagen außerhalb des normalen Kameraausschnitts.
+Vier flache, begehbare Installationen bewegen sich jetzt auf dem Spielfeld:
+Ventilatoren, Kühlung, Wasser, Feuer, Pflanzen, Energie, Prismen und Rissbänder.
+Alle zehn Arenen haben ein passendes Motiv. Keine neuen Kollisionen.
+Pausen und Levelwahl halten die Kulisse an.
+Alle 15 Kämpfer, zehn Arenen und die vorhandenen Regie-Funktionen bleiben frei.
+Balance, Fortschritt, Bossattacken und Speicherformate bleiben erhalten.
+
+PRÜFUNG
+57 CPU-Suiten mit 10.826 bestandenen Prüfungen.
+52 native Kamera-/Sichtbarkeitsprüfungen, 71 Hintergrund-/Pausenprüfungen,
+44 Video-Studio-Prüfungen inklusive echter Touch-Ereignisse bestanden.
+Historische Ablaufvergleiche 33/87, Python 5/0.
+Auch aus den tatsächlichen APK-Ressourcen: sichtbare Bewegung in beiden Arenen
+bei LOW/MEDIUM/HIGH, reduzierte Bewegung still, Bossangriffe vorhanden.
+Native Grafiktests sind Linux/GL-Compatibility, kein Android-Gerätetest.
+Physischer Android-Test für Darstellung, Bildrate und Temperatur bleibt offen.
+Kein neues Store-AAB gebaut oder in Play Console hochgeladen.
+
+APK: MayhemSurvivors-v0.36.1-motionfix-video-debug.apk
+Bytes: 85863354
+SHA256: a7532a20c41cfd8518a764ad337fa3f3144b7e0a7534d814ee06de39a9f5b4e1

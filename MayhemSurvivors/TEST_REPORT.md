@@ -1,3 +1,47 @@
+# Arenabewegung 0.36.1 / Video-App Code 47
+
+Fehler in Arena 1 und 6 reproduziert: Hauptanimationen lagen außerhalb der normalen
+Kamera. Vier flache, begehbare Installationen bringen die Bewegung auf das Spielfeld.
+Alle zehn Arenen erhalten ein eigenes Motiv. LOW bewegt einfache Mechanik,
+MEDIUM/HIGH nutzen zusätzlich Shader; reduzierte Bewegung bleibt still.
+Vorhandene Einstellung nun auch in der Video-Regie mit Statusanzeige erreichbar.
+
+57 Suiten / 10.826 CPU-Prüfungen bestanden; 52 neue native Sichtbarkeitsprüfungen
+im echten Spielausschnitt auf drei Formaten, 71 native Hintergrundprüfungen,
+44 Video-Studio-Prüfungen mit Touch-Ereignissen. Historische Traces 33/87;
+Python 5/0. Alle 26 Daten-JSONs und ursprünglichen Arena-PNGs bytegleich.
+Die bisherige Gesamtübersichts-Abnahme reichte für die Wahrnehmbarkeit im Kampf
+nicht aus und wurde deshalb um die neue Kameraabnahme ergänzt.
+
+Signiertes Video-Debug-APK gebaut und aus den tatsächlich exportierten Ressourcen
+nativ gerendert. Schrottplatz/Frostdepot zeigen LOW 23,66 % und MEDIUM/HIGH rund
+37–38 % deutlich veränderte Pixel im Messbereich nach 0,35 Sekunden
+(Mindestanforderung 4 %, RGB-Differenz > 0,08). Reduzierte Bewegung steht still.
+Alle zehn Hintergründe und bisherige Boss-Signaturen aus dem APK geprüft.
+
+APK: MayhemSurvivors-v0.36.1-motionfix-video-debug.apk
+Version: 0.36.1-video4 / Code 47
+Paket: com.rfworlds.mayhemsurvivors.studio / ausschließlich ARM64-v8a
+Bytes: 85863354
+SHA256: a7532a20c41cfd8518a764ad337fa3f3144b7e0a7534d814ee06de39a9f5b4e1
+
+Signatur v2/v3 geprüft, gleicher Debug-Signer, 16-KiB-ZIP-/ELF-Ausrichtung geprüft,
+minSDK 24 / targetSDK 36, kein Internetrecht, keine Profile/Tests/Schlüssel im APK.
+Erster Build meldete Sandbox-Socketfehler bei der ADB-Abfrage; mit freigegebenem
+lokalem Netzwerkzugriff erneut sauber exportiert. Kein verbundenes Android-Gerät.
+Store-Preset Code 47 vorbereitet; kein Store-AAB gebaut oder hochgeladen.
+
+Physischer Android-Test zu Darstellung, Bildrate und Temperatur bleibt offen.
+Nächster Schritt: Video-App aktualisieren und Arena 1/6 im normalen Kampf testen.
+Details: [LIVING_ARENAS.md](LIVING_ARENAS.md).
+Branch: fix/visible-arena-motion-v0.36.1 / Draft-PR #26.
+APK und INFO vollständig anonym von GitHub heruntergeladen; Bytezahlen und SHA256
+stimmen. Nachweis: Downloads/VERIFY-v0.36.1-motionfix.txt. Kein Merge/Console-Upload.
+
+Frühere Übergaben sind nachfolgend historisch dokumentiert.
+
+---
+
 # Animierte Arenen0.36.0 / Video-APK Code46
 
 Zehn eigene Hintergrundanimationen mit Rotoren,Wasser,Energie,Hitze,Pflanzen,Eis,
