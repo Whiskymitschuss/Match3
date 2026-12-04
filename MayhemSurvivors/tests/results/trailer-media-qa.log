@@ -1,0 +1,41 @@
+{
+  "1080p": {
+    "bytes": 42511086,
+    "sha256": "ce99fc573cb9da46796efc941043256a5b832a981d2e166ae79617de4735637a",
+    "width": 1920,
+    "height": 1080,
+    "fps": 24,
+    "frames": 672,
+    "duration": 28,
+    "decoder": "PASS",
+    "streaming_fast_start": "PASS"
+  },
+  "720p": {
+    "bytes": 8691053,
+    "sha256": "2d93a4b2675cbf8a26df18e72774dac61b62f9542040e9f8f0d022f0c10c6eaa",
+    "width": 1280,
+    "height": 720,
+    "fps": 24,
+    "frames": 672,
+    "duration": 28,
+    "decoder": "PASS",
+    "streaming_fast_start": "PASS"
+  },
+  "audio": {
+    "integrated_lufs": -16.69,
+    "true_peak_dbtp": -1.83,
+    "stereo": true,
+    "clipping_check": "PASS"
+  },
+  "verified_run": {
+    "seed": 370013,
+    "victory": true,
+    "wave": 10,
+    "time": 429.733333333271,
+    "kills": 459,
+    "level": 16,
+    "earned": 1487,
+    "simulation_steps": 25784,
+    "timing_status": "fixed --fixed-fps 60; acceptance run"
+  }
+}

@@ -1,0 +1,33 @@
+RF WORLDS | MAYHEM SURVIVORS | GAMEPLAY-TRAILER
+
+Eigenständige Videodatei, 28 Sekunden im Querformat.
+Full HD: 1920 x 1080 / 24 FPS / H.264 / AAC Stereo / BT.709.
+Handyversion: 1280 x 720 / 24 FPS / unter 9 MB.
+Vorschaubild: MayhemSurvivors-Trailer-Cover.jpg.
+
+RF-Worlds-Auftakt, Sparky, Gegnerdruck, Schrottwalze, Breaker Axel,
+The Overlord und animierter Logo-Abschluss. Eigener Soundtrack und eigene
+Spiel-Soundeffekte. Kein Stockmaterial und keine nachgebauten Fremdspiel-Sequenzen.
+
+BASIS
+Automatisierter Durchlauf der veröffentlichten Spielregeln von Beta 13:
+Schrottplatz / Normal / frisches Sparky-Profil / alle zehn Wellen bis zum Sieg.
+Verifizierte Spielzeit: 7:09,73; 459 Kills; Level 16; 1487 verdiente Run-Coins.
+Keine erhöhten HP, Unverwundbarkeit, erzwungenen Kills oder Balanceänderungen.
+Frühere Autorentests hatten einen ungeeigneten Prozesstakt und zählen nicht als
+Abnahme. Der endgültige Durchlauf nutzt einen festen 60-Hz-Takt. Die Aufnahme
+führt echte 60-Hz-Physics-Schritte aus, unabhängig von 24 Videobildern/Sekunde.
+
+Die Szenen wurden aus gesicherten Zuständen dieses Durchlaufs gerendert.
+Für den Schnitt sind HUD und Kamerabildausschnitt angepasst. Die Simulation
+verwendet weiterhin ihre reguläre Kamera. Schnitte, Nahaufnahme und Logo sind
+editoriale Gestaltung. Es ist keine menschliche Aufnahme von einem Android-Handy.
+
+PRÜFUNG
+Beide MP4s vollständig decodiert: 672 Bilder, jeweils 28,00 Sekunden.
+H.264 yuv420p, TV-Bereich BT.709, AAC 48 kHz Stereo und Streaming-Faststart geprüft.
+Ton nach AAC-Encoding: -16,69 LUFS, -1,83 dBTP; keine Übersteuerung.
+Spielbilder, Boss-Framing und Logo geprüft. Einzelheiten: TRAILER_QA.json.
+
+Die bestehende App wird für diesen Trailer nicht verändert oder neu veröffentlicht.
+Renderquellen und Musikrezept liegen im GitHub-Zweig feature/gameplay-trailer-v0.37.0.
