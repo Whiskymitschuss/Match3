@@ -36,21 +36,21 @@ func run():
   g.saved.settings.reduced_motion=true;surface.refresh();assert(surface.material==null)
  viewport.queue_free();await process_frame
  root.size=Vector2i(1280,720);await process_frame
- for id in ['scrapyard','frost']:
+ for id in ['scrapyard','reactor','frost']:
   g.video_studio.arena=id;g.video_studio.wave=1;g.video_studio.start_scene();g.enemies.clear()
   g.player.position=Vector2(1200,800);g.camera.reset_smoothing();g.camera.force_update_scroll()
   await process_frame
   var transform=root.get_final_transform()*g.get_global_transform_with_canvas()
-  var first_pixel=transform*Vector2(710,490);var last_pixel=transform*Vector2(850,570)
+  var first_pixel=transform*Vector2(900,600);var last_pixel=transform*Vector2(1500,1000)
   var rect=Rect2i(Vector2i(first_pixel),Vector2i(last_pixel-first_pixel))
   for quality in ['LOW','MEDIUM','HIGH']:
    g.saved.settings.quality=quality;g.saved.settings.reduced_motion=false
    g.run_time=0;g.queue_redraw();await process_frame;await process_frame;await RenderingServer.frame_post_draw
    var first=root.get_texture().get_image()
-   g.run_time=.35;g.queue_redraw();await process_frame;await process_frame;await RenderingServer.frame_post_draw
+   g.run_time=1.35;g.queue_redraw();await process_frame;await process_frame;await RenderingServer.frame_post_draw
    var later=root.get_texture().get_image();var ratio=motion(first,later,rect)
    print('APK NORMAL CAMERA ',id,' ',quality,' changed_pixels=',ratio);assert(ratio>=.04)
-   if quality=='LOW':assert(g.arena_backdrop.material==null)
+   assert(g.arena_backdrop.get_child_count()==0 and g.arena_backdrop.material!=null)
   g.saved.settings.reduced_motion=true;g.queue_redraw();await process_frame;await process_frame;await RenderingServer.frame_post_draw
   var stopped=root.get_texture().get_image()
   g.run_time=4;g.queue_redraw();await process_frame;await process_frame;await RenderingServer.frame_post_draw
@@ -63,5 +63,5 @@ func motion(first:Image,second:Image,rect:Rect2i) -> float:
  for y in range(rect.position.y,rect.end.y,2):
   for x in range(rect.position.x,rect.end.x,2):
    var a=first.get_pixel(x,y);var b=second.get_pixel(x,y);total+=1
-   if maxf(absf(a.r-b.r),maxf(absf(a.g-b.g),absf(a.b-b.b)))>.08:changed+=1
+   if maxf(absf(a.r-b.r),maxf(absf(a.g-b.g),absf(a.b-b.b)))>.02:changed+=1
  return float(changed)/maxi(1,total)

@@ -1,3 +1,15 @@
+# 0.36.2 — Arenabewegung in die vorhandene Kulisse integriert
+
+- Die vier stilfremden Bodenmaschinen aus 0.36.1 samt zusätzlichem Knoten entfernt.
+- Bewegung an gemalten Randobjekten und texturgebundene Beleuchtung auf dem Boden.
+- Reaktorreflexe, verwehte Schneeschleier, Wasserlicht, Blattschatten und arenaeigene Atmosphäre.
+- LOW behält vereinfachte Beleuchtung; reduzierte Bewegung zeigt das unveränderte Originalbild.
+- Native visuelle Abnahme ergänzt: Reaktorzone mit Mitte und Rand sowie normale Spielkamera.
+- Keine Balance-, Speicher-, Fortschritts- oder Bossänderung.
+- Video-App Code 48; kein Store-AAB gebaut oder hochgeladen.
+
+---
+
 # 0.36.1 — Arenabewegung im normalen Spielausschnitt
 
 - Schrottplatz/Frostdepot: Fehler reproduziert; bisherige Rotoren lagen außerhalb der normalen Kamera.

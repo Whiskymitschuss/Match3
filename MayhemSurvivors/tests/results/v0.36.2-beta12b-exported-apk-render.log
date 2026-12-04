@@ -1,0 +1,15 @@
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:364)
+OpenGL API 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 19.1.7, 256 bits)
+
+APK NORMAL CAMERA scrapyard LOW changed_pixels=0.16876953680023
+APK NORMAL CAMERA scrapyard MEDIUM changed_pixels=0.19116226200625
+APK NORMAL CAMERA scrapyard HIGH changed_pixels=0.20897982381358
+APK NORMAL CAMERA reactor LOW changed_pixels=0.09371980676329
+APK NORMAL CAMERA reactor MEDIUM changed_pixels=0.04720090934925
+APK NORMAL CAMERA reactor HIGH changed_pixels=0.16660983233873
+APK NORMAL CAMERA frost LOW changed_pixels=0.36618357487923
+APK NORMAL CAMERA frost MEDIUM changed_pixels=0.37598749644785
+APK NORMAL CAMERA frost HIGH changed_pixels=0.43699914748508
+EXPORTED VIDEO APK SMOKE PASS: all ten animated backgrounds actually rendered from APK resources;paused pixels stable;debug feature and boss regression retained

@@ -1,3 +1,15 @@
+[Video-APK 0.36.2 herunterladen](https://github.com/Whiskymitschuss/Match3/raw/refs/heads/fix/integrated-arena-art-v0.36.2/Downloads/MayhemSurvivors-v0.36.2-integrated-video-debug.apk).
+
+Die aufgesetzten Kästen aus 0.36.1 sind entfernt. Bewegung ist jetzt in die
+vorhandene Kulisse integriert: gemalte Maschinen, Licht auf dem Boden, Wasserreflexe
+und verwehte Schneeschleier. Die Spielfläche bleibt frei.
+Details: [LIVING_ARENAS.md](LIVING_ARENAS.md). Separate freigeschaltete Video-App;
+kein neuer Store-Upload. Physischer Android-Grafik-/Leistungstest bleibt offen.
+
+Nachfolgende Einträge sind frühere Übergaben.
+
+---
+
 [Korrigierte Video-APK 0.36.1 herunterladen](https://github.com/Whiskymitschuss/Match3/raw/refs/heads/fix/visible-arena-motion-v0.36.1/Downloads/MayhemSurvivors-v0.36.1-motionfix-video-debug.apk).
 
 Arena 1 und 6 zeigen jetzt deutliche mechanische Bewegung im normalen Spielausschnitt,
