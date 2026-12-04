@@ -1,0 +1,14 @@
+Anonymous complete public download verification — 2026-12-02T14:44:59.954519+00:00
+PASS MayhemSurvivors-v0.37.0-beta13-store.aab
+83831543 bytes
+SHA256 981ff9209b74a478f687ef1e6ad539d2e8380ebd4f11d7527089295dc10b651a
+https://github.com/Whiskymitschuss/Match3/raw/refs/heads/feature/tester-feedback-v0.37.0/Downloads/MayhemSurvivors-v0.37.0-beta13-store.aab
+PASS RELEASE_NOTES-v0.37.0-beta13.txt
+403 bytes
+SHA256 924e391aa432f90694af43768db40de25709afda45dba759095c8f312bfeadc2
+https://github.com/Whiskymitschuss/Match3/raw/refs/heads/feature/tester-feedback-v0.37.0/Downloads/RELEASE_NOTES-v0.37.0-beta13.txt
+PASS INFO-v0.37.0-beta13.txt
+2170 bytes
+SHA256 2574cbb6c7486e8ac7c3958b5418c648b853c8d52b118fad1992c17f5814e601
+https://github.com/Whiskymitschuss/Match3/raw/refs/heads/feature/tester-feedback-v0.37.0/Downloads/INFO-v0.37.0-beta13.txt
+All complete downloads match local bytes and published binary SHA256 values; no authentication.

@@ -1,0 +1,7 @@
+<de-DE>
+- Dynamischer Joystick auf der gesamten Bewegungshälfte, auch gespiegelt für Linkshänder.
+- Bruisers Hammer hat mehr Reichweite und berücksichtigt die Körpergröße der Gegner.
+- Hauptmenü vereinfacht; Kämpfer- und Arenenauswahl klarer geführt.
+- Sammlung mit passendem Rückweg, aktualisierte Steuerungshilfe und Waffenwerte.
+- Bestehende lokale Spielstände bleiben erhalten.
+</de-DE>

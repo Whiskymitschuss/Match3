@@ -18,6 +18,7 @@ p.add_argument('--password-file',type=Path,required=True)
 p.add_argument('--play-games-config',type=Path,help='Real Google Play Games project and leaderboard IDs')
 p.add_argument('--alias',default='rfworlds_upload')
 p.add_argument('--godot',default='godot')
+p.add_argument('--clean-build-cache',action='store_true',help='Remove generated Gradle output after validating the exported bundle, before ZIP ordering')
 args=p.parse_args()
 root=Path(__file__).resolve().parents[1]
 key=args.keystore.resolve()
@@ -25,7 +26,7 @@ password=args.password_file.read_text().strip()
 if not key.is_file() or not password:raise SystemExit('Upload key or password missing.')
 if key.is_relative_to(root) or args.password_file.resolve().is_relative_to(root):
     raise SystemExit('Keep private signing files outside the source project.')
-out=root/'builds/android/MayhemSurvivors-v0.36.2-beta12b-store.aab'
+out=root/'builds/android/MayhemSurvivors-v0.37.0-beta13-store.aab'
 out.parent.mkdir(parents=True,exist_ok=True)
 env=os.environ.copy()
 env.update(GODOT_ANDROID_KEYSTORE_RELEASE_PATH=str(key),
@@ -71,10 +72,14 @@ command+=['--export-release','Google Play',str(out)]
 result=subprocess.run(command,env=env,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True)
 log=result.stdout.replace(password,'[REDACTED]')
 logs=root/'tests/results';logs.mkdir(exist_ok=True)
-(logs/'v0.36.2-beta12b-store-build.log').write_text(log)
+(logs/'v0.37.0-beta13-store-build.log').write_text(log)
 print(log)
 if result.returncode or re.search(r'SCRIPT ERROR|\bERROR:',log) or not out.is_file():
     raise SystemExit(result.returncode or 1)
+if args.clean_build_cache:
+    with zipfile.ZipFile(out) as check:
+        if check.testzip() is not None:raise SystemExit('Exported bundle CRC failed.')
+    shutil.rmtree(build/'build',ignore_errors=True)
 # JAR signatures protect entry bytes. Keep those unchanged, but place the JAR
 # manifest first so both random-access and streaming signature readers see it.
 with zipfile.ZipFile(out) as source:

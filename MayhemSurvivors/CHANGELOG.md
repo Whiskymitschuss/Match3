@@ -1,3 +1,15 @@
+# 0.37.0 — Testerfeedback / Beta 13
+
+- Dynamischer Joystick auf der gesamten Bewegungshälfte, Spiegelung und Button-Schutz.
+- Kein ungewollter Startimpuls bei Berührung nahe Bildschirmrändern.
+- Hammerreichweite 190; Körperkanten als gültige Ziele und passende Treffer-VFX.
+- Tatsächliche Hammerreichweite im Shop; Schaden/Cooldown und Sparky unverändert.
+- Hauptmenü vereinfacht, Auswahlschritte markiert, Statistik in Extras.
+- Sammlung mit passendem Rückweg; Steuerungshilfe und Layoutvorschau aktualisiert.
+- Signiertes normales Store-AAB, Code 49; bestehende Offline-Spielstände bleiben.
+
+---
+
 # 0.36.2 — Arenabewegung in die vorhandene Kulisse integriert
 
 - Die vier stilfremden Bodenmaschinen aus 0.36.1 samt zusätzlichem Knoten entfernt.

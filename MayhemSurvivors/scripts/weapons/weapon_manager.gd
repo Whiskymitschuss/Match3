@@ -4,6 +4,14 @@ var game: Node2D
 func _init(owner_game: Node2D):
 	game = owner_game
 
+func melee_target(reach:float):
+	var choice=null
+	var best=INF
+	for e in game.enemies:
+		var edge=maxf(0,game.player.position.distance_to(e.pos)-float(e.radius))
+		if e.hp>0 and edge<=reach and edge<best:choice=e;best=edge
+	return choice
+
 func update(dt: float):
 	for w in game.weapons:
 		if w.id in game.united.R.NEW_WEAPONS:
@@ -40,7 +48,7 @@ func update(dt: float):
 			continue
 		w.clock -= dt
 		if w.clock>0: continue
-		var target = game.nearest(game.player.position,float(d.reach)+10*(w.level-1))
+		var target = melee_target(float(d.reach)+12*(w.level-1)) if w.id=='hammer' and game.united.enabled else game.nearest(game.player.position,float(d.reach)+10*(w.level-1))
 		if target == null: continue
 		w.clock = float(d.cooldown)/game.attack_mult/(1+.06*(w.level-1))
 		var direction: Vector2 = (target.pos-game.player.position).normalized()
@@ -53,7 +61,7 @@ func update(dt: float):
 					game.shoot(game.player.position+direction*30,direction.rotated(angle),power,false,650*game.projectile_speed*(1+.04*(w.level-1)),float(d.reach)/650+.25,w.id)
 			'hammer':
 				for e in game.enemies.duplicate():
-					if e.pos.distance_to(game.player.position)<float(d.reach)+12*(w.level-1)+e.radius and direction.dot((e.pos-game.player.position).normalized())>-.15:
+					if e.pos.distance_to(game.player.position)<=float(d.reach)+12*(w.level-1)+e.radius and direction.dot((e.pos-game.player.position).normalized())>-.15:
 						game.combat_visuals.impact(e.pos,'hammer')
 						game.damage_enemy(e,power,'weapon',w.id)
 			'arc':

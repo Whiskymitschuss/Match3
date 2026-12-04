@@ -8,6 +8,7 @@ var page=0
 var busy=false
 var error=''
 var save_path=''
+var return_to_home=false
 const SLOT_NAMES={'weapon':'WAFFEN','head':'KOPF','body':'KÖRPER','feet':'SCHUHE','item':'ITEMS','spell':'ZAUBER','skin':'WAFFEN-SKINS','deco':'DEKO'}
 func _init(g:Node2D):game=g
 func enter() -> bool:
@@ -41,6 +42,11 @@ func transact(kind:String,id:String='',serial:int=-1) -> bool:
 	if game.SaveManager.save_local(game.saved,save_path if save_path!='' else game.active_save_path())!=OK:
 		game.saved=before;error='Speichern fehlgeschlagen. Es wurde nichts verbraucht.';return false
 	error='';return true
+func show_from_home(index:int):
+	return_to_home=true;show(index)
+func leave():
+	if return_to_home:return_to_home=false;game.main_menu()
+	else:game.character_select(hero)
 func show(index:int=-1,category:String='weapon',offset:int=0):
 	if not enter():return
 	hero=clampi(index if index>=0 else hero,0,game.characters.size()-1);slot=category if SLOT_NAMES.has(category) else 'weapon';page=maxi(0,offset)
@@ -86,7 +92,8 @@ func show(index:int=-1,category:String='weapon',offset:int=0):
 				if transact('upgrade',id):game.sound('garage_upgrade')
 				show(hero,slot,page))
 			upgrade.disabled=rank==0 or rank>=5 or state.parts<cost
-	button('ZURÜCK',Vector2(100,965),Vector2(350,85),func():game.character_select(hero))
+	button('ZURÜCK',Vector2(100,965),Vector2(350,85),leave)
+	game.ui_back_action=leave;game.ui_back_priority=3
 	button('MEISTERSCHAFT',Vector2(490,965),Vector2(370,85),func():game.mastery_screen(hero))
 	button('BUILDS',Vector2(105,745),Vector2(220,75),func():game.presets_view.show(hero))
 	button('ABLEGEN',Vector2(900,965),Vector2(230,85),func():transact('off');show(hero,slot,page)).disabled=slot=='weapon' or not owned_hero

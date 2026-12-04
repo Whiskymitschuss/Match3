@@ -1,3 +1,14 @@
+[Store-Update 0.37.0-beta13 / Code 49 herunterladen](https://github.com/Whiskymitschuss/Match3/raw/refs/heads/feature/tester-feedback-v0.37.0/Downloads/MayhemSurvivors-v0.37.0-beta13-store.aab).
+[Versionshinweise für Play Console](https://github.com/Whiskymitschuss/Match3/raw/refs/heads/feature/tester-feedback-v0.37.0/Downloads/RELEASE_NOTES-v0.37.0-beta13.txt).
+
+Das normale Release-Bundle setzt das Testerfeedback um: freie Bewegungshälfte,
+mehr nutzbare Hammerreichweite und klarere Menüführung. Bestehende Spielstände
+werden übernommen. Neue Profile starten mit Sparky und null Währungen.
+Für den bestehenden internen Google-Play-Test; keine direkt installierbare APK.
+Details: [TESTER_FEEDBACK.md](TESTER_FEEDBACK.md). Physischer Android-Test bleibt offen.
+
+--- Frühere Übergaben ---
+
 [Video-APK 0.36.2 herunterladen](https://github.com/Whiskymitschuss/Match3/raw/refs/heads/fix/integrated-arena-art-v0.36.2/Downloads/MayhemSurvivors-v0.36.2-integrated-video-debug.apk).
 
 Die aufgesetzten Kästen aus 0.36.1 sind entfernt. Bewegung ist jetzt in die

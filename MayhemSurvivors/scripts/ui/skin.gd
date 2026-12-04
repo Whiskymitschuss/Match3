@@ -36,18 +36,17 @@ static func menu(game:Node2D):
 		game.button('NEUER RUN',Vector2(680,655),Vector2(265,115),func():game.queue_ui_action(game.play))
 	else:
 		game.button('SPIELEN',Vector2(115,655),Vector2(830,115),func():game.queue_ui_action(game.play),Color('#9C247D'))
-	game.button('CHARAKTERE',Vector2(115,800),Vector2(400,95),func():game.queue_ui_action(game.character_select))
+	game.button('SAMMLUNG',Vector2(115,800),Vector2(400,95),func():game.queue_ui_action(func():game.garage.show_from_home(game.selected)))
 	game.button('AUFTRÄGE',Vector2(545,800),Vector2(400,95),func():game.queue_ui_action(func():game.reward_hub.show()))
-	game.button('STATISTIK',Vector2(115,925),Vector2(400,90),func():game.queue_ui_action(game.statistics))
+	game.button('EXTRAS',Vector2(115,925),Vector2(400,90),func():game.queue_ui_action(func():game.extras.show()))
 	game.button('EINSTELLUNGEN',Vector2(545,925),Vector2(400,90),func():game.queue_ui_action(func():game.settings(game.main_menu)))
 	var selected=game.selected if game.saved.collection.heroes.has(game.characters[game.selected].id) else 0
 	var c=game.characters[selected]
-	game.label_at('15 KÄMPFER · 10 WELTEN · 2 MODI',Vector2(1090,210),29,Color('#D7C0EC'))
+	game.label_at('DEIN AKTIVER KÄMPFER',Vector2(1090,210),29,Color('#D7C0EC'))
 	# The selected fighter stands directly in the illustrated crew bay.
 	game.portrait(Vector2(1140,295),selected,1.52,'wardrobe')
 	game.label_at(c.name,Vector2(1110,845),38,Color(c.color))
-	game.button('SAMMLUNG',Vector2(1080,940),Vector2(340,90),func():game.queue_ui_action(func():game.garage.show(selected)))
-	game.button('EXTRAS',Vector2(1450,940),Vector2(340,90),func():game.queue_ui_action(func():game.extras.show()))
+	game.label_at(game.weapon_data[game.Collection.starter(game.saved,c.id)].name,Vector2(1110,900),28,game.GOLD)
 	game.label_at('v'+str(ProjectSettings.get_setting('application/config/version')).replace(' Beta ','-beta')+' / RF WORLDS',Vector2(110,1035),18,Color('#D6C4E6'))
 	game.schedule_menu_reveal()
 static func decorate_screen(game:Node2D,title:String):

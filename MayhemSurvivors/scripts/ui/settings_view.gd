@@ -60,7 +60,7 @@ func graphics():
 		game.UISkin.panel(game,Rect2(x,370,550,225),game.TEAL if game.saved.settings.quality==q else Color('#795396'))
 		button(['NIEDRIG','MITTEL','HOCH'][i]+(' / AKTIV' if game.saved.settings.quality==q else ''),Rect2(x+20,390,510,80),func():game.saved.settings.quality=q;game.vfx.apply_settings();game.save_game();render())
 		text(['Weniger Partikel und Menübewegung.','Ausgewogene Darstellung und Effekte.','Volle Effekte und animierte Menüs.'][i],Rect2(x+30,500,480,70),27)
-	var keys=['damage_numbers','splatter','reduced_motion','show_fps'];var names=['SCHADENSZAHLEN','CARTOON-SPLATTER','RUHIGE MENÜS','FPS-ANZEIGE']
+	var keys=['damage_numbers','splatter','reduced_motion','show_fps'];var names=['SCHADENSZAHLEN','CARTOON-SPLATTER','REDUZIERTE BEWEGUNG','FPS-ANZEIGE']
 	for i in range(4):
 		var key=keys[i];button(names[i]+': '+('AN' if game.saved.settings[key] else 'AUS'),Rect2(100+(i%2)*875,650+(i/2)*125,835,90),func():toggle(key))
 	text('Alle Grafikstufen verwenden dieselben Gegner, Treffer und Belohnungen.',Rect2(120,895,1600,45),25,game.TEAL)
@@ -69,8 +69,8 @@ func controls():
 	button('NEIGUNG: '+('AN' if game.saved.settings.tilt else 'AUS'),Rect2(130,400,790,90),func():toggle('tilt'))
 	var modes=['OFF','LOW','HIGH'];var mode=game.saved.settings.haptics
 	button('VIBRATION: '+{'OFF':'AUS','LOW':'DEZENT','HIGH':'STARK'}[mode],Rect2(965,400,820,90),func():game.saved.settings.haptics=modes[(modes.find(mode)+1)%3];game.save_game();game.haptic('ability');render())
-	text('RECHTS BEWEGEN · LINKS FÄHIGKEITEN' if game.TouchLayout.clean(game.saved.settings.get('touch_layout')).left_handed else 'LINKS BEWEGEN · RECHTS FÄHIGKEITEN',Rect2(140,540,1580,65),40,game.GOLD)
-	text('Deine Waffen greifen automatisch an. Neigung bewegt nur den Menühintergrund. Buttons bleiben an ihrem Platz. Ohne Sensor bleibt das Bild stabil.',Rect2(140,625,1580,85),29)
+	text('RECHTE HÄLFTE: BEWEGEN · LINKS: FÄHIGKEIT' if game.TouchLayout.clean(game.saved.settings.get('touch_layout')).left_handed else 'LINKE HÄLFTE: BEWEGEN · RECHTS: FÄHIGKEIT',Rect2(140,540,1580,65),40,game.GOLD)
+	text('Antippen und ziehen: Der dynamische Joystick erscheint unter deinem Finger. Waffen greifen automatisch an. Feste Position und Linkshänder-Modus: Touchlayout anpassen.',Rect2(140,625,1580,85),29)
 	button('TOUCHLAYOUT ANPASSEN',Rect2(100,750,800,90),func():game.touch_editor.show(render))
 	var tutorial=button('TUTORIAL',Rect2(100,855,500,85),func():dispose();game.tutorial.start());tutorial.disabled=game.state==game.State.PAUSED
 	button('HANDBUCH',Rect2(650,855,550,85),func():game.game_guide.show('rules',0,func():render()))

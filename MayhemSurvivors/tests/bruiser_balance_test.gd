@@ -13,7 +13,7 @@ func fresh(hero:int=0):
 func dummy(distance:float) -> Dictionary:
  g.spawn_enemy('grunt');var e=g.enemies.back();e.pos=g.player.position+Vector2(distance,0);e.hp=1000;e.max_hp=1000;e.speed=0;return e
 func approach(old:bool) -> Dictionary:
- g.characters[0].armor=0 if old else 3;g.weapon_data.hammer.reach=100 if old else 145
+ g.characters[0].armor=0 if old else 3;g.weapon_data.hammer.reach=100 if old else 190
  fresh();g.spawn_enemy('grunt');var e=g.enemies.back();e.pos=g.player.position+Vector2(150,0);e.core_clock=0
  var first=-1.0;var elapsed=0.0
  for frame in range(300):
@@ -27,11 +27,11 @@ func run():
  fresh();check(g.hp==120 and g.speed==180 and g.armor==3,'Bruiser keeps HP/speed and really starts with three armor')
  var target=dummy(140);g.update_weapons(.01)
  check(is_equal_approx(target.hp,973.6) and g.weapons[0].clock==1.0,'New safe reach hits for unchanged damage and cooldown')
- fresh();target=dummy(155);g.update_weapons(.01);check(target.hp==1000 and g.weapons[0].clock<=0,'Out-of-range target does not trigger an invisible attack')
+ fresh();target=dummy(225);g.update_weapons(.01);check(target.hp==1000 and g.weapons[0].clock<=0,'Out-of-range target does not trigger an invisible attack')
  for spec in ['quake','crusher']:
   fresh();g.weapons=[{'id':'hammer','level':5,'clock':0.0,'spec':spec}];target=dummy(175);g.update_weapons(.01)
   check(target.hp<1000 and g.weapons[0].clock>0,'Reach improvement also works for actual evolution '+spec)
- fresh();g.hurt(8);check(g.hp==115,'Real grunt-strength damage falls from eight to five')
+ fresh();g.hurt(8);check(g.hp==115,'Real grunt-strength damage is reduced from eight to five')
  g.hurt_clock=0;g.hurt(1);check(g.hp==114,'Armor preserves minimum one damage instead of immunity')
  g.apply_upgrade('armor');check(g.armor==5,'Armor upgrade adds once to Bruiser base')
  var value=g.armor;g.remaining=.001;g._physics_process(.01);g.next_shop_wave();g.begin_wave();check(g.armor==value,'Wave change cannot stack the free armor again')

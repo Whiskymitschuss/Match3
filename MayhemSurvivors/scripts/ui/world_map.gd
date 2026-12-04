@@ -25,7 +25,7 @@ func show():
 	game.change_state(game.State.ARENA_SELECT);game.arena_cursor=posmod(game.arena_cursor,W.ORDER.size())
 	var id:String=W.ORDER[game.arena_cursor];var d=game.Arenas.definition(id);var r=W.rewards()[id];var color=Color(r.color)
 	var progress:Dictionary=game.saved.world_progress
-	game.backdrop('DIE MAYHEM WELTEN','%s / %s / %d STUDIO-COINS / %d WERKSTATTTEILE' % [game.characters[game.selected].name,'ENDLOS' if game.run_mode=='endless' else 'KAMPAGNE',game.saved.meta.coins,game.saved.collection.parts])
+	game.backdrop('DIE MAYHEM WELTEN','2 / ARENA WÄHLEN · %s · %s' % [game.characters[game.selected].name,'ENDLOS' if game.run_mode=='endless' else 'KAMPAGNE'])
 	game.selection_swipe.set_context('arena')
 	game.button('MODUS: '+('ENDLOS' if game.run_mode=='endless' else 'KAMPAGNE'),Vector2(1060,75),Vector2(750,85),func():game.run_mode='campaign' if game.run_mode=='endless' else 'endless';show())
 	var route=Control.new();route.name='WorldRoute';route.set_script(preload('res://scripts/ui/world_route.gd'));route.game=game;game.ui_root.add_child(route)
