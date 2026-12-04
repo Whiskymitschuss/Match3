@@ -1,3 +1,56 @@
+# Verifizierter Store-Build 0.34.0-beta10 / Code43
+
+Datei: builds/android/MayhemSurvivors-v0.34.0-beta10-store.aab
+Bytes: 83730678
+SHA256: 46031f11185eb21ef3405d780bfef50b74b9c9bf3298f33aed235bcd4fac3580
+
+Godot4.6.3, JDK21, Android SDK36/Build-Tools36.1.0, Gradle8.11.1.
+Paket com.rfworlds.mayhemsurvivors;ARM64-v8a;minSDK24,targetSDK36;Landscape.
+Bundletool validate,ZIP-CRC,JAR-Signatur und unveränderter Upload-Zertifikatfingerabdruck
+bestanden. Beide nativen ARM64-Bibliotheken mit16-KiB-PT_LOAD-Ausrichtung.
+Nur VIBRATE-Berechtigung,kein INTERNET,allowBackup=false,nicht debuggable.
+Alle zehn importierten Beast-Texturen und Kamera-Controller im Bundle nachgewiesen.
+Alle26 Daten-JSONs bytegleich mit dem Quellstand;900 Laufzeit-/Konfigurationsdateien gehasht.
+Kein Schlüssel,Passwort,Spielstand oder Testcode im Bundle. Play-Games-Provider deaktiviert.
+ADB meldet „cannot connect to daemon“:kein angeschlossenes Gerät;Export und Paketprüfung
+waren erfolgreich. Kein Android-Geräte-/FPS-Test und kein Play-Console-Upload.
+
+Protokolle: tests/results/v0.34.0-beta10-store-build.log und *-bundle-integrity.log.
+Der erste Prüfbuild wurde wegen einer veralteten Menü-Versionsanzeige ersetzt;
+oben steht ausschließlich der endgültige Build. Temporäre Gradle-Build-Ausgaben
+wurden nach dem Export wegen begrenztem Speicher entfernt,Quellen/Templates erhalten.
+
+---
+
+# 0.34.0 Beta10 — Beast-Arenen und dynamische Kamera
+
+Zehn reich illustrierte Arenen ersetzen die flachen SVG-Kampfböden. Begehbare Fläche
+2400×1600 bleibt unverändert; Maschinen und Architektur liegen dahinter im erweiterten
+Bildbereich3000×2000. Die Weltkarte und Arenenvorschau zeigen dieselben Texturen.
+Themen: Schrottplatz, Reaktor, Hafen, Gießerei, Giftgärten, Frostdepot, Sturmdächer,
+Kristallmine, Chaoskirmes und Risskern. Reflektierte Randlichter, Ventilationsdunst und
+sparsame Regen-/Frost-/Glutspuren passen zur Arena. Keine neuen Dekorationshindernisse.
+
+Kamera: gedämpfter Vorlauf bis80 Einheiten; beim Laufen Zoom0,97×,bei Bossen0,89×
+(rund12% breiteres Sichtfeld). Starke Explosionen,Bodenstöße und eingehender Schaden lösen kurze,gedrosselte
+Impulse aus. Kein Hitstop. HUD bleibt im separaten Canvas. Bildgrenzen mit12 Einheiten
+Sicherheitsabstand verhindern sichtbare Außenränder. Reduzierte Bewegung schaltet
+Vorlauf,Zoomdynamik und Erschütterungen aus. LOW 0/MEDIUM6/HIGH12 Ambient-Elemente.
+
+Alle26 Daten-JSONs,Figuren-/Waffenwerte,Wellen,Währungen und Case-Chancen unverändert.
+Sparky bleibt Starter,Bruiser mit3 Rüstung/145 Hammer-Reichweite. Kamera verwendet keinen
+Kampf-RNG und ändert weder Zeit noch Position oder Schaden. Die größere Sicht kann
+natürlich beeinflussen,wann sichtbarkeitsabhängige Gegnerangriffe möglich werden;
+deren Vorwarnungen und Werte bleiben erhalten. Run-Checkpointformat und Profile bleiben.
+
+Status:53 automatisierte Suiten/10349 Prüfungen bestanden;historische Traces33/87.
+Native GL-Kameraprüfung25/0;Erstspiel-Touch167/0;Case-Touch74/0 bestanden.
+20 echte GL-Aufnahmen prüfen unveränderte Simulationswerte während des Renderns.
+Signiertes Android-Store-AABCode43 gebaut und validiert. Physischer Android-Spieltest und FPS-Messung
+offen;kein Play-Console-Upload und kein Merge. Google Play Games weiterhin deaktiviert.
+
+---
+
 # Store-Build0.33.0-beta9 /Code42 — 30.11.2026
 
 Release-AAB tatsächlich gebaut,unveränderter privater Upload-Schlüssel.

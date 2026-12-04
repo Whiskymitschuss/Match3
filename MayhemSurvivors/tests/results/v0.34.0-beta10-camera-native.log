@@ -1,0 +1,31 @@
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:364)
+OpenGL API 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 19.1.7, 256 bits)
+
+PASS Smooth bounded movement lookahead
+PASS Moving camera only widens view
+PASS Boss widens view without zooming into danger
+PASS Offscreen distant explosion cannot shake camera
+PASS Burst impulses throttled and bounded
+PASS Impulse fully settles
+PASS Camera preserves gameplay RNG, HP, timer, economy, world position and HUD
+PASS Frozen camera and cleared shake in 7
+PASS Frozen camera and cleared shake in 6
+PASS Frozen camera and cleared shake in 5
+PASS Reduced motion restores steady framing
+PASS Painted scenery covers camera at (1280, 720) (35.0, 35.0)
+PASS Painted scenery covers camera at (1280, 720) (2365.0, 35.0)
+PASS Painted scenery covers camera at (1280, 720) (2365.0, 1565.0)
+PASS Painted scenery covers camera at (1280, 720) (35.0, 1565.0)
+PASS Painted scenery covers camera at (1600, 720) (35.0, 35.0)
+PASS Painted scenery covers camera at (1600, 720) (2365.0, 35.0)
+PASS Painted scenery covers camera at (1600, 720) (2365.0, 1565.0)
+PASS Painted scenery covers camera at (1600, 720) (35.0, 1565.0)
+PASS Painted scenery covers camera at (1024, 768) (35.0, 35.0)
+PASS Painted scenery covers camera at (1024, 768) (2365.0, 35.0)
+PASS Painted scenery covers camera at (1024, 768) (2365.0, 1565.0)
+PASS Painted scenery covers camera at (1024, 768) (35.0, 1565.0)
+PASS Run reset clears previous camera impulse and lookahead
+PASS Legacy mode preserves historical camera
+CAMERA DIRECTOR RESULT 25 passed, 0 failed

@@ -1,0 +1,13 @@
+integration 
+RESULT 93 passed, 0 failed
+art_direction_test 
+ART DIRECTION RESULT 46 passed, 0 failed
+camera_director_test 
+CAMERA DIRECTOR RESULT 25 passed, 0 failed
+starter_hud_test 
+STARTER HUD RESULT 19 passed, 0 failed
+bruiser_balance_test 
+BRUISER BALANCE RESULT 18 passed, 0 failed
+run_resume_test 
+RUN RESUME RESULT 61 passed, 0 failed
+All requested suites passed.

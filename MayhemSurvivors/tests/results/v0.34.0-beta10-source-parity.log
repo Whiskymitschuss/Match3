@@ -1,0 +1,3 @@
+PASS 900 identical runtime/config files: signed build input / final source ZIP / fresh Godot import.
+PASS fresh import: no parser or missing resource errors.
+PASS clean source suites:262 checks,0 failures;Python5/0.

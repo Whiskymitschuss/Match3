@@ -1,0 +1,26 @@
+Anonymous complete public download verification — 2026-11-30T08:28:34.577202+00:00
+PASS MayhemSurvivors-v0.34.0-beast-foundry.png
+1580440 bytes
+SHA256 d6054e41e554853e5d5a10e7e880cea010e351d5c85d4cb1b2a08278f5c999fe
+https://github.com/Whiskymitschuss/Match3/raw/refs/heads/feature/beast-arenas-camera-v0.34.0/Downloads/MayhemSurvivors-v0.34.0-beast-foundry.png
+PASS MayhemSurvivors-v0.34.0-beast-reactor.png
+1592186 bytes
+SHA256 7f585257f46313e47ce7e4dfb99356d637fb42bdbe1cf5e9d282cb52393e6a84
+https://github.com/Whiskymitschuss/Match3/raw/refs/heads/feature/beast-arenas-camera-v0.34.0/Downloads/MayhemSurvivors-v0.34.0-beast-reactor.png
+PASS MayhemSurvivors-v0.34.0-beast-scrapyard.png
+1458256 bytes
+SHA256 d6e7435d4bfd83adaec7d2015500bc8810448bf84803479572c011845be55fff
+https://github.com/Whiskymitschuss/Match3/raw/refs/heads/feature/beast-arenas-camera-v0.34.0/Downloads/MayhemSurvivors-v0.34.0-beast-scrapyard.png
+PASS MayhemSurvivors-v0.34.0-beta10-INFO.txt
+1295 bytes
+SHA256 8009f065d386cb4f7171d49b6b3082c1cf3e5b2bb017a42ce14a2228f55ed6d7
+https://github.com/Whiskymitschuss/Match3/raw/refs/heads/feature/beast-arenas-camera-v0.34.0/Downloads/MayhemSurvivors-v0.34.0-beta10-INFO.txt
+PASS MayhemSurvivors-v0.34.0-beta10-source.zip
+102492293 bytes
+SHA256 e52179818b80d8011f5a5404ae00e43adba5bca681a99ac42029e1d6cbb2d9c1
+https://github.com/Whiskymitschuss/Match3/raw/refs/heads/feature/beast-arenas-camera-v0.34.0/Downloads/MayhemSurvivors-v0.34.0-beta10-source.zip
+PASS MayhemSurvivors-v0.34.0-beta10-store.aab
+83730678 bytes
+SHA256 46031f11185eb21ef3405d780bfef50b74b9c9bf3298f33aed235bcd4fac3580
+https://github.com/Whiskymitschuss/Match3/raw/refs/heads/feature/beast-arenas-camera-v0.34.0/Downloads/MayhemSurvivors-v0.34.0-beta10-store.aab
+All six complete downloads match local bytes and published binary SHA256 values; no authentication.

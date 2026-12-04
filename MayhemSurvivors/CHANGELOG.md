@@ -1,3 +1,12 @@
+# 0.34.0 Beta10
+
+- Zehn neue illustrierte Arenen mit Maschinen,Materialtiefe und erweitertem Außenbereich.
+- Sanfter Kameravorlauf,Boss-Weitwinkel und gedrosselte Trefferimpulse.
+- Umgebungslicht,Dunst und arenaabhängige Wetter-/Glutspuren mit festen Effektlimits.
+- Reduzierte Bewegung hält die Kamera ruhig;UI bleibt an festen Bildschirmpositionen.
+- Neue Kameratests inklusive tatsächlichem Canvas-Bildbereich an Ecken und Displayformaten.
+- Keine Änderung an Charakter-/Waffenwerten,Wellen,Fortschritt und Profilformaten.
+
 # 0.33.0 Beta9 — eine eigene Comic-Welt
 
 Zehn neue Arena-Kompositionen mit gemeinsamem Maßstab,Konturen und ruhigen Kampfflächen.
