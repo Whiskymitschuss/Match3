@@ -1,3 +1,57 @@
+# Übergabe0.30.0 Beta4 — 26.11.2026
+
+Code und geprüfte Artefakte im Branch feature/beta-all-six-v0.30.0 veröffentlicht.
+Draft-PR #16 erstellt, nicht zusammengeführt. AAB, Quell-ZIP und Update-TXT komplett
+anonym heruntergeladen; Bytezahlen und SHA256 stimmen mit den lokalen Originalen
+überein. Nachweis: Downloads/VERIFY-v0.30.0-beta4.txt, nach dem Quellpaket erstellt.
+AAB76430402 Bytes, ZIP77507846 Bytes. Arbeitsstand sauber; kein Console-Upload.
+
+Fünf lokale Funktionen fertig: Run-Fortsetzen, Profil-Dateien, Touchlayout,
+Boss-Training und Ausrüstungs-Builds. Google-Play-Anbindung implementiert/vorbereitet,
+aber im Store-Build deaktiviert. Nutzer hat Google Play Games gewählt und noch
+kein Spieleprojekt angelegt. Nächster erforderlicher Schritt: Play-Spieldienste-
+Projekt und zwei Listen nach PLAY_GAMES_SETUP.md erstellen. Numerische Projekt-ID
+und beide Bestenlisten-IDs fehlen. Keine echte Google-Anmeldung oder Geräteabnahme.
+
+Der Nutzer kann Code37 bereits über den internen Store-Test installieren und die
+lokalen Funktionen prüfen. Für aktivierte Online-Funktionen nach Erhalt der IDs
+einen höheren VersionCode bauen und reale SDK-/Kontotests durchführen. Das ZIP
+bildet den geprüften Quellstand vor diesem nachträglichen Downloadnachweis ab.
+
+---
+
+# 0.30.0 Beta4 — Implementierung und Store-Build geprüft
+
+Stand24.11.2026. Branch feature/beta-all-six-v0.30.0.
+Nutzerauftrag: alle sechs Ideen. Google Play Games ausdrücklich gewählt; Nutzer
+bestätigt, dass das Spieleprojekt noch nicht angelegt ist. Keine echten Kennungen.
+
+Fertig spielbar: Run-Fortsetzen, portable Profile, Touchlayout-Editor, Boss-Training
+und drei Ausrüstungs-Builds je Fighter. Native Touch-/Safe-Area-Bedienung verbunden;
+Training/Tutorial verändern keinen vorherigen Run oder dessen Ranking-Ticket.
+Presets/Touchlayout sind profilbezogen und portabel. Online-Bindungen werden nicht kopiert.
+
+Punkt6 technisch vorbereitet: eigener Java-/Godot-Adapter, bewusste Verbindung,
+Konto-/Profilprüfung, qualifizierte Run-Tickets, getrennte Kategorien, Offline-
+Warteschlange, Fehler-/Timeoutbehandlung und optionaler AAB-Build. Java kompiliert,
+Adapter-Testdouble31/0; echte Google-Verbindung weiterhin offen und im AAB deaktiviert.
+
+Prüfungen: vollständige47 Suiten10293/0 plus beide Traces, abschließende Ergänzungen
+im aktuellen Suite-Stand10296/0. Komfort81/0, native UI53/0, Python-Konfiguration5/0.
+Zehn UI-Ansichten in drei Formaten. Keine offenen Parser-/Laufzeitfehler in finalen Logs.
+Finales signiertes AAB Code37 /76430402 Bytes, Signatur/Manifest/CRC/16-KiB grün.
+Offline-Manifest und Abwesenheit von Google-SDK/Plugin im DEX geprüft.833 Laufzeit-
+Dateien für den Quellabgleich gesichert. Private Schlüssel außerhalb des Projekts.
+
+Quellprüfung abgeschlossen: frischer Import,283 Godot-Prüfungen und Python5/0,
+833 bytegleiche Laufzeitdateien sowie vollständige Native-/Test-/Toolquellen.
+Aktuelle Phase: geprüfte Artefakte veröffentlichen und anonyme Downloads verifizieren. Danach: Android-Geräteabnahme und Nutzer legt nach
+PLAY_GAMES_SETUP.md das Spieleprojekt mit zwei Listen an. Es fehlen numerische
+Spieleprojekt-ID und beide Bestenlisten-IDs. Erst damit realen Online-Build aktivieren.
+Keine Console-Veröffentlichung, kein PR-Merge, keine echten Google-/Android-Tests behaupten.
+
+---
+
 # Übergabe 0.29.0 Beta 3 — abgeschlossen am 24.11.2026
 
 Code, Dokumentation, signiertes AAB und vollständiges Quell-ZIP im Branch
