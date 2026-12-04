@@ -182,6 +182,7 @@ func draw_weapons(behind: bool = false):
 			game.draw_set_transform(pose.center,pose.angle,Vector2(1,pose.mirror))
 			game.draw_texture_rect_region(Art.weapon_texture(pose.id),pose.rect,Art.weapon(pose.id),game.GearArt.weapon_tint(game.run_loadout))
 			preload('res://scripts/ui/weapon_skins.gd').livery(game,pose.rect,game.run_loadout,game.animation_clock)
+			game.build_resonance.draw_weapon(pose.id)
 			for w in game.weapons:
 				if w.id!=pose.id:continue
 				var spec=Specs.definition(w)

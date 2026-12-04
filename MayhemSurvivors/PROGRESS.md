@@ -601,3 +601,8 @@ komplett heruntergeladen. Beide SHA256-Werte und öffentliche Prüfsummendatei b
 Nachweis: Downloads/VERIFY-v0.28.0-beta1.txt. PR #13 offen und konfliktfrei, nicht
 automatisch gemergt: https://github.com/Whiskymitschuss/Match3/pull/13.
 Jetzt folgt die physische geschlossene Android-Beta nach BETA_TESTING.md.
+
+
+## 2026-12-02 — Beta 14
+
+Build-Resonanzen für Hammer/Blaster und optionale Versorgung auf allen zehn Arenen implementiert. Rezeptübersicht, Waffenakzente, zwei eigene Vektor-Symbole und vier eigene Sound-Cues ergänzt. Checkpoint-Version 2 übernimmt Beta-13-Runs. Siehe UPDATE_0.38.md und die v0.38.0-beta14-Prüfprotokolle. Store-Upload bleibt manuell.

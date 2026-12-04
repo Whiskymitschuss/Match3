@@ -5,6 +5,8 @@ static var definitions:Dictionary={}
 const Roster=preload('res://scripts/core/roster.gd')
 const CORE=['spawn_serial','run_mode','run_difficulty','selected','arena_id','run_gear','run_loadout','hp','max_hp','speed','damage_mult','attack_mult','crit','armor','magnet','projectile_speed','multishot','level','xp','coins','earned','kills','dealt','run_time','wave_number','remaining','spawn_cycle','spawn_clock','hurt_clock','orbit_angle','animation_clock','facing','axel_shop_pending','boss_clock','boss_phase','boss_charging','boss_target','boss_warning','rerolls','offers','upgrade_counts','run_waves','run_abilities','run_events','studio_reward','enemies','loot','weapons','level_choices']
 const MODULES={
+ 'build_resonance':['charges','cooldowns','fields'],
+ 'supply_drop':['stage','position','age','held','choice'],
  'rules':['progressive'],
  'run_items':['owned','applied'],
  'recap':['rows','current','baseline','totals','omitted'],
@@ -46,7 +48,7 @@ static func gather(game:Node,owner:String,run_id:String) -> Dictionary:
 	var phase={game.State.COMBAT:'combat',game.State.PAUSED:'combat',game.State.LEVEL_UP:'level',game.State.SHOP:'shop',game.State.WAVE_PREPARATION:'preparation'}.get(game.state,'')
 	if phase=='' or game.run_mode=='tutorial' or game.result_recorded:return {}
 	var raw={'core':core,'modules':modules,'shots':game.shots.map(func(s):return s if s.active else {'active':false,'hit_enemies':[]}),'player':{'position':game.player.position,'velocity':game.player.velocity},'rng':{'seed':str(game.rng.seed),'state':str(game.rng.state)}}
-	var envelope={'version':1,'ruleset':1,'owner':owner,'run_id':run_id,'phase':phase,'saved_at':int(Time.get_unix_time_from_system()),'summary':{'hero':game.characters[game.selected].id,'arena':game.arena_id,'mode':game.run_mode,'wave':game.wave_number,'level':game.level,'time':game.run_time}}
+	var envelope={'version':2,'ruleset':1,'owner':owner,'run_id':run_id,'phase':phase,'saved_at':int(Time.get_unix_time_from_system()),'summary':{'hero':game.characters[game.selected].id,'arena':game.arena_id,'mode':game.run_mode,'wave':game.wave_number,'level':game.level,'time':game.run_time}}
 	return {'raw':raw,'envelope':envelope}
 static func capture(game:Node,owner:String,run_id:String) -> Dictionary:
 	var packet=gather(game,owner,run_id)
@@ -58,13 +60,17 @@ static func encode(packet:Dictionary) -> Dictionary:
 	var envelope:Dictionary=packet.envelope.duplicate(true);envelope.payload=payload;envelope.sha256=payload.sha256_text()
 	return envelope
 static func unpack(data) -> Dictionary:
-	if not data is Dictionary or data.get('version')!=1 or data.get('ruleset')!=1 or not data.get('owner') is String or not data.get('run_id') is String or data.run_id.length()<8 or data.get('phase') not in ['combat','level','shop','preparation'] or not data.get('payload') is String or data.payload.length()>6*1024*1024 or data.get('sha256')!=data.payload.sha256_text():return {}
+	if not data is Dictionary or (data.get('version')!=1 and data.get('version')!=2) or data.get('ruleset')!=1 or not data.get('owner') is String or not data.get('run_id') is String or data.run_id.length()<8 or data.get('phase') not in ['combat','level','shop','preparation'] or not data.get('payload') is String or data.payload.length()>6*1024*1024 or data.get('sha256')!=data.payload.sha256_text():return {}
 	var parser=JSON.new()
 	if parser.parse(data.payload)!=OK:return {}
 	var codec=Graph.new();var decoded=codec.unpack(parser.data)
 	if decoded.is_empty() or not decoded.value is Dictionary:return {}
 	var d:Dictionary=decoded.value
 	if not d.get('core') is Dictionary or not d.get('modules') is Dictionary or not d.get('shots') is Array or not d.get('player') is Dictionary or not d.get('rng') is Dictionary:return {}
+	# Version 1 predates optional supplies and resonance; migrate only those modules.
+	if data.version==1:
+		if not d.modules.has('build_resonance'):d.modules.build_resonance={'charges':{},'cooldowns':{},'fields':[]}
+		if not d.modules.has('supply_drop'):d.modules.supply_drop={'stage':'idle','position':Vector2.ZERO,'age':0.0,'held':0.0,'choice':-1}
 	var c=d.core
 	if c.size()!=CORE.size() or d.modules.size()!=MODULES.size():return {}
 	for key in CORE:
@@ -85,6 +91,7 @@ static func unpack(data) -> Dictionary:
 	if not d.player.get('position') is Vector2 or not d.player.get('velocity') is Vector2 or d.player.position.x<0 or d.player.position.x>2400 or d.player.position.y<0 or d.player.position.y>1600:return {}
 	for key in ['seed','state']:
 		if not d.rng.get(key) is String or not d.rng[key].is_valid_int() or str(int(d.rng[key]))!=d.rng[key]:return {}
+	if not valid_expansion(d.modules):return {}
 	if not valid_contents(d,data):return {}
 	return d
 static func compatible(data,saved:Dictionary) -> bool:
@@ -145,3 +152,23 @@ static func valid_enemy(e) -> bool:
 	for key in ['hp','max_hp','speed','damage','radius','hit','orbit_cd','coin_reward','xp_reward']:
 		if not Graph.number(e.get(key)):return false
 	return e.max_hp>0 and e.radius>0
+
+static func valid_expansion(modules:Dictionary) -> bool:
+	var supply:Dictionary=modules.supply_drop
+	if supply.stage not in ['idle','offered','claimed','expired'] or not supply.position is Vector2 or not supply.position.is_finite():return false
+	if supply.position.x<0 or supply.position.x>2400 or supply.position.y<0 or supply.position.y>1600:return false
+	if not supply.choice is int or supply.choice not in [-1,0,1]:return false
+	for key in ['age','held']:
+		if not Graph.number(supply[key]) or supply[key]<0 or supply[key]>120:return false
+	var resonance:Dictionary=modules.build_resonance
+	if not resonance.charges is Dictionary or not resonance.cooldowns is Dictionary or not resonance.fields is Array or resonance.fields.size()>3:return false
+	for id in resonance.charges:
+		if id not in ['faultline','ion_jump'] or not resonance.charges[id] is int or resonance.charges[id]<0 or resonance.charges[id]>3:return false
+	for id in resonance.cooldowns:
+		if id not in ['faultline','ion_jump'] or not Graph.number(resonance.cooldowns[id]) or resonance.cooldowns[id]<0 or resonance.cooldowns[id]>1.2:return false
+	for f in resonance.fields:
+		if not f is Dictionary or not f.get('pos') is Vector2 or not f.pos.is_finite() or not f.get('resolved') is bool:return false
+		for key in ['age','warm','power','radius']:
+			if not Graph.number(f.get(key)) or f[key]<0:return false
+		if f.radius!=66.0 or f.age>2 or f.warm>1 or f.power>1.0e9:return false
+	return true

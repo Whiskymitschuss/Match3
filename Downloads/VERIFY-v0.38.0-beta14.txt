@@ -1,0 +1,10 @@
+Complete anonymous public downloads verified against local SHA256 sums.
+
+PASS MayhemSurvivors-v0.38.0-beta14-store.aab / 83871016 bytes / SHA256 4ff95a73c6bd3a9689340ea546b4275466a3933b28a2ce67ae1630f94412ca0f
+PASS INFO-v0.38.0-beta14.txt / 1339 bytes / SHA256 932b016870ebae4f7f658bf97e6365eb1efb25b78fb8d086e792d04c27a64707
+PASS QA-v0.38.0-beta14.json / 893 bytes / SHA256 27f79428f4e8e2cfb44dc71f2a7267b991d8ee1ac4ffc22c3eb271a5d8d0d415
+PASS RELEASE_NOTES-v0.38.0-beta14.txt / 444 bytes / SHA256 1c8500a518abd7e6db020873885c2a5fd9f1a1ecc26bc4336233159c432e8b5f
+PASS BETA14-TESTHINWEISE.txt / 1657 bytes / SHA256 74a7630a2956182a0e84217cdc5fefb0f671675498441a5700b9247bda3d0610
+PASS Beta14-Rezepte.jpg / 124558 bytes / SHA256 e0ef301466b58c8bb8d8e6e901b0704b942fed84e07dae7a8a8e63be2fd79c4d
+PASS Beta14-Versorgung.jpg / 165457 bytes / SHA256 d9ebec9b55d246e682e14dca4b4fc18e984eaa9aa3ea0b3db041f249fb0732a2
+PASS Beta14-Bruchlinie.jpg / 166900 bytes / SHA256 0c538110c9c40b244aa8a53eabb3b029e92a9749efedcf9809700024fd9ceab1

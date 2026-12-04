@@ -1,15 +1,22 @@
-# Mayhem Survivors —0.33.0 Beta9
+# Mayhem Survivors — 0.38.0 Beta 14
 
-Zehn neu gestaltete Arena-Oberflächen,eigene Crew-Werkstatt mit Neigungsparallax,
-zusätzliche Gegnerposen und einheitlichere Konturen. Figuren und Logo bleiben erhalten;
-Kampfwerte,Spielgefühl und lokale Spielstände bleiben unverändert.
+Offline-Survivor für Android mit 15 Kämpfern, zehn Arenen, Kampagne und Endlosmodus.
+Neue Profile beginnen mit Sparky, Bruiser als weiterem Starter und null Währungen.
 
-[Vorschau Menü](https://github.com/Whiskymitschuss/Match3/raw/refs/heads/feature/comic-art-direction-v0.33.0/MayhemSurvivors/tests/art_menu.png) · [Hafen](https://github.com/Whiskymitschuss/Match3/raw/refs/heads/feature/comic-art-direction-v0.33.0/MayhemSurvivors/tests/art_docks.png) · [Kampf](https://github.com/Whiskymitschuss/Match3/raw/refs/heads/feature/comic-art-direction-v0.33.0/MayhemSurvivors/tests/art_combat.png)
+Dieses Update ergänzt zwei Build-Resonanzen: **Erdbeben + Wuchtgriff → Bruchlinie**
+und **Durchbrecher + Überlastzelle → Ionensprung**. Eine Rezeptübersicht zeigt die
+Voraussetzungen. In Welle 3 und 7 bieten optionale Lieferungen Coins oder Heilung.
+Bestehende Waffenpfade, Arenamechaniken und lokale Profile bleiben erhalten.
 
-[Store-AAB /Code42](https://github.com/Whiskymitschuss/Match3/raw/refs/heads/feature/comic-art-direction-v0.33.0/Downloads/MayhemSurvivors-v0.33.0-beta9-store.aab) · [Quellprojekt](https://github.com/Whiskymitschuss/Match3/raw/refs/heads/feature/comic-art-direction-v0.33.0/Downloads/MayhemSurvivors-v0.33.0-beta9-source.zip) · [Update-TXT](https://github.com/Whiskymitschuss/Match3/raw/refs/heads/feature/comic-art-direction-v0.33.0/Downloads/UPDATE-v0.33.0-beta9.txt)
+- [Signiertes Google-Play-AAB / Code 50](https://github.com/Whiskymitschuss/Match3/raw/refs/heads/feature/resonance-supply-v0.38.0/Downloads/MayhemSurvivors-v0.38.0-beta14-store.aab)
+- [Testhinweise](Downloads/BETA14-TESTHINWEISE.txt) · [Play-Versionshinweise](Downloads/RELEASE_NOTES-v0.38.0-beta14.txt)
+- [Rezepte im Spiel](Downloads/Beta14-Rezepte.jpg) · [Versorgung](Downloads/Beta14-Versorgung.jpg)
+- [Details und Prüfgrenzen](MayhemSurvivors/UPDATE_0.38.md) · [Änderungsverlauf](MayhemSurvivors/CHANGELOG.md)
+- [Gameplay-Trailer im Hochformat](https://github.com/Whiskymitschuss/Match3/raw/refs/heads/feature/portrait-trailer-1080x1920/Downloads/MayhemSurvivors-Trailer-1080x1920.mp4)
 
-52 Suiten/10324 Prüfungen,Traces33/87,native Touch-Prüfungen167+74,Pythontests5/0.
-16 native Renderaufnahmen bewahren gemessene Simulationswerte. Signiertes AAB geprüft.
-Kein physischer Android-Gerätetest oder Console-Upload. Google Play Games deaktiviert.
+59 Testsuiten mit 10.939 bestandenen Prüfungen sowie historische Vergleiche mit
+33 und 87 Kontrollpunkten. Native Rezeptnavigation und Darstellung in drei
+Displayformaten geprüft. Physischer Android-Test und manueller Play-Console-Upload
+bleiben ausstehend. Google Play Games ist weiterhin deaktiviert.
 
-[Downloadnachweis](Downloads/VERIFY-v0.33.0-beta9.txt) · [Draft-PR #21](https://github.com/Whiskymitschuss/Match3/pull/21).
+[Downloadnachweis](Downloads/VERIFY-v0.38.0-beta14.txt) · [Draft-PR #30](https://github.com/Whiskymitschuss/Match3/pull/30).

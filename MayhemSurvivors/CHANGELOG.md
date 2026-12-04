@@ -1,3 +1,15 @@
+# 0.38.0 — Build-Resonanzen / Beta 14
+
+- Erdbeben + Wuchtgriff: verzögerte Bruchlinie nach drei Hammertreffern.
+- Durchbrecher + Überlastzelle: Ionensprung nach vier Blastertreffern.
+- Rezeptübersicht im Shop/Pausenmenü, echte Waffenakzente und vier eigene Sounds.
+- Optionale Versorgung in Welle 3/7 aller zehn Arenen und Endlos-Zyklen.
+- Wahl zwischen Run-Coins und Heilung mit einmaliger Auszahlung.
+- Checkpoint-Version 2 mit Migration bestehender Version-1-Runs.
+- Details und Prüfgrenzen: [UPDATE_0.38.md](UPDATE_0.38.md).
+
+---
+
 # 0.37.0 — Testerfeedback / Beta 13
 
 - Dynamischer Joystick auf der gesamten Bewegungshälfte, Spiegelung und Button-Schutz.
