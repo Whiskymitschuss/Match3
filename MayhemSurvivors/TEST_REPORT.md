@@ -1,3 +1,33 @@
+# Testbericht0.32.1 Beta7 — 29.11.2026
+
+**50 Suiten /10260 Prüfungen bestanden /0 Fehler.** Einzelprotokolle und Gesamtsumme
+unter tests/results/v0.32.1-beta7-*.log. Die Anzahl einzelner Vergleichsprüfungen
+ändert sich mit der zusätzlichen freien Figur; keine Suite wurde entfernt.
+
+Neue Starter-/HUD-Suite19/0: tatsächlicher Erststart, Null-Guthaben, beide Starter,
+kein Sparky-Fund im neuen Case-Pool, Legacy-JSON wirklich schreiben/laden, bestehende
+Guthaben/Statistiken/Ränge/Auswahl erhalten, alter wartender Sparky-Fund quittierbar,
+echter Blaster-Kill, einzeilige Lebenswerte, kompakter Axel-Name, Pause-Timer,
+HUD-Neupositionierung in drei Formaten und Tutorial-Start/-Ende.
+Bestands-Runs, Backups und getrennte lokale Profile durch bestehende Suiten geprüft.
+Annahmen „Sparky gesperrt“ in Testfixtures auf einen tatsächlich gesperrten Fighter
+umgestellt; Gameplay-Tests der Bruiser-Waffen bleiben unverändert.
+
+Historische Legacy-Traces33/87 bestanden. Native Linux-X11/GL-Komfortnavigation mit
+simuliertem ScreenTouch53/0; damit echter Pause-Button im neuen HUD geprüft. Native
+Aufnahmen: offenes Spieler-HUD, Axel-Warnung,2400×1080,1440×1080 und Kicksy-Tutorial.
+Keine Scriptfehler im finalen nativen Lauf; Mesa meldet fehlende VSync-Unterstützung.
+Python-Konfigurationsprüfungen5/0, kein reales Google-Login.
+
+Noch offen: physischer Android-Gerätetest für Lesbarkeit, Außenlicht, Aussparungen,
+Touchgefühl und Bildrate. Die PC-Aufnahmen sind keine Android-FPS-Abnahme.
+
+Quell-ZIP ohne Cache frisch importiert: keine Script-/Ressourcenfehler, fünf Suiten
+mit337 Prüfungen und Python5/0 erneut bestanden.849 Laufzeit-/Konfigurationsdateien
+bytegleich zum Export-Quellstand. Fünf aktuelle HUD-/Tutorial-Aufnahmen enthalten.
+
+---
+
 # Testbericht0.32.0 Beta6 — 27.11.2026
 
 Alle49 versandten Suiten ausgeführt: **10513 Prüfungen bestanden /0 Fehler**.

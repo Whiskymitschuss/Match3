@@ -1,3 +1,32 @@
+# 0.32.1 Beta7 — Sparky-Start und offenes HUD
+
+Neue Spieler starten mit **Sparky und Blaster**; Bruiser/Hammer bleiben ebenfalls frei.
+Neue lokale Profile starten weiter bei0 Coins, Teilen, Tickets und Fortschritt.
+Bestehende Profile bekommen Sparky/Blaster ohne Kauf. Ihre Auswahl, Ränge, Ausrüstung,
+Statistiken und gesicherten Runs bleiben erhalten. Für bestehende Bruiser-Spieler:
+CHARAKTERE → SPARKY wählen. Alte Sparky-Case-Funde bleiben einlösbar; neue Crew-Cases
+enthalten die kostenlose Startfigur nicht mehr. Alle angezeigten Chancen werden aus
+dem tatsächlichen neuen Pool berechnet. Pity, Preise und Duplikatteile bleiben bestehen.
+
+Kicksy trainiert jetzt mit Sparky, Blaster und Impulsgranate. Willkommenstext,
+Profilanlage und Beta-Anleitung passen zum neuen Einstieg.
+
+Das Kampf-HUD zeigt HP und XP als freistehende farbige Leisten. Coins daneben:
+große Zahl = verfügbares Run-Guthaben, „+… GESAMMELT“ = in diesem Run verdiente Coins.
+Welle und Timer stehen separat. Boss: Name, schmale farbige HP-Leiste, Prozentwert,
+drei Phasenpunkte und während der Vorbereitung eine kurze Ausweichwarnung.
+Keine schwarze Boss-Texttafel und keine dunkle Sammelbox hinter den Lebensleisten.
+Waffensymbole stehen ohne breite Hintergrundkarte. Umgebungsbeschriftungen sind
+konturiert; ungekaufte Klassenmodule erzeugen keinen dauernden HUD-Werbehinweis.
+Warnflächen und sämtliche Angriffstimer bleiben spielwirksam.
+
+Geprüft:50 Suiten/10260 Prüfungen, historische Traces33/87, native Komfort-Touch-
+Navigation53/0, Python5/0. Native HUD-Aufnahmen in16:9,breitem Format und Tablet;
+Tablet-Überlappung zwischen Bossname und Warnung korrigiert. Starter-/Migrations-/HUD-
+Suite19/0. Signiertes Store-AABCode40 gebaut und validiert. Kein physischer Android-Test.
+
+---
+
 # 0.32.0 Beta6 — eigene Kampfidentität
 
 Grundgegner erhalten angekündigte Biss-, Sprung- und Stampfangriffe. Zwischenbosse

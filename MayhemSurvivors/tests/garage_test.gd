@@ -21,11 +21,11 @@ func touch(index:int,pos:Vector2,down:bool):
 func run():
 	g=load('res://scenes/boot/main.tscn').instantiate();g.test_mode=true;root.add_child(g);preload('res://tests/legacy_release.gd').apply(g);g.set_physics_process(false);var original=g.saved.duplicate(true);g.saved=g.default_save();g.garage.save_path=path
 	root.size=Vector2i(1280,720);await process_frame;await process_frame;g.update_safe_area()
-	check(g.saved.unlocked==['bruiser'],'Only Bruiser in real new profile')
-	for id in C.HEROES:check(Unlocks.available(g.saved,id)==(id=='bruiser'),'Real roster gate '+id)
+	check(g.saved.unlocked==['bruiser','sparky'],'Bruiser and Sparky in real new profile')
+	for id in C.HEROES:check(Unlocks.available(g.saved,id)==(id in ['bruiser','sparky']),'Real roster gate '+id)
 	g.selected=5;g.start_run();check(g.state==g.State.CHARACTER_SELECT,'Locked fighter cannot bypass selection')
-	g.main_menu();g.tutorial.start();check(g.state==g.State.COMBAT and g.selected==1 and g.tutorial.active,'Locked Sparky is a training-only loan')
-	g.tutorial.stop(true);check(not Unlocks.available(g.saved,'sparky') and not Unlocks.available(g.saved,'kicksy'),'Tutorial does not unlock case fighters')
+	g.main_menu();g.tutorial.start();check(g.state==g.State.COMBAT and g.selected==1 and g.tutorial.active,'Training uses the freely available Sparky')
+	g.tutorial.stop(true);check(Unlocks.available(g.saved,'sparky') and not Unlocks.available(g.saved,'kicksy'),'Tutorial does not unlock case fighters')
 	g.garage.cases();check(not g.garage.open_case('crew'),'New player has no unearned case');g.saved.collection.tickets.crew=1;g.saved.collection.tickets.style=1;g.saved.collection.seed=18018
 	check(g.garage.open_case('crew'),'Real free crew opening succeeds')
 	var receipt=g.saved.collection.pending.duplicate(true);var drawn=receipt.id
@@ -43,7 +43,7 @@ func run():
 	receipt=g.saved.collection.pending.duplicate(true);g.garage.transact('ack','',receipt.serial)
 	var legacy=Save.defaults();legacy.erase('collection');legacy.meta.coins=123;legacy.kills=900;legacy.records.sparky.games=2;legacy.records.sparky.kills=100
 	Save.save_local(legacy,path);loaded=Save.load_local(path)
-	check(loaded.collection.heroes==['bruiser'] and loaded.meta.coins==123 and loaded.records.sparky.kills==100,'Old profile migrates roster but preserves coins and attributed stats')
+	check(loaded.collection.heroes==['bruiser','sparky'] and loaded.meta.coins==123 and loaded.records.sparky.kills==100,'Old profile migrates roster but preserves coins and attributed stats')
 	check(FileAccess.file_exists(Save.sidecar(path,'pre_garage')),'Pre-garage profile backed up')
 	fresh();var state=g.saved.duplicate(true)
 	check(not g.garage.transact('open','style') and g.saved==state,'Combat cannot spend or mutate inventory')

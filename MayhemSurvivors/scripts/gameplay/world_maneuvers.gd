@@ -152,7 +152,7 @@ func status() -> String:
 	return d.name+'\n1 s ANHALTEN / %d KILLS → +%d RUN-COINS' % [d.bonus_kills,owner.bonus(game.arena_id)]
 func draw_text(at:Vector2,value:String,color:Color,font:int=22):
 	var width=game.UISkin.HEADING.get_string_size(value,HORIZONTAL_ALIGNMENT_LEFT,-1,font).x
-	game.draw_rect(Rect2(at-Vector2(width*.5+7,24),Vector2(width+14,32)),Color('#111324'))
+	game.draw_string_outline(game.UISkin.HEADING,at-Vector2(width*.5,0),value,HORIZONTAL_ALIGNMENT_LEFT,-1,font,4,Color('#263345'))
 	game.draw_string(game.UISkin.HEADING,at-Vector2(width*.5,0),value,HORIZONTAL_ALIGNMENT_LEFT,-1,font,color)
 func draw():
 	if not supported():return

@@ -1,3 +1,28 @@
+# 0.32.1 Beta7 — Sparky-Einstieg und offenes Kampf-HUD
+
+Neue Profile: Sparky/Blaster ausgewählt, Bruiser/Hammer zusätzlich weiterhin frei.
+Bestandsprofile erhalten Sparky/Blaster ohne Käufe; Auswahl, Ränge, Guthaben und
+laufende Runs bleiben erhalten. Alte Sparky-Case-Funde bleiben einlösbar. Neue
+Crew-Ziehungen enthalten die kostenlose Sparky nicht mehr. Tutorial, Willkommen,
+Profilhilfe und Beta-Anleitung sind angepasst.
+
+HUD: freistehende HP-/XP-Leisten, Coin-Symbol mit Wallet und gesammeltem Betrag,
+kompakte Bossleiste mit Name/Prozent/Phasenpunkten statt schwarzem Textblock.
+Waffen ohne breiten Hintergrund, kurze Warnung, Umgebungsbeschriftung ohne Kasten.
+Ungekaufte Klassenmodule erzeugen keinen dauernden HUD-Werbehinweis mehr.
+Tablet-Resize-Überlappung bei Bossnamen korrigiert.
+
+50 Suiten/10260 Prüfungen bestanden; neue Starter-/Migrations-/HUD-Suite19/0.
+Native Aufnahmen:16:9,breites Display,Tablet und Tutorial. Signiertes AABCode40 gebaut und validiert; Native-Touch53/0,Traces33/87,Python5/0.
+Frischer Quellimport fehlerfrei:337 zusätzliche Prüfungen und Python5/0,
+849 bytegleiche Laufzeitdateien. Veröffentlicht: feature/sparky-starter-v0.32.1 /Draft-PR #19, kein Merge.
+AAB/ZIP/TXT komplett anonym heruntergeladen, Bytezahlen und SHA256 stimmen überein.
+Nachweis: Downloads/VERIFY-v0.32.1-beta7.txt. Quell-ZIP enthält den geprüften Stand
+vor diesem nachträglichen Übergabevermerk. Nächster Schritt: interner Play-TestCode40.
+Offen: physischer Android-Gerätetest. Google Play Games unverändert deaktiviert.
+
+---
+
 # 0.32.0 Beta6 — Implementierung und Build geprüft
 
 Implementiert: individuelle Bossmuster für die Zwischenbosse und zehn Map-Finale,

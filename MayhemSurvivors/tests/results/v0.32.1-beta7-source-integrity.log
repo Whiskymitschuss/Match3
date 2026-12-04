@@ -1,0 +1,4 @@
+PASS fresh source ZIP CRC and clean Godot import without script/resource errors
+PASS five fresh-project suites /337 checks, Python5/0
+PASS849 runtime/configuration files byte-identical to signed export source snapshot
+PASS all five current native HUD/tutorial captures included

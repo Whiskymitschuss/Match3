@@ -30,7 +30,7 @@ func run():
 		check(g.Specs.choices(weapon).size()==2 and C.catalog().items.has(weapon),'Blueprint and two evolutions '+weapon)
 		for spec in g.Specs.choices(weapon):check(g.Specs.icon(spec)!=null,'Unique development icon '+spec)
 	check(C.catalog().items.flame.slot=='deco' and C.catalog().items.flamer.slot=='weapon','Existing flame decoration and new flamethrower have separate persistent ids')
-	var fresh=S.defaults();check(fresh.collection.heroes==['bruiser'] and fresh.world_progress.unlocked==['scrapyard'],'Fresh start preserves intended hero/world locks')
+	var fresh=S.defaults();check(fresh.collection.heroes==['bruiser','sparky'] and fresh.world_progress.unlocked==['scrapyard'],'Fresh start preserves intended hero/world locks')
 	fresh.collection.tickets.crew=100
 	for i in range(40):C.open_case(fresh,'crew');C.acknowledge(fresh,int(fresh.collection.pending.serial))
 	check(R.HEROES.all(func(id):return fresh.collection.heroes.has(id)),'All fifteen heroes obtainable from earned crew cases')

@@ -70,7 +70,7 @@ var weapon_data = read_data('weapons/weapons')
 var enemy_data = read_data('enemies/enemies')
 var upgrades = read_data('upgrades/upgrades')
 var waves = read_data('waves/waves')
-var selected = 0
+var selected = 1
 var player: CharacterBody2D
 var camera: Camera2D
 var ui: CanvasLayer
@@ -289,8 +289,8 @@ func update_safe_area():
 	var chrome=ui_root.get_node_or_null('HudChrome')
 	if chrome:chrome.queue_redraw()
 	if is_instance_valid(synergy_button):synergy_button.position=Vector2(65,310)+hud_top_left()
-	if is_instance_valid(hud):hud.position=Vector2(75,35)+hud_top_left()
-	if is_instance_valid(boss_hud):boss_hud.position=Vector2(620,222)+Vector2(0,safe_logical.position.y)
+	if is_instance_valid(hud):hud.position=Vector2(83,30)+hud_top_left()
+	if is_instance_valid(boss_hud):boss_hud.position=Vector2(580,145)+Vector2(0,safe_logical.position.y)
 	if is_instance_valid(pause_button):pause_button.position=Vector2(1690,40)+hud_top_right()
 	if is_instance_valid(ability_button):ability_button.position=ability_rect().position;ability_button.size=ability_rect().size;ability_button.modulate.a=touch_geometry().opacity
 	if is_instance_valid(spell_button):spell_button.position=equipped_spell.rect().position;spell_button.size=equipped_spell.rect().size;spell_button.modulate.a=touch_geometry().opacity
@@ -337,8 +337,8 @@ func apply_profile(data:Dictionary):
 	if profile_transfer:profile_transfer.cancel_dialog()
 	saved=data
 	var choice=saved.get('selection',{})
-	selected=maxi(0,Collection.HEROES.find(choice.get('character','bruiser')))
-	if not saved.collection.heroes.has(characters[selected].id):selected=0
+	selected=maxi(0,Collection.HEROES.find(choice.get('character','sparky')))
+	if not saved.collection.heroes.has(characters[selected].id):selected=1
 	hero_cursor=selected;arena_id=str(choice.get('arena','scrapyard'));arena_cursor=maxi(0,Arenas.IDS.find(arena_id));selected_difficulty=str(choice.get('difficulty','normal'));run_mode=str(choice.get('mode','campaign'))
 	run_difficulty=selected_difficulty;arena_definition=Arenas.definition(arena_id)
 	save_error=''
@@ -457,11 +457,11 @@ func main_menu():
 
 func play():
 	if saved.games>0 or saved.settings.get('onboarding_seen',false) or saved.settings.tutorial_complete:character_select();return
-	backdrop('WILLKOMMEN, FIGHTER!','Kicksy zeigt dir Bewegung, Kampf und Werkstatt mit deinem ersten Helden Bruiser.')
+	backdrop('WILLKOMMEN, FIGHTER!','Kicksy zeigt dir Bewegung, Kampf und Werkstatt mit deiner Startheldin Sparky.')
 	UISkin.panel(self,Rect2(100,265,720,670),TEAL)
 	portrait(Vector2(190,280),4,1.5)
 	label_at('DEIN ERSTER RUN',Vector2(925,315),56,GOLD)
-	var help=label_at('Du startest mit Bruiser, Hammer und Welt 1. Coins, Teile und Tickets: 0. Weitere Inhalte erspielst du dir.\n\nKicksy zeigt dir Bewegung, automatische Angriffe und die Schockwelle. Das Training kannst du jederzeit wiederholen.',Vector2(925,420),32)
+	var help=label_at('Du startest mit Sparky, Blaster und Welt 1. Bruiser bleibt ebenfalls frei. Coins, Teile und Tickets: 0. Weitere Inhalte erspielst du dir.\n\nKicksy zeigt dir Bewegung, automatische Angriffe und die Impulsgranate. Das Training kannst du jederzeit wiederholen.',Vector2(925,420),32)
 	help.text=UISkin.wrap_text(help.text,UISkin.BODY,32,820)
 	button('MIT KICKSY ÜBEN',Vector2(925,725),Vector2(850,105),func():queue_ui_action(func():saved.settings.onboarding_seen=true;save_game();tutorial.start()),Color('#147F81'))
 	button('DIREKT ZUR CREW',Vector2(925,865),Vector2(850,95),func():queue_ui_action(func():saved.settings.onboarding_seen=true;save_game();character_select()))
@@ -734,8 +734,10 @@ func begin_wave():
 func make_hud():
 	clear_ui()
 	var chrome=Control.new();chrome.name='HudChrome';chrome.set_script(preload('res://scripts/ui/hud_chrome.gd'));chrome.game=self;ui_root.add_child(chrome)
-	hud = label_at('',Vector2(75,35)+hud_top_left(),30)
-	boss_hud = label_at('',Vector2(620,222)+Vector2(0,safe_logical.position.y),32,Color('#FF4757'))
+	hud = label_at('',Vector2(83,30)+hud_top_left(),29)
+	hud.name='PlayerVitals'
+	boss_hud = label_at('',Vector2(580,145)+Vector2(0,safe_logical.position.y),28,GOLD)
+	boss_hud.name='BossIdentity'
 	pause_button=button('Ⅱ',Vector2(1690,40)+hud_top_right(),Vector2(140,100),func():queue_ui_action(pause_game))
 	ability_button=button('',ability_rect().position,ability_rect().size,func():hero_ability.activate())
 	ability_button.set_script(preload('res://scripts/ui/ability_button.gd'))
@@ -750,7 +752,7 @@ func make_hud():
 	joystick.set_script(load('res://scripts/mobile/joystick_visual.gd'))
 	joystick.set('game',self)
 	ui_root.add_child(joystick)
-	if not synergies.module_id().is_empty() and run_mode!='tutorial':
+	if synergies.active() and run_mode!='tutorial':
 		synergy_button=button('',Vector2(65,310)+hud_top_left(),Vector2(450,76),func():queue_ui_action(func():pause_game();synergies.show_help(resume)))
 		synergy_button.add_theme_font_size_override('font_size',24)
 		synergy_button.icon=run_items.icon(synergies.module_id());synergy_button.name='SynergyStatus'
@@ -762,25 +764,14 @@ func make_hud():
 func refresh_hud():
 	if not is_instance_valid(hud): return
 	if is_instance_valid(synergy_button):synergy_button.text=synergies.status()
-	var info = 'HP %d / %d    LV %d    XP %d / %d\nWELLE %d / 10    %02d:%02d    RUN-COINS %d' % [ceili(hp),max_hp,level,xp,required_xp(),wave_number,int(remaining)/60,int(remaining)%60,coins]
-	if run_mode=='endless':info=info.replace('WELLE %d / 10' % wave_number,'WELLE %d / ENDLOS' % wave_number)
-	if run_mode!='tutorial':info='['+Difficulty.definition(run_difficulty).name+'] '+info
-	if run_mode=='practice':info=info.replace('['+Difficulty.definition(run_difficulty).name+'] ','TRAINING / ')
-	if run_mode=='tutorial':info=info.split('\n')[0]+'\nTUTORIAL   RUN-COINS %d' % coins
-	if saved.settings.get('show_fps',false):info+='\n%.0f FPS / %d Gegner / %d Projektile' % [Engine.get_frames_per_second(),enemies.size(),shots.filter(func(s):return s.active).size()]
-	if hud.text != info: hud.text = info
-	boss_hud.text = ''
-	var warning_stage=breaker.stage if breaker.scheduled() else united.bosses.stage
-	boss_hud.add_theme_color_override('font_color',GOLD if warning_stage in ['windup','phase'] else Color('#F6EDDD'))
+	var info='HP %d / %d   LV %d' % [ceili(hp),max_hp,level]
+	if saved.settings.get('show_fps',false):info+='   %.0f FPS' % Engine.get_frames_per_second()
+	if hud.text!=info:hud.text=info
+	boss_hud.text=''
 	for e in enemies:
-		if e.kind == 'breaker_axel':
-			boss_hud.text='BREAKER AXEL / PHASE %d / %d / %d HP\n%s' % [breaker.tier,maxi(0,ceili(e.hp)),roundi(e.max_hp),breaker.warning_text()]
-		elif united.enabled and e.kind in ['boss','champion']:
-			boss_hud.text='%s / PHASE %d / %d / %d HP\n%s' % [e.get('boss_name',arena_definition.boss_name),united.bosses.tier,maxi(0,ceili(e.hp)),roundi(e.max_hp),united.bosses.hint()]
-		elif e.kind == 'boss' and not united.enabled:
-			boss_hud.text = '%s   %d / %d%s\n%s' % [arena_definition.boss_name,maxi(0,ceili(e.hp)),roundi(e.max_hp),('  /  PHASE %d' % encounters.boss_tier) if encounters.enabled else '',boss_warning]
-			var warning=world_visuals.boss_telegraph()
-			if not warning.is_empty(): boss_hud.text += '  %.1f s' % warning.seconds
+		if e.kind in ['boss','champion','breaker_axel']:
+			boss_hud.text='BREAKER AXEL' if e.kind=='breaker_axel' else e.get('boss_name',arena_definition.boss_name)
+			break
 
 func _input(event):
 	if touch_editor and touch_editor.input(event):get_viewport().set_input_as_handled();return

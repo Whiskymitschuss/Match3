@@ -11,7 +11,7 @@ func check(ok:bool,label:String):
 func fresh() -> Dictionary:return {'collection':C.defaults(),'meta':R.defaults(),'unlocked':['bruiser']}
 func run():
 	var s=fresh();s.collection.seed=17018
-	check(s.collection.heroes==['bruiser'] and s.collection.levels=={'hammer':1},'Bruiser and hammer only')
+	check(s.collection.heroes==['bruiser','sparky'] and s.collection.levels=={'hammer':1,'blaster':1},'Starter heroes and blueprints only')
 	check(C.catalog().heroes.size()==14 and C.catalog().items.size()==39,'Catalog has fourteen unlockable heroes and 39 real items')
 	for id in ['crew','arsenal','style']:
 		check(s.collection.tickets[id]==0 and C.open_case(s,id).is_empty(),'Fresh player cannot open an unearned '+id+' case')
@@ -52,7 +52,7 @@ func run():
 	check(not C.upgrade(s,'neon_visor') and not C.upgrade(s,'forged'),'Unowned and unknown upgrades rejected')
 	s=fresh();s.collection.levels.blaster=1
 	check(not C.equip(s,'bruiser','blaster'),'Weapon class binding enforced')
-	check(not C.equip(s,'sparky','blaster'),'Locked fighter cannot equip')
+	check(not C.equip(s,'shade','orbit'),'Locked fighter cannot equip')
 	s.collection.heroes.append('sparky')
 	check(C.equip(s,'sparky','blaster'),'Unlocked compatible fighter can equip')
 	s.collection.levels.splitgun=1

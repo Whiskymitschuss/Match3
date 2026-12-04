@@ -35,7 +35,7 @@ func run():
 	g.saved=g.default_save();g.saved.settings.master=0;g.saved.settings.reduced_motion=true;g.garage.save_path=PATH;g.world_map.save_path=PATH
 	check(AudioServer.get_bus_effect_count(0)==1 and AudioServer.get_bus_effect(0,0) is AudioEffectHardLimiter,'Actual master bus protects music and layered effects from clipping')
 	check(g.characters.size()==15 and g.Collection.HEROES.size()==15 and g.hero_ability.data.size()==15,'Fifteen complete data-driven fighters')
-	check(g.saved.collection.heroes==['bruiser'],'Only Bruiser starts unlocked')
+	check(g.saved.collection.heroes==['bruiser','sparky'],'Bruiser and Sparky start unlocked')
 	preload('res://tests/legacy_collection.gd').unlock_all(g.saved);preload('res://tests/legacy_worlds.gd').unlock_all(g.saved)
 	root.size=Vector2i(1280,720);await process_frame;await process_frame;g.update_safe_area()
 	for hero in range(11,15):

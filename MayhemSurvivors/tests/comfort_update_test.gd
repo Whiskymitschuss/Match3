@@ -50,7 +50,7 @@ func run():
 	g.saved.collection.levels[item]=1;g.saved.collection.loadouts.bruiser.head=item
 	check(Presets.store(g.saved,'bruiser',1) and Presets.apply(g.saved,'bruiser',0) and g.saved.collection.loadouts.bruiser.head=='','Applying a different preset replaces every equipment slot')
 	check(Presets.apply(g.saved,'bruiser',1) and g.saved.collection.loadouts.bruiser.head==item,'Preset restores the saved owned clothing')
-	check(not Presets.store(g.saved,'sparky',0) and not Presets.apply(g.saved,'bruiser',2) and not Presets.store(g.saved,'bruiser',9),'Locked heroes, empty slots and out-of-range presets are rejected')
+	check(not Presets.store(g.saved,'shade',0) and not Presets.apply(g.saved,'bruiser',2) and not Presets.store(g.saved,'bruiser',9),'Locked heroes, empty slots and out-of-range presets are rejected')
 	g.save_game();var loaded=Save.load_local(g.active_save_path())
 	check(loaded.loadout_presets.bruiser.size()==3 and loaded.loadout_presets.bruiser[1].head==item,'Presets survive versioned save/load')
 	var portable=Backup.decode(Backup.encode(g.saved,'Testspieler'))
@@ -62,7 +62,7 @@ func run():
 	check(not g.touch_editor.apply() and g.saved.settings.touch_layout==snapshot.settings.touch_layout,'Failed layout write keeps the last saved controls')
 	g.profiles.root=old_root;g.touch_editor.leave();g.save_game()
 	var before=g.saved.duplicate(true);var disk=FileAccess.get_file_as_string(g.active_save_path())
-	check(not g.practice.start(1,'scrapyard',2,1),'Practice cannot bypass fighter locks')
+	check(not g.practice.start(2,'scrapyard',2,1),'Practice cannot bypass fighter locks')
 	check(not g.practice.start(0,'reactor',2,1),'Practice cannot bypass world unlocks')
 	for w in [2,4,6,8,10]:
 		check(g.practice.start(0,'scrapyard',w,3) and not g.run_session.live,'Each boss rung starts as isolated practice')

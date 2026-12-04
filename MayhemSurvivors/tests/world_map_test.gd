@@ -98,7 +98,7 @@ func run():
 	check(not g.world_map.claim('scrapyard'),'Second live claim rejected')
 	g.saved=S.load_local(PATH);g.arena_select(0);check(button_named('ClaimWorldReward').disabled,'Reloaded claim remains disabled')
 	var seed=g.saved.collection.seed;g.garage.open_case('crew');var receipt=g.saved.collection.pending.duplicate(true)
-	check(not receipt.is_empty() and g.saved.collection.heroes.size()==2 and g.saved.collection.tickets.crew==0,'Reward ticket opens a real permanent fighter')
+	check(not receipt.is_empty() and g.saved.collection.heroes.size()==3 and g.saved.collection.tickets.crew==0,'Reward ticket opens a real permanent fighter')
 	check(S.load_local(PATH).collection.pending==receipt and not W.eligible(S.load_local(PATH),'scrapyard'),'Case opening preserves earned world claim and restart receipt')
 	g.garage.transact('ack','',receipt.serial)
 	g.main_menu();g.character_select();final_boss_victory('reactor','veteran')

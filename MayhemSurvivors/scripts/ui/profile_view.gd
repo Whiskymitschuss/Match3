@@ -40,7 +40,7 @@ func prompt(create:bool,initial_text:String=''):
 	game.UISkin.panel(game,Rect2(280,270,1360,390),game.TEAL)
 	var edit=LineEdit.new();edit.name='ProfileName';edit.position=Vector2(330,325);edit.size=Vector2(1260,95);edit.text=initial_text if initial_text!='' else ('' if create else name);edit.max_length=18;edit.placeholder_text='Dein Spielername';edit.virtual_keyboard_enabled=true
 	edit.add_theme_font_override('font',game.UISkin.BODY);edit.add_theme_font_size_override('font_size',40);edit.add_theme_stylebox_override('normal',game.style(Color('#25223D')));game.ui_root.add_child(edit)
-	text('Jedes Profil beginnt mit Bruiser. Dein bisheriger Spielstand bleibt erhalten.',Rect2(330,580,1240,70),28,game.TEAL)
+	text('Jedes Profil beginnt mit Sparky und Blaster. Bruiser bleibt frei. Dein bisheriger Spielstand bleibt erhalten.',Rect2(330,580,1240,70),28,game.TEAL)
 	if game.profiles.error!='':text(game.profiles.error,Rect2(330,545,1240,40),23,Color('#FF6370'))
 	var submit=func():
 		if not allowed():return

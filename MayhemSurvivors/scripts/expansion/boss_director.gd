@@ -91,10 +91,10 @@ func draw():
 			var ray=Vector2.from_angle(angle+(i-(count-1)*.5)*.17)
 			game.draw_line(origin,origin+ray*600,Color(1,.8,.3,.55),3,true)
 	signatures.draw()
-	var left=maxf(0,clock);var value='%s / %.1f s' % [signatures.NAMES.get(attack,ATTACK_NAMES.get(attack,'ANGRIFF')),left]
+	var left=maxf(0,clock);var value='%s / %.1f s' % [signatures.NAMES.get(attack,ATTACK_NAMES.get(attack,'ANGRIFF')).split(' / ')[0],left]
 	var font=game.UISkin.HEADING;var width=font.get_string_size(value,HORIZONTAL_ALIGNMENT_LEFT,-1,23).x
 	var at=origin+Vector2(-width*.5,-actor().radius-40)
-	game.draw_rect(Rect2(at-Vector2(8,26),Vector2(width+16,36)),Color('#101423'));game.draw_string(font,at,value,HORIZONTAL_ALIGNMENT_LEFT,-1,23,game.GOLD)
+	game.draw_string_outline(font,at,value,HORIZONTAL_ALIGNMENT_LEFT,-1,23,4,Color('#263345'));game.draw_string(font,at,value,HORIZONTAL_ALIGNMENT_LEFT,-1,23,game.GOLD)
 func hint() -> String:
 	if stage=='phase':return 'PHASENWECHSEL / %.1f s' % maxf(0,clock)
 	if stage=='windup':return boss_instruction()+' / %.1f s' % maxf(0,clock)
