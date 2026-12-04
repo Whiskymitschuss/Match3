@@ -6,6 +6,7 @@ const HEROES=preload('res://assets/characters/united_heroes.png')
 const ENEMIES=preload('res://assets/enemies/united_enemies.png')
 const BOSSES=preload('res://assets/enemies/united_bosses.png')
 const WEAPONS=preload('res://assets/weapons/united_weapons.png')
+const BossAnimation=preload('res://scripts/bosses/attack_animation.gd')
 const Direction=preload('res://scripts/presentation/art_direction.gd')
 const ENEMY_IDS=['grunt','runner','tank','ravox','bombling','longshot','hexling','spitter','drone','slicer','lurker','shieldbug','medic','mortar','frostling','roller','leech','summoner','pyro','elite']
 const WEAPON_IDS=['blaster','hammer','splitgun','arc','orbit','mop','bomb','tools','flamer','cryo','tesla','lance','chakram','wrench','pliers','spray']
@@ -40,11 +41,14 @@ static func draw_enemy(g:Node2D,e:Dictionary,decorative:bool=false):
 	var face=-1.0 if g.player.position.x<e.pos.x else 1.0
 	g.draw_set_transform(e.pos+Vector2(0,size.y*.24),0,Vector2(1,.26));g.draw_circle(Vector2.ZERO,e.radius*.9,Color(0,0,0,.3))
 	var pose=Direction.enemy_pose(g,e,decorative)
-	g.draw_set_transform(e.pos,stride*.018+pose.z*face,Vector2(face*pose.x,pose.y))
+	var animated=BossAnimation.pose(g,e,decorative) if boss else {'offset':Vector2.ZERO,'rotation':0.0,'scale':Vector2.ONE}
+	if boss:g.draw_set_transform(Vector2.ZERO);BossAnimation.draw(g,e,false,decorative)
+	g.draw_set_transform(e.pos+animated.offset,stride*.018+pose.z*face+animated.rotation*face,Vector2(face*pose.x,pose.y)*animated.scale)
 	var tint=Color(2,2,2) if float(e.get('hit',0))>0 else Color.WHITE
 	if boss and g.united.bosses.rage(e):tint=Color(1.25,.8,.65) if float(e.get('hit',0))<=0 else tint
 	g.draw_texture_rect_region(texture,Rect2(Vector2(-size.x*.5,-size.y*.72-absf(stride)*1.8),size),region,tint)
 	g.draw_set_transform(Vector2.ZERO)
+	if boss:BossAnimation.draw(g,e,true,decorative)
 	if not boss and float(e.get('hp',1))<float(e.get('max_hp',1)):
 		var at:Vector2=e.pos+Vector2(-e.radius,-size.y*.75-5)
 		g.draw_line(at,at+Vector2(e.radius*2,0),Color('#100E1C'),6,true)

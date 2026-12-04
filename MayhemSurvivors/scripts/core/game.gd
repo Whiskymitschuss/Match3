@@ -1053,7 +1053,7 @@ func update_enemies(dt: float):
 		# Staggered limited local separation avoids quadratic full neighbor scans.
 		for j in range(i+1,mini(i+7,enemies.size())):
 			if enemy_pack.CONFIG.has(e.kind) and e.pack_stage in ['windup','release']:break
-			if united.enabled and e.kind in ['boss','champion'] and united.bosses.stage in ['windup','dash','phase','salvo']:break
+			if united.enabled and e.kind in ['boss','champion'] and united.bosses.stage in ['windup','dash','phase','salvo','channel']:break
 			if e.get('core_stage','') in ['windup','pounce']:break
 			if e.get('u_stage','') in ['windup','dash']:break
 			if e.kind=='breaker_axel' and breaker.stage in ['windup','dash','hammer','phase']:break
