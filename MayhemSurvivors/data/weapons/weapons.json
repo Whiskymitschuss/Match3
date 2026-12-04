@@ -9,7 +9,7 @@
     "name": "HAMMER",
     "damage": 24,
     "cooldown": 1.0,
-    "reach": 100
+    "reach": 145
   },
   "splitgun": {
     "name": "SPLITGUN",

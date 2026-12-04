@@ -68,7 +68,7 @@ func run():
 	var options=Compare.candidates(g.saved.recent_runs,c)
 	check(options.size()==2 and options.any(func(r):return r.character=='bruiser') and options.any(func(r):return r.character=='steelfist'),'Actual three-class runs compare only within identical arena/mode/difficulty')
 	check(not Compare.compatible(a,foreign) and not Compare.compatible(a,endless) and not Compare.compatible(a,harder),'Different worlds, endless and higher difficulty never become comparison peers')
-	var m=Compare.metrics(a);check(absf(m.seconds-1.1)<.01 and m.received==10 and absf(m.dps-20/1.1)<.01 and m.kills==1,'Comparison derives exact metrics from real gameplay receipts')
+	var m=Compare.metrics(a);check(absf(m.seconds-1.1)<.01 and m.received==7 and absf(m.dps-20/1.1)<.01 and m.kills==1,'Comparison derives exact metrics from real gameplay receipts')
 	var old=a.duplicate(true);old.erase('analysis');check(Compare.metrics(old).is_empty() and Compare.candidates([old],a).is_empty(),'Old records never acquire invented comparison measurements')
 	check(Compare.candidates([null,{},false],a).is_empty() and Compare.candidates([],{}).is_empty(),'Invalid or absent history produces a safe empty state')
 	var same=c.duplicate(true);check(Compare.candidates([c,same,a],c).size()==2,'Only one current receipt is excluded; a real identical previous run remains eligible')

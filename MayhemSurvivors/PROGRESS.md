@@ -1,3 +1,30 @@
+# 0.32.2 Beta8 — Bruiser gezielt erleichtern
+
+Feedback: Sparky passt, Bruiser zu schwer. Ursache:100 Zielreichweite beim Hammer,
+aber105 Reichweite beim Grunt-Biss; Gegner halten während ihrer Vorbereitung vor
+Bruiser an und treffen zuerst. Hammer-Zielreichweite auf145, Bruiser-Basisrüstung3.
+HP120,Tempo180,Schaden24,Cooldown1 und Nahkampfbonus10% bleiben gleich. Alle14 anderen
+Figuren und alle anderen Waffen datenmäßig unverändert gegenüber0.32.1 nachgewiesen.
+
+Kontrollierter Grunt-Annäherungstest mit stehendem Pilot: alter Stand8 HP-Verlust,
+erster Treffer1,283 s; neuer Stand0 HP-Verlust, erster Treffer0,05 s. Beide besiegen
+den Gegner. Keine Aussage über menschliche Schwierigkeit oder Android-Bildrate.
+51 Suiten/10278 Prüfungen bestanden,Traces33/87. Neue Balance-Suite18/0 prüft reale
+Angriffe,Entwicklungen,Rüstung,Upgrade-/Wellenstapelung und Datei-Speichern/Fortsetzen.
+Historische Fixture friert frühere Bruiser-Werte explizit ein; keine Testmodus-Abzweigung
+in Produktionscode. Zwei Schadens-Erwartungen auf tatsächlich reduzierte Werte angepasst.
+
+Signiertes AABCode41 gebaut und validiert. Frischer Quellimport fehlerfrei;302 zusätzliche Prüfungen und Python5/0,
+849 bytegleiche Laufzeitdateien. Veröffentlicht: feature/bruiser-balance-v0.32.2 /Draft-PR #20,kein Merge.
+AAB/ZIP/TXT komplett anonym heruntergeladen;Bytezahlen und SHA256 stimmen überein.
+Nachweis: Downloads/VERIFY-v0.32.2-beta8.txt. Quell-ZIP enthält den geprüften Stand
+vor diesem nachträglichen Übergabevermerk. Nächster Schritt: neuer Bruiser-RunCode41.
+Gesicherte alte Runs behalten ihre gespeicherte Rüstung.3 Basisrüstung ab neuem Run.
+Offen: erneuter Bruiser-Spieltest auf echtem Android-Gerät. Sparky bleibt Maßstab.
+Google Play Games unverändert deaktiviert.
+
+---
+
 # 0.32.1 Beta7 — Sparky-Einstieg und offenes Kampf-HUD
 
 Neue Profile: Sparky/Blaster ausgewählt, Bruiser/Hammer zusätzlich weiterhin frei.

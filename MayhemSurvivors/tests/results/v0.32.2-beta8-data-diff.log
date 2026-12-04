@@ -1,0 +1,4 @@
+PASS all14 other hero definitions, including complete Sparky, unchanged from0.32.1
+PASS all non-hammer weapon definitions unchanged
+PASS Bruiser HP120/speed180/melee_bonus/cooldowns/damage unchanged
+PASS only Bruiser armor/description and hammer reach differ

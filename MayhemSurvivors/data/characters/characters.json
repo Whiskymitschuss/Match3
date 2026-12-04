@@ -6,13 +6,14 @@
     "speed": 180,
     "weapon": "hammer",
     "color": "#FF9F1C",
-    "description": "Panzerfaust • +10% Nahkampfschaden",
+    "description": "Panzerfaust • +10% Nahkampfschaden • +3 Rüstung",
     "melee_bonus": 0.1,
     "attack_speed_bonus": 0,
     "crit_bonus": 0,
     "allowed_weapons": [
       "hammer"
-    ]
+    ],
+    "armor": 3
   },
   {
     "id": "sparky",

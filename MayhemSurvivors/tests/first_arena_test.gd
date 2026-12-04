@@ -82,7 +82,7 @@ func run():
 		g.player.position=g.scrapyard_salvage.position;g.scrapyard_salvage.update(1.2);check(g.scrapyard_salvage.phase=='active' and g.arena_hazards.items.size()==3,'Accept creates one three-impact salvo '+quality)
 		check(g.arena_hazards.items.all(func(h):return h.warm==1.8 and h.damage==12 and h.salvage),'Exact shared warning and collision data '+quality)
 		var hp=g.hp;g.arena_hazards.update(1.79);check(g.hp==hp,'No damage before full 1.8 second warning '+quality)
-		g.arena_hazards.update(.02);check(g.hp==hp-12,'Danger creates real damage after warning '+quality)
+		g.arena_hazards.update(.02);check(g.hp==hp-9,'Danger applies real damage after warning and Bruiser armor '+quality)
 		g.player.position=Vector2(200,200);g.move_input=Vector2.ZERO
 		for state in [g.State.PAUSED,g.State.LEVEL_UP,g.State.SHOP]:
 			g.state=state;var age=g.scrapyard_salvage.age;var held=g.scrapyard_salvage.held;var count=g.coins;g._physics_process(5);g.scrapyard_salvage.update(5)

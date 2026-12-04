@@ -1,0 +1,20 @@
+RF WORLDS / MAYHEM SURVIVORS0.32.2 Beta8 /Code41
+
+BRUISER
+Hammer-Zielreichweite von100 auf145 erhöht, auch für beide Entwicklungen.
+3 Basisrüstung ab einem neuen Durchlauf. Ein8-Schaden-Treffer kostet damit5 HP.
+Mindestschaden1 bleibt bestehen. HP120,Tempo180,Schaden24,Cooldown1s bleiben.
+Sparky,alle anderen Figuren und alle anderen Waffen unverändert.
+Gegner,Wellen und das neue HUD bleiben unverändert.
+
+SPIELSTÄNDE
+Kein Zurücksetzen. Gesicherte alte Runs behalten ihre gespeicherte Rüstung.
+Für die neue Basisrüstung einen neuen Bruiser-Run starten.
+Ausrüstung und Rüstungs-Upgrades funktionieren zusätzlich,ohne doppelten Bonus.
+
+GEPRÜFT
+51 Suiten /10278 Prüfungen,Traces33/87,Python5/0. Kontrollierter Grunt-Test:
+vorher8 HP-Verlust,nachher0; früherer erster Treffer durch bessere Reichweite.
+Das ist kein Nachweis für die Schwierigkeit ganzer Runs oder Android-FPS.
+Echter Bruiser-Spieltest noch offen. Signiertes ARM64-AABCode41 validiert.
+Keine neue Debug-APK und kein Console-Upload. Google Play Games deaktiviert.

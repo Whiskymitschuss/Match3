@@ -1,3 +1,36 @@
+# Testbericht0.32.2 Beta8 — 29.11.2026
+
+**51 Suiten /10278 Prüfungen /0 Fehler.** Einzelprotokolle und suite-summary unter
+tests/results/v0.32.2-beta8-*.log. Gesamtstand umfasst den vollständigen Lauf und
+gezielte Nachprüfungen der an die neue Rüstung angepassten Schadens-Erwartungen.
+
+Neue Balance-Suite18/0: tatsächliche Reichweite, unveränderte Schadens-/Cooldownwerte,
+kein Angriff außerhalb der Reichweite, beide Entwicklungen, reale Rüstungswirkung,
+Mindestschaden, Upgrade-/Ausrüstungsstapelung, keine Wellen- oder Resume-Verdoppelung,
+Sparky-Werte, reale Annäherung und tatsächliches Datei-Speichern/-Fortsetzen von
+neuen und alten Run-Werten. Alte Snapshots bleiben erhalten, neuer Run nutzt3 Rüstung.
+
+Datenvergleich mit0.32.1: alle14 übrigen Figuren und sämtliche anderen Waffen
+unverändert. Nur Bruisers Rüstung/Beschreibung und Hammerreichweite unterscheiden sich.
+Historische Legacy-Tests frieren vor der Simulation ausdrücklich die damaligen
+Bruiser-Daten ein; keine Testmodus-Sonderbehandlung in Produktionscode. Die beiden
+historischen Traces33/87 sind grün. Neue Produktionsdaten prüft die Balance-Suite.
+Zwei bisherige Erwartungen12 bzw.10 Schaden wurden auf die tatsächlich verbleibenden
+9 bzw.7 HP-Verlust angepasst. Keine Gegner- oder Gefahrenwerte wurden dafür verändert.
+
+Kontrollierter Annäherungsvergleich mit unbewegtem Spieler und einem Grunt:
+vorher8 HP-Verlust /Treffer1,283 s /Kill2,283 s; nachher0 HP-Verlust /Treffer0,05 s /
+Kill1,05 s. Keine unbesiegbare Testfigur, gleiche Gegner- und Waffen-Schadenswerte.
+Dieser Einzelfall beweist den behobenen Erstschlag-Nachteil, keine allgemeine Balance.
+Python-Konfigurationsprüfungen5/0. Keine neue native Grafik- oder Geräte-FPS-Abnahme;
+HUD und alle grafischen Ressourcen sind unverändert. Echter Bruiser-Spieltest offen.
+
+Quell-ZIP ohne Cache frisch importiert: keine Script-/Ressourcenfehler. Fünf Suiten
+mit302 Prüfungen und Python5/0 erneut bestanden;849 Laufzeit-/Konfigurationsdateien
+bytegleich zum signierten Export-Quellstand.
+
+---
+
 # Testbericht0.32.1 Beta7 — 29.11.2026
 
 **50 Suiten /10260 Prüfungen bestanden /0 Fehler.** Einzelprotokolle und Gesamtsumme

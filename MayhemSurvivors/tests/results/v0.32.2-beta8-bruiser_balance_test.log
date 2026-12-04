@@ -1,0 +1,24 @@
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+PASS Bruiser keeps HP/speed and really starts with three armor
+PASS New safe reach hits for unchanged damage and cooldown
+PASS Out-of-range target does not trigger an invisible attack
+PASS Reach improvement also works for actual evolution quake
+PASS Reach improvement also works for actual evolution crusher
+PASS Real grunt-strength damage falls from eight to five
+PASS Armor preserves minimum one damage instead of immunity
+PASS Armor upgrade adds once to Bruiser base
+PASS Wave change cannot stack the free armor again
+PASS Owned body armor stacks correctly with the new class base
+PASS Sparky HP/speed/defence/attack rate unchanged
+PASS Sparky starter weapon unchanged
+CONTROLLED APPROACH old={ "received": 8.0, "kills": 1, "first_hit": 1.28333333333333, "elapsed": 2.28333333333333 } new={ "received": 0.0, "kills": 1, "first_hit": 0.05, "elapsed": 1.05 } (idle pilot, not Android performance or human balancing evidence)
+PASS Same grunt dies, but Bruiser can strike before entering the bite zone
+PASS Actual warned grunt approach deals less damage with improved melee spacing
+PASS New Bruiser run really persists
+PASS Resume keeps exact armor and health without reapplying base
+PASS Old run snapshot stays intact instead of silently receiving class stats twice
+PASS Starting a new run after an old snapshot applies the new class base
+BRUISER BALANCE RESULT 18 passed, 0 failed
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories

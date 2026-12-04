@@ -1,0 +1,14 @@
+Anonymous complete public download verification — 2026-11-29T20:39:04.457882+00:00
+PASS MayhemSurvivors-v0.32.2-beta8-store.aab
+76468507 bytes
+SHA256 3a2ba97f45034ffcb06b72e1f22683b3a1f1a60b1ac3693fe7e9f2db492427f1
+https://github.com/Whiskymitschuss/Match3/raw/refs/heads/feature/bruiser-balance-v0.32.2/Downloads/MayhemSurvivors-v0.32.2-beta8-store.aab
+PASS MayhemSurvivors-v0.32.2-beta8-source.zip
+73659944 bytes
+SHA256 12c17dc16c9cec992d4d1ffe1c61f095ede2f015649698bc08c9a16255808573
+https://github.com/Whiskymitschuss/Match3/raw/refs/heads/feature/bruiser-balance-v0.32.2/Downloads/MayhemSurvivors-v0.32.2-beta8-source.zip
+PASS UPDATE-v0.32.2-beta8.txt
+1043 bytes
+SHA256 11076528cb879bbeb8b7fa3255367a13c4267080cd9c48124675a883c24065e7
+https://github.com/Whiskymitschuss/Match3/raw/refs/heads/feature/bruiser-balance-v0.32.2/Downloads/UPDATE-v0.32.2-beta8.txt
+All three complete downloads match local bytes and published binary SHA256 values; no authentication.
