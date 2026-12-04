@@ -13,7 +13,7 @@ static func ambient_limit(g:Node) -> int:
 static func draw_ambient(g:Node):
  var count=ambient_limit(g)
  if count==0:return
- var c=accent(g.arena_id);var clock=float(g.animation_clock)
+ var c=accent(g.arena_id);var clock=float(g.run_time)
  # Reflected perimeter light on flat ground; no decorative collision obstacles.
  for side in range(2):
   var x=120.0+side*1820;var strength=.024+.006*sin(clock*.8+side)

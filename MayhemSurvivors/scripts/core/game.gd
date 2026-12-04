@@ -74,6 +74,7 @@ var selected = 1
 var player: CharacterBody2D
 var camera: Camera2D
 var camera_director
+var arena_backdrop
 var video_studio
 var ui: CanvasLayer
 var panel: Control
@@ -251,6 +252,8 @@ func _ready():
 	camera.limit_right = 2400
 	camera.limit_bottom = 1600
 	player.add_child(camera)
+	arena_backdrop=preload('res://scripts/presentation/living_arena.gd').new()
+	arena_backdrop.game_ref=weakref(self);add_child(arena_backdrop)
 	camera_director=preload('res://scripts/presentation/camera_director.gd').new(self)
 	ui = CanvasLayer.new()
 	add_child(ui)
@@ -896,6 +899,7 @@ func confirm_leave():
 	button('RUN BEENDEN',Vector2(120,570),Vector2(650,110),func():queue_ui_action(func():finish(false);main_menu()))
 
 func _physics_process(delta):
+	if arena_backdrop:arena_backdrop.refresh()
 	if camera_director:camera_director.tick(delta)
 	if video_studio:video_studio.tick()
 	if run_session:run_session.tick(delta)

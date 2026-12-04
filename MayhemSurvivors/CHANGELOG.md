@@ -1,3 +1,12 @@
+# 0.36.0 — lebendige Arenen
+
+- Zehn animierte Kulissen mit arenaeigenen Masken und Materialbewegungen.
+- Bewegte Rotoren,Wasser,Pflanzen,Hitze,Lichter und weiche Bodenreflexe.
+- Eigene Shader-Ebene schützt Spieler,Gegner,HUD und Warnflächen vor Verformung.
+- Pausenfeste Run-Zeit als Animationstakt;Fortsetzen erhält die Bewegungsphase.
+- Statische Originalbilder bei LOW oder reduzierter Bewegung.
+- Native Pixeltests sowie Renderprüfung mit exportierten APK-Ressourcen.
+
 # 0.35.0 — animierte Arena-Endbosse
 
 - Drei individuelle Signaturen pro Arena-Endboss,insgesamt30.

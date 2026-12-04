@@ -1,3 +1,24 @@
+Übergabe abgeschlossen. Nächster Schritt:Video-App auf Android aktualisieren und
+Animationen an Arenarändern sowie Bildruhe,GPU-Leistung und Temperatur auf Geräten prüfen.
+Eine kurze Arenaübersicht ist vorbereitet und kann auf Wunsch gezeigt werden.
+
+# Animierte Arenen0.36.0 / Video-APK Code46
+
+Zehn eigene Hintergrundanimationen mit Rotoren,Wasser,Energie,Hitze,Pflanzen,Eis,
+Schatten und Kirmeslichtern. Eigene Ebene unter dem Kampf;HUD und Trefferflächen bleiben
+unverändert. MEDIUM/HIGH animiert,LOW/reduzierte Bewegung statisch. Pause,Shop und
+Levelwahl frieren die Kulisse ein. Details:[LIVING_ARENAS.md](LIVING_ARENAS.md).
+
+56 Suiten/10.749 Prüfungen,71 native Pixelprüfungen,Traces33/87 und Python5/0 bestanden.
+Alle zehn Arenen zusätzlich aus den tatsächlichen APK-Ressourcen animiert gerendert.
+Signiertes Video-APK gebaut;physischer Android-GPU-/FPS-Test bleibt offen.
+Store-Preset Code46 vorbereitet,kein neues Store-AAB gebaut/hochgeladen.
+Veröffentlicht:feature/living-arenas-v0.36.0 /Draft-PR #25.
+APK,INFO und vorbereitete MP4 vollständig anonym heruntergeladen;Bytezahlen und SHA256
+stimmen. Nachweis:Downloads/VERIFY-v0.36.0-arenas.txt. Kein Merge/Console-Upload.
+
+---
+
 Boss-Update übergeben. Nächster Schritt:Video-App auf dem Android-Handy aktualisieren,
 pro Arena Welle10 und die drei Signaturen testen;Kamerakomfort,Warnungen und Framezeiten
 auf echten Geräten abnehmen. Store-AAB separat noch offen.

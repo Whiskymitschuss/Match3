@@ -1,0 +1,14 @@
+Anonymous complete public download verification — 2026-11-30T23:36:37.363095+00:00
+PASS MayhemSurvivors-v0.36.0-arenas-INFO.txt
+4300 bytes
+SHA256 a970d56468f5b42b5f5bf6e805f8d1866aaa58650b0e2fcaeb7aba87f6457607
+https://github.com/Whiskymitschuss/Match3/raw/refs/heads/feature/living-arenas-v0.36.0/Downloads/MayhemSurvivors-v0.36.0-arenas-INFO.txt
+PASS MayhemSurvivors-v0.36.0-arenas-video-debug.apk
+85854971 bytes
+SHA256 cfc7824374c5b81a6aa566ac3de4880dbe8bfb1391c74b73ec440f49ff787061
+https://github.com/Whiskymitschuss/Match3/raw/refs/heads/feature/living-arenas-v0.36.0/Downloads/MayhemSurvivors-v0.36.0-arenas-video-debug.apk
+PASS MayhemSurvivors-v0.36.0-living-arenas.mp4
+5965024 bytes
+SHA256 cc20fa93bb74d2c193fd5913b3fdfe6c56119ffc7c651dd01a9311d9706865a7
+https://github.com/Whiskymitschuss/Match3/raw/refs/heads/feature/living-arenas-v0.36.0/Downloads/MayhemSurvivors-v0.36.0-living-arenas.mp4
+All three complete downloads match local bytes and published binary SHA256 values; no authentication.
