@@ -1,0 +1,26 @@
+MAYHEM SURVIVORS — BETA 15 / STILENTWURF
+Version: 0.39.0-beta15 / Versionscode 51
+Datei: MayhemSurvivors-v0.39.0-beta15-store.aab
+Paket: com.rfworlds.mayhemsurvivors
+
+Fokussierter neuer Comic-Stil für Sparky, Bruiser und den Schrottplatz.
+Neun editierbare Vektorgrafiken: Figuren, Handschuh, Hammer, Blaster,
+drei Standardgegner und Arena. Ruhige Kampffläche und flache Starter-Controls.
+Andere Kämpfer, Arenen, Eliten und Bosse behalten ihre bisherigen Grafiken.
+Keine Änderung an Kampfwerten, Fortschritt oder Eingabegeometrie.
+
+Bitte zuerst die beigefügten Bilder ansehen und den Stil auf dem Handy beurteilen.
+AAB für den internen Google-Play-Test; keine direkt installierbare APK.
+Play Console > bestehende App > Testen > Interner Test > Neues Release.
+Release-Name: 0.39.0-beta15. Versionshinweise aus der gleichnamigen TXT übernehmen.
+Kein automatischer Console-Upload. Zum Aktualisieren nicht vorher deinstallieren,
+damit lokale Profile und Spielstände erhalten bleiben.
+
+Prüfungen: 60 Suiten / 10.975 erfolgreich, historische Vergleiche 33/87.
+Native Bilder vergleichen Kampfzustand vor/nach Rendern; LOW, reduzierte
+Bewegung, normale, breite und Tablet-Formate geprüft. Signatur, Upload-Schlüssel,
+ARM64/16-KiB-Ausrichtung und Paket/Version validiert. Kein Video-Studio und
+keine Internetberechtigung. Physischer Android-Test steht aus.
+
+Bytes: 83974762
+SHA256: 6aa1f28d5e7edb9fc9dc2c2b0a0d674aaf2bd15c0b45dd7b6c988a488bcfc192

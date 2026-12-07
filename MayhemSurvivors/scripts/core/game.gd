@@ -776,6 +776,7 @@ func make_hud():
 		synergy_button.add_theme_font_size_override('font_size',24)
 		synergy_button.icon=run_items.icon(synergies.module_id());synergy_button.name='SynergyStatus'
 		synergy_button.expand_icon=true;synergy_button.add_theme_constant_override('icon_max_width',48)
+	preload('res://scripts/presentation/starter_style.gd').controls(self)
 	ability_button.modulate.a=touch_geometry().opacity
 	if is_instance_valid(spell_button):spell_button.modulate.a=touch_geometry().opacity
 	refresh_hud()

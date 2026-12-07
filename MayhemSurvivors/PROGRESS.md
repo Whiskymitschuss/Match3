@@ -606,3 +606,8 @@ Jetzt folgt die physische geschlossene Android-Beta nach BETA_TESTING.md.
 ## 2026-12-02 — Beta 14
 
 Build-Resonanzen für Hammer/Blaster und optionale Versorgung auf allen zehn Arenen implementiert. Rezeptübersicht, Waffenakzente, zwei eigene Vektor-Symbole und vier eigene Sound-Cues ergänzt. Checkpoint-Version 2 übernimmt Beta-13-Runs. Siehe UPDATE_0.38.md und die v0.38.0-beta14-Prüfprotokolle. Store-Upload bleibt manuell.
+
+
+## 2026-12-07 — Starter-Stil / Beta 15
+
+Fokussierter Stilentwurf für Sparky, Bruiser und Schrottplatz mit neun editierbaren SVGs, drei neuen Standardgegner-Silhouetten, gemeinsamen Waffen und ruhigen Starter-Controls. Keine Änderungen an Kampfwerten, Fortschritt oder Eingabegeometrie. Andere Charaktere und Arenen behalten ihren bisherigen Stil. Siehe STYLE_PILOT.md.

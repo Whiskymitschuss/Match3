@@ -1,0 +1,39 @@
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+PASS Shared portrait and gameplay vector bruiser
+PASS Complete body and two existing arm sockets bruiser
+PASS Matching glove resource bruiser
+PASS Shared portrait and gameplay vector sparky
+PASS Complete body and two existing arm sockets sparky
+PASS Matching glove resource sparky
+PASS Held weapon and shop share source hammer
+PASS Held weapon and shop share source blaster
+PASS Remaining hero art retained bruiser
+PASS Remaining hero art retained sparky
+PASS Remaining hero art retained shade
+PASS Remaining hero art retained twinkle
+PASS Remaining hero art retained kicksy
+PASS Remaining hero art retained steelfist
+PASS Remaining hero art retained cinder
+PASS Remaining hero art retained frosty
+PASS Remaining hero art retained volt
+PASS Remaining hero art retained rook
+PASS Remaining hero art retained nyx
+PASS Remaining hero art retained viper
+PASS Remaining hero art retained echo
+PASS Remaining hero art retained nova
+PASS Remaining hero art retained rivet
+PASS Imported vector is available in exported resources bruiser
+PASS Imported vector is available in exported resources sparky
+PASS Imported vector is available in exported resources glove
+PASS Imported vector is available in exported resources hammer
+PASS Imported vector is available in exported resources blaster
+PASS Imported vector is available in exported resources grunt
+PASS Imported vector is available in exported resources runner
+PASS Imported vector is available in exported resources tank
+PASS Imported vector is available in exported resources scrapyard
+PASS Actual arena renderer loads the new floor at existing dimensions
+PASS Control restyling preserves all input geometry and state
+PASS Existing ability button receives the flat style
+PASS Visual lookup preserves combat values and RNG
+STARTER STYLE RESULT 36 passed, 0 failed

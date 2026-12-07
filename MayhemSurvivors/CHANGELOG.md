@@ -1,3 +1,13 @@
+# 0.39.0 — Starter-Stil / Beta 15
+
+- Neun editierbare Vektorquellen für Sparky, Bruiser, Hände, zwei Waffen, drei Gegner und Schrottplatz.
+- Gemeinsame Ressourcen in Auswahl, Kampf, HUD und Waffenangeboten.
+- Ruhige Betonflächen, gemeinsame Konturen und begrenzte Farbpalette.
+- Flache Starter-Kampfcontrols bei unveränderter Touchgeometrie.
+- Details, begrenzter Umfang und Prüfkriterien: [STYLE_PILOT.md](STYLE_PILOT.md).
+
+---
+
 # 0.38.0 — Build-Resonanzen / Beta 14
 
 - Erdbeben + Wuchtgriff: verzögerte Bruchlinie nach drei Hammertreffern.

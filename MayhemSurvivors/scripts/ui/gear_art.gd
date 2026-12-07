@@ -51,7 +51,7 @@ static func preview(canvas:CanvasItem,hero:String,loadout:Dictionary,tint:Color=
 	else:canvas.draw_texture_rect_region(Weapon.weapon_texture(id),Rect2(155,155,160,120),Weapon.weapon(id),weapon_tint(loadout))
 	if id not in ['tools','orbit']:preload('res://scripts/ui/weapon_skins.gd').livery(canvas,Rect2(155,155,160,120),loadout)
 	elif id=='orbit':preload('res://scripts/ui/weapon_skins.gd').livery(canvas,Rect2(270,160,90,90),loadout)
-	for i in range(2):canvas.draw_texture_rect_region(Hero.hand_texture(),Rect2(hands[i]-Vector2(22,22),Vector2(44,44)),Hero.hand_region(hero),tint)
+	for i in range(2):canvas.draw_texture_rect_region(Hero.hand_texture(hero),Rect2(hands[i]-Vector2(22,22),Vector2(44,44)),Hero.hand_region(hero),tint)
 
 static func arm(canvas:CanvasItem,a:Vector2,b:Vector2,width:float,color:Color):
 	canvas.draw_line(a,b,Color('#10121C'),width+5,true)

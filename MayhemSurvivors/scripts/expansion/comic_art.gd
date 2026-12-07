@@ -1,4 +1,5 @@
 extends RefCounted
+const SCRAP_ENEMIES={'grunt':preload('res://assets/style/grunt.svg'),'runner':preload('res://assets/style/runner.svg'),'tank':preload('res://assets/style/tank.svg')}
 const R=preload('res://scripts/core/roster.gd')
 const CREW=preload('res://assets/characters/mayhem_crew.png')
 const CREW_IDS=['viper','echo','nova','rivet']
@@ -34,6 +35,7 @@ static func draw_enemy(g:Node2D,e:Dictionary,decorative:bool=false):
 	var boss=R.BOSS_KINDS.has(e.kind);var texture=BOSSES if boss else ENEMIES
 	var index=boss_index(g,e) if boss else (19 if e.get('elite','')!='' else maxi(0,ENEMY_IDS.find(e.kind)))
 	var region=boss_region(index) if boss else enemy_region(index)
+	if not boss and e.get('elite','')=='' and g.arena_id=='scrapyard' and SCRAP_ENEMIES.has(e.kind):texture=SCRAP_ENEMIES[e.kind];region=Rect2(0,0,256,256)
 	var size=Vector2.ONE*float(e.radius)*(3.2 if boss else 2.9)
 	var clock:float=g.animation_clock if decorative else g.run_time
 	var stride=sin(clock*(5 if boss else 9)+e.pos.x*.01)
@@ -57,8 +59,10 @@ static func draw_death(g:Node2D,e:Dictionary):
 	var t=1-float(e.life)/float(e.full);var boss=R.BOSS_KINDS.has(e.kind)
 	var texture=BOSSES if boss else ENEMIES
 	var index=int(e.get('comic_art',4)) if boss else (19 if e.get('elite','')!='' else maxi(0,ENEMY_IDS.find(e.kind)))
+	var region=boss_region(index) if boss else enemy_region(index)
+	if not boss and e.get('elite','')=='' and g.arena_id=='scrapyard' and SCRAP_ENEMIES.has(e.kind):texture=SCRAP_ENEMIES[e.kind];region=Rect2(0,0,256,256)
 	var size=Vector2.ONE*float(e.radius)*(3.2 if boss else 2.9)*Vector2(1+t*.2,1-t*.65)
-	g.draw_set_transform(e.pos,0,Vector2(e.face,1));g.draw_texture_rect_region(texture,Rect2(-size*Vector2(.5,.72),size),(boss_region(index) if boss else enemy_region(index)),Color(1,1,1,1-t));g.draw_set_transform(Vector2.ZERO)
+	g.draw_set_transform(e.pos,0,Vector2(e.face,1));g.draw_texture_rect_region(texture,Rect2(-size*Vector2(.5,.72),size),region,Color(1,1,1,1-t));g.draw_set_transform(Vector2.ZERO)
 
 # Shoulder socket centers measured in the shared 360-unit portrait coordinate system.
 # The same anchors drive both menu and combat rigs; no embedded extra arms.

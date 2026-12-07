@@ -12,8 +12,11 @@ func _draw():
 		for i in range(mini(2,lines.size())):draw_string(preload('res://assets/ui/fonts/BarlowCondensed-Bold.ttf'),at+Vector2(14,29+i*29),lines[i],HORIZONTAL_ALIGNMENT_LEFT,-1,22,Color('#8FE5DC'))
 	var geom=game.touch_geometry();var radius=geom.visual_radius;var factor=geom.scale;var tint=Color(1,1,1,geom.opacity)
 	var p: Vector2 = game.stick_origin if game.stick_id>=0 else game.joystick_rest()
-	draw_texture_rect(preload('res://assets/ui/joystick_base.svg'),Rect2(p-Vector2.ONE*radius,Vector2.ONE*radius*2),false,tint)
-	draw_texture_rect(preload('res://assets/ui/joystick_thumb.svg'),Rect2(p+game.stick_pos-Vector2.ONE*56*factor,Vector2.ONE*112*factor),false,tint)
+	if preload('res://scripts/presentation/starter_style.gd').active(game):
+		preload('res://scripts/presentation/starter_style.gd').stick(self,p,game.stick_pos,radius,factor,geom.opacity)
+	else:
+		draw_texture_rect(preload('res://assets/ui/joystick_base.svg'),Rect2(p-Vector2.ONE*radius,Vector2.ONE*radius*2),false,tint)
+		draw_texture_rect(preload('res://assets/ui/joystick_thumb.svg'),Rect2(p+game.stick_pos-Vector2.ONE*56*factor,Vector2.ONE*112*factor),false,tint)
 	draw_string(preload('res://assets/ui/fonts/BarlowCondensed-Bold.ttf'),p+Vector2(-72,170)*factor,'BEWEGEN',HORIZONTAL_ALIGNMENT_LEFT,-1,24,Color.WHITE)
 	if game.hit_feedback.hurt_flash>0:
 		var alpha=game.hit_feedback.hurt_flash/.22*.65
