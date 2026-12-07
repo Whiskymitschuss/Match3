@@ -1,0 +1,7 @@
+combat_visuals_test
+COMBAT VISUAL RESULT 28 passed, 0 failed
+art_direction_test
+ART DIRECTION RESULT 46 passed, 0 failed
+tester_feedback_test
+TESTER FEEDBACK RESULT 98 passed, 0 failed; native_touch=false
+All requested suites passed.
