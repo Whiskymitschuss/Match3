@@ -102,6 +102,12 @@ func enemy_died(enemy:Dictionary):
 func shot(weapon:String,direction:Vector2):
 	var color=preload('res://scripts/ui/weapon_skins.gd').color(game.run_loadout,Color('#FFB347') if weapon=='splitgun' else game.combat_visuals.Art.color_for(game.selected))
 	var origin=game.player.position+direction*62+Vector2(0,-9)
+	if game.combat_visuals.sparky_blaster(weapon) and game.combat_visuals.primary_id()=='blaster':
+		origin=game.combat_visuals.muzzle_world()
+		event('muzzle',origin,color,24,direction,game.combat_visuals.SPARKY_FLASH)
+		burst(origin,color,2,'spark',110)
+		particle(origin,-direction*24,Color('#9AA6BA'),'smoke',4)
+		return
 	if weapon in ['blaster','splitgun','cryo','tesla','arc'] and game.saved.settings.quality!='LOW':event('speed_slice',origin,color,58 if weapon=='splitgun' else 42,direction,.14)
 	if weapon in ['blaster','splitgun']:
 		if weapon==game.combat_visuals.primary_id():event('muzzle',origin,color,40 if weapon=='splitgun' else 30,direction,.10)

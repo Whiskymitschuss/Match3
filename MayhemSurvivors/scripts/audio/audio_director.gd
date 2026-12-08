@@ -1,6 +1,7 @@
 extends RefCounted
 # Original assets are cached once; fixed voice budgets keep mobile audio bounded.
 # Gain is applied per voice, so independent sliders also affect already playing sounds.
+signal cue_requested(id:String)
 var game:Node2D
 var cache={}
 var last_played={}
@@ -30,9 +31,10 @@ func sfx_gain() -> float:return float(game.saved.settings.master)*float(game.sav
 func music_target() -> float:
 	return linear_to_db(maxf(.0001,music_gain()))+(-16 if game.state in [game.State.PAUSED,game.State.LEVEL_UP] else -8)
 func play(id:String):
+	cue_requested.emit(id)
 	if game.test_mode or sfx_gain()<=0:return
 	var now=Time.get_ticks_msec()
-	var gap=100 if id.begins_with('combo_') else (70 if id in ['xp','coin','death','fx_splat'] else (40 if id in ['blaster_fire','splitgun_fire','hit','united_flame','united_cryo','united_tesla','united_lance','united_chakram','united_pyro'] else 0))
+	var gap=100 if id.begins_with('combo_') else (70 if id in ['xp','coin','death','fx_splat'] else (40 if id in ['blaster_fire','sparky_blaster_fire','splitgun_fire','hit','united_flame','united_cryo','united_tesla','united_lance','united_chakram','united_pyro'] else 0))
 	if id in ['crit_punch','coin_epic','signature_blast']:gap=120 if id=='crit_punch' else 180
 	if gap>0 and now-int(last_played.get(id,-10000))<gap:return
 	last_played[id]=now

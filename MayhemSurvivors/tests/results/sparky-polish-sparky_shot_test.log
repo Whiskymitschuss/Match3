@@ -1,0 +1,43 @@
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+PASS Actual shot retains damage, speed and logical spawn
+PASS One character-specific cue per actual attack
+PASS Actual firing triggers stronger bounded recoil
+PASS Exactly two hands follow the recoiling pose
+PASS Grip moves with held weapon 0
+PASS Grip moves with held weapon 1
+PASS Exactly one short muzzle event
+PASS Flash originates at the actual barrel tip
+PASS Basic shot has no overlapping speed flare
+PASS Rendered launch aligns with barrel without changing physics
+PASS Pause freezes recoil and visual projectile handoff
+PASS Visual launch hands over to actual trajectory after 60 ms
+PASS Flash ends before weapon recovery
+PASS Weapon settles back into its original grip
+PASS Essential short flash available LOW
+PASS Essential short flash available MEDIUM
+PASS Essential short flash available HIGH
+PASS Reduced motion removes barrel tilt and limits recoil
+PASS Finite two-hand grip at aim angle 0
+PASS Finite two-hand grip at aim angle 1
+PASS Finite two-hand grip at aim angle 2
+PASS Finite two-hand grip at aim angle 3
+PASS Finite two-hand grip at aim angle 4
+PASS Finite two-hand grip at aim angle 5
+PASS Finite two-hand grip at aim angle 6
+PASS Finite two-hand grip at aim angle 7
+PASS Finite two-hand grip at aim angle 8
+PASS Finite two-hand grip at aim angle 9
+PASS Finite two-hand grip at aim angle 10
+PASS Finite two-hand grip at aim angle 11
+PASS Finite two-hand grip at aim angle 12
+PASS Finite two-hand grip at aim angle 13
+PASS Finite two-hand grip at aim angle 14
+PASS Finite two-hand grip at aim angle 15
+PASS Equal projectile values still use distinct pool identities
+PASS Recycled hostile shot never inherits a friendly visual offset
+PASS Presentation queries do not change simulation or combat RNG
+PASS Cleanup releases all visual projectile references
+PASS Other fighters keep their original gun feedback
+PASS New original sound imports successfully
+SPARKY SHOT RESULT 40 passed, 0 failed

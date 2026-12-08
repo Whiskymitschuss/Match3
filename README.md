@@ -20,3 +20,12 @@ Displayformaten geprüft. Physischer Android-Test und manueller Play-Console-Upl
 bleiben ausstehend. Google Play Games ist weiterhin deaktiviert.
 
 [Downloadnachweis](Downloads/VERIFY-v0.38.0-beta14.txt) · [Draft-PR #30](https://github.com/Whiskymitschuss/Match3/pull/30).
+
+
+## Sparky: Schussentwurf zur Ansicht
+
+Die wiederhergestellte Beta-14-Grafik bleibt erhalten. Der lokale Entwurf verbessert ausschließlich Sparkys Blaster-Rückstoß, Mündungsblitz, visuellen Geschossaustritt und Schussklang.
+
+[Vorher/Nachher mit Ton](Downloads/Sparky-Blaster-Vergleich.mp4) · [Normaler Spielausschnitt](Downloads/Sparky-Blaster-Gameplay.mp4) · [Umfang und Prüfnachweise](MayhemSurvivors/SPARKY_SHOT_REVIEW.md).
+
+Acht Sekunden pro Clip, 30 FPS, 480 feste Physikschritte. Beide Durchläufe haben exakt dieselben Kampfzustände. 629 gezielte Prüfungen und beide historischen Vergleiche bestanden. Kontrollierte native Linux-Aufnahme mit ereignisgetakteter Tonspur; kein Android-Gerätetest und kein neues App-Paket.

@@ -1145,6 +1145,7 @@ func shoot(pos: Vector2, direction: Vector2, power: float, hostile: bool, veloci
 	if shot!=null:
 		shot.skin = selected
 		shot.weapon = weapon_id
+		combat_visuals.track_shot(shot)
 	return shot
 
 func update_shots(dt: float):

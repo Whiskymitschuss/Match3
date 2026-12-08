@@ -1,0 +1,40 @@
+{
+  "duration_seconds": 8,
+  "fps": 30,
+  "frames": 240,
+  "physics_hz": 60,
+  "physics_steps": 480,
+  "combat_traces_identical": true,
+  "trace_sha256": "f608c300077e72d41ee0a6bd9caa467fe2c1dba5811db0caf1a9a20f29e01dd8",
+  "actual_shot_cues": 15,
+  "first_shot_seconds": 0.0,
+  "final_hp": 84.0,
+  "kills": 3,
+  "audio": "Original game cues mixed at actual requested event times; captured with Dummy audio driver",
+  "capture": "Controlled native Linux OpenGL encounter; regular camera for gameplay, 2x crop for labelled comparison; not Android device footage",
+  "media": {
+    "Gameplay": {
+      "file": "Sparky-Blaster-Gameplay.mp4",
+      "bytes": 5043598,
+      "sha256": "bd401f0df8c527c713c1fa53c6401ad9eaf0de638ed02856aa380f2d61db67cb",
+      "lufs": -17.31,
+      "true_peak_db": -2.56,
+      "decode_errors": 0,
+      "fast_start": true
+    },
+    "Vergleich": {
+      "file": "Sparky-Blaster-Vergleich.mp4",
+      "bytes": 6919499,
+      "sha256": "694ab6c438fd0c2b0e3c845c94b39b44ef26fbabb556e65e8431fe4b11d01ddc",
+      "lufs": -17.4,
+      "true_peak_db": -1.16,
+      "decode_errors": 0,
+      "fast_start": true
+    }
+  },
+  "targeted_suites": 10,
+  "targeted_checks": 629,
+  "world_trace_checkpoints": 33,
+  "effects_trace_checkpoints": 87,
+  "original_art_unchanged": true
+}

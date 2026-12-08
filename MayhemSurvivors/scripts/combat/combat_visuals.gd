@@ -3,6 +3,10 @@ extends RefCounted
 const Specs=preload('res://scripts/weapons/specializations.gd')
 const Art = preload('res://scripts/ui/combat_art.gd')
 const HeroArt = preload('res://scripts/ui/character_art.gd')
+const SPARKY_RECOVERY=.18
+const SPARKY_FLASH=.05
+var shot_offsets:Dictionary={}
+var sparky_polish_enabled=true
 var game: Node2D
 var rigs: Dictionary = {}
 var fx: Array = []
@@ -13,6 +17,7 @@ var impact_sound_clock = 0.0
 func _init(owner_game: Node2D): game=owner_game
 func clear():
 	rigs.clear()
+	shot_offsets.clear()
 	fx.clear()
 	aim_clock=0
 	target_direction=Vector2.RIGHT
@@ -20,7 +25,37 @@ func clear():
 func rig(id: String) -> Dictionary:
 	if not rigs.has(id): rigs[id]={'angle':target_direction.angle(),'pulse':0.0,'swing':0.0}
 	return rigs[id]
+func sparky_blaster(id:String='blaster') -> bool:
+	return sparky_polish_enabled and game.united.enabled and id=='blaster' and game.characters[game.selected].id=='sparky'
+func kick(r:Dictionary) -> float:
+	if r.pulse<=0:return 0.0
+	var t=clampf(1-float(r.pulse)/SPARKY_RECOVERY,0,1)
+	if t<.24:return lerpf(1,.65,t/.24)
+	if t<.70:return lerpf(.65,-.08,(t-.24)/.46)
+	return lerpf(-.08,0,(t-.70)/.30)
+func muzzle_world() -> Vector2:
+	var pose=held_pose()
+	if pose.is_empty():return game.player.position
+	return pose.center+Vector2(44,-6*pose.mirror).rotated(pose.angle)
+func shot_slot(shot:Dictionary) -> int:
+	for index in range(game.shots.size()):
+		if is_same(game.shots[index],shot):return index
+	return -1
+func track_shot(shot:Dictionary):
+	var index=shot_slot(shot)
+	if index<0:return
+	shot_offsets.erase(index)
+	if not sparky_blaster(shot.get('weapon','')) or shot.hostile or primary_id()!='blaster':return
+	shot_offsets[index]={'shot':shot,'offset':muzzle_world()-Vector2(shot.pos),'age':0.0}
+func shot_position(shot:Dictionary,index:int=-1) -> Vector2:
+	if index<0:index=shot_slot(shot)
+	if not shot_offsets.has(index):return shot.pos
+	var entry:Dictionary=shot_offsets[index]
+	return shot.pos+Vector2(entry.offset)*pow(maxf(0,1-float(entry.age)/.06),2)
 func update(dt: float):
+	for index in shot_offsets.keys():
+		var entry:Dictionary=shot_offsets[index];entry.age+=dt
+		if not entry.shot.active or entry.age>=.06:shot_offsets.erase(index)
 	impact_sound_clock=maxf(0,impact_sound_clock-dt)
 	aim_clock-=dt
 	if aim_clock<=0:
@@ -42,9 +77,9 @@ func push(effect: Dictionary):
 	if fx.size()<limit(): fx.append(effect)
 func attack(id: String, direction: Vector2, _level: int):
 	var r=rig(id)
-	game.sound({'blaster':'blaster_fire','splitgun':'splitgun_fire','hammer':'hammer_slam','arc':'arc_zap','mop':'mop_swish','bomb':'bomb_throw','tools':'steel_swing','flamer':'united_flame','cryo':'united_cryo','tesla':'united_tesla','lance':'united_lance','chakram':'united_chakram'}.get(id,'shot'))
+	game.sound('sparky_blaster_fire' if sparky_blaster(id) else {'blaster':'blaster_fire','splitgun':'splitgun_fire','hammer':'hammer_slam','arc':'arc_zap','mop':'mop_swish','bomb':'bomb_throw','tools':'steel_swing','flamer':'united_flame','cryo':'united_cryo','tesla':'united_tesla','lance':'united_lance','chakram':'united_chakram'}.get(id,'shot'))
 	r.angle=direction.angle()
-	r.pulse=.115
+	r.pulse=SPARKY_RECOVERY if sparky_blaster(id) else .115
 	game.vfx.shot(id,direction)
 	if id=='tools':r.swing=.32
 	if id in ['hammer','mop','lance']:
@@ -75,6 +110,10 @@ func held_pose() -> Dictionary:
 	var mirror=-1.0 if direction.x<0 else 1.0
 	var angle=r.angle
 	var center=game.player.position+Vector2(0,-9)+direction*14-direction*(r.pulse/.115)*5
+	if sparky_blaster(id):
+		var recoil=kick(r);var reduced=game.saved.settings.get('reduced_motion',false)
+		center=game.player.position+Vector2(0,-9)+direction*(14-recoil*(2.5 if reduced else 9.0))
+		if not reduced:angle-=mirror*recoil*.065
 	var rect=Rect2(-32,-29,82,70)
 	var grips=[Vector2(-18,18),Vector2(12,4)]
 	if id in ['hammer','mop','lance']:
@@ -190,7 +229,7 @@ func draw_weapons(behind: bool = false):
 				var at=Vector2(54,-33) if pose.id=='hammer' else Vector2(3,-25)
 				game.draw_texture_rect(Specs.icon(w.spec),Rect2(at,Vector2(28,28)),false)
 				game.draw_line(at+Vector2(2,29),at+Vector2(29,29),Color(spec.color),4,true)
-			if pose.id not in ['hammer','mop','bomb'] and pose.pulse>0:
+			if pose.id not in ['hammer','mop','bomb'] and pose.pulse>0 and not sparky_blaster(pose.id):
 				var color=Art.color_for(game.selected)
 				var kick=pose.pulse/.115
 				var muzzle=Vector2(44,-6)
@@ -218,38 +257,40 @@ func draw_weapons(behind: bool = false):
 		game.draw_set_transform(Vector2.ZERO)
 
 func draw_shots():
-	for s in game.shots:
+	for index in range(game.shots.size()):
+		var s=game.shots[index]
 		if not s.active: continue
 		if str(s.get('weapon','')).begins_with('sig_'):
 			preload('res://scripts/bosses/projectile_art.gd').draw(game,s);continue
 		if game.united.draw_shot(s):continue
+		var draw_pos=shot_position(s,index) if shot_offsets.size()>0 else Vector2(s.pos)
 		var skin=int(s.get('skin',game.selected))
 		var color=Color('#FF592E') if s.hostile else preload('res://scripts/ui/weapon_skins.gd').color(game.run_loadout,Art.color_for(skin))
 		var direction: Vector2=s.vel.normalized()
 		if s.hostile and s.get('enemy_kind','')=='spitter':
-			game.draw_line(s.pos-direction*28,s.pos,Color(1,.3,.15,.45),8,true)
-			game.draw_circle(s.pos,12,Color('#14213D'))
-			game.draw_circle(s.pos,9,Color('#FF7040'))
-			game.draw_circle(s.pos+Vector2(-2,-3),4,Color('#FFD166'))
+			game.draw_line(draw_pos-direction*28,draw_pos,Color(1,.3,.15,.45),8,true)
+			game.draw_circle(draw_pos,12,Color('#14213D'))
+			game.draw_circle(draw_pos,9,Color('#FF7040'))
+			game.draw_circle(draw_pos+Vector2(-2,-3),4,Color('#FFD166'))
 			continue
 		if not s.hostile and Specs.all().has(s.get('spec','')):
 			var accent=Color(Specs.all()[s.spec].color)
-			if s.spec=='blast':game.draw_arc(s.pos,14,0,TAU,16,accent,3,true)
-			else:game.draw_line(s.pos-direction*45,s.pos,Color(accent,.8),4,true)
+			if s.spec=='blast':game.draw_arc(draw_pos,14,0,TAU,16,accent,3,true)
+			else:game.draw_line(draw_pos-direction*45,draw_pos,Color(accent,.8),4,true)
 		if not s.hostile and skin>=11:
-			game.draw_line(s.pos-direction*25,s.pos,Color(color,.5),6,true)
+			game.draw_line(draw_pos-direction*25,draw_pos,Color(color,.5),6,true)
 			if skin==12:
-				for distance in [0,10,20]:game.draw_arc(s.pos-direction*distance,7,-PI*.45+direction.angle(),PI*.45+direction.angle(),10,color,2,true)
-			else:game.draw_circle(s.pos,5,color);game.draw_circle(s.pos,2,Color.WHITE)
+				for distance in [0,10,20]:game.draw_arc(draw_pos-direction*distance,7,-PI*.45+direction.angle(),PI*.45+direction.angle(),10,color,2,true)
+			else:game.draw_circle(draw_pos,5,color);game.draw_circle(draw_pos,2,Color.WHITE)
 			continue
 		var split=s.get('weapon','blaster')=='splitgun'
 		var length=32.0 if split else 44.0
 		var thickness=16.0 if split else 23.0
 		if s.hostile: length=58; thickness=36
-		game.draw_line(s.pos-direction*58,s.pos-direction*10,Color(color,.10),thickness*.7,true)
-		game.draw_line(s.pos-direction*38,s.pos-direction*8,Color(color,.4),3,true)
-		game.draw_line(s.pos-direction*26,s.pos-direction*8,Color(color,.22),thickness*.5,true)
-		game.draw_set_transform(s.pos,s.vel.angle())
+		game.draw_line(draw_pos-direction*58,draw_pos-direction*10,Color(color,.10),thickness*.7,true)
+		game.draw_line(draw_pos-direction*38,draw_pos-direction*8,Color(color,.4),3,true)
+		game.draw_line(draw_pos-direction*26,draw_pos-direction*8,Color(color,.22),thickness*.5,true)
+		game.draw_set_transform(draw_pos,s.vel.angle())
 		game.draw_texture_rect_region(Art.TEXTURE,Rect2(-length+9,-thickness*.5,length,thickness),Art.projectile(skin,s.hostile))
 		game.draw_set_transform(Vector2.ZERO)
 func draw_effects():
