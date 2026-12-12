@@ -1,0 +1,4 @@
+<de-DE>
+Neue Gegnerangriffe auf Grafikstufe HIGH: farbige Angriffswellen mit weichen Übergängen ersetzen dünne Warnlinien und Pfeile. Nahkampfschläge, Tank-Druckwellen, Anstürme, Projektilspuren und Bossfelder wurden überarbeitet. Trefferbereiche und Vorwarnzeiten bleiben erhalten.
+Bitte zum Testen Grafik auf HIGH stellen und besonders auf Lesbarkeit sowie Flüssigkeit bei vielen Gegnern achten.
+</de-DE>

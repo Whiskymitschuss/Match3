@@ -1,4 +1,5 @@
 extends RefCounted
+const Waves=preload("res://scripts/combat/high_attack_waves.gd")
 # Stateless combat ink: boundary = gameplay snapshot, animation = simulation time.
 # No textures, random numbers, lights, timers or extra scene nodes.
 static func segments(g:Node) -> int:
@@ -8,6 +9,8 @@ static func phase(g:Node,age:float) -> float:
 static func progress(age:float,warm:float) -> float:
 	return clampf(age/maxf(warm,.001),0,1)
 static func disc(g:Node,at:Vector2,radius:float,age:float,warm:float,ink:Color=Color('#FFAE64')):
+	if Waves.enabled(g):
+		Waves.radial(g,at,radius,age,warm,ink);return
 	var p=progress(age,warm);var live=age>=warm;var n=segments(g)
 	var c=Color('#FF596E') if live else ink
 	var clock=phase(g,age)
@@ -26,6 +29,8 @@ static func disc(g:Node,at:Vector2,radius:float,age:float,warm:float,ink:Color=C
 	g.draw_line(at-Vector2(5,0),at+Vector2(5,0),Color(c,.7),2,true)
 	g.draw_line(at-Vector2(0,5),at+Vector2(0,5),Color(c,.7),2,true)
 static func corridor(g:Node,from:Vector2,to:Vector2,half_width:float,age:float,warm:float,ink:Color=Color('#FFAE64')):
+	if Waves.enabled(g):
+		Waves.corridor(g,from,to,half_width,age,warm,ink);return
 	var d=from.direction_to(to)
 	if d==Vector2.ZERO:return
 	var side=d.orthogonal()*half_width;var live=age>=warm
@@ -46,6 +51,8 @@ static func lane(g:Node,rect:Rect2,age:float,warm:float):
 	var b=Vector2(a.x,rect.end.y) if vertical else Vector2(rect.end.x,a.y)
 	corridor(g,a,b,(rect.size.x if vertical else rect.size.y)*.5,age,warm)
 static func sector(g:Node,at:Vector2,radius:float,angle:float,spread:float,age:float,warm:float):
+	if Waves.enabled(g):
+		Waves.cleave(g,at,radius,angle,progress(age,warm),Color('#FF8556'));return
 	var n=int(segments(g)/2);var points=PackedVector2Array([at]);var p=progress(age,warm)
 	for i in range(n+1):points.append(at+Vector2.from_angle(angle-spread+2*spread*i/n)*radius)
 	var c=Color('#FFAE64')
@@ -99,6 +106,8 @@ static func glyph(canvas:CanvasItem,id:String,at:Vector2,r:float,c:Color):
 		_:
 			for i in range(3):canvas.draw_arc(at,r*(.3+i*.3),0,PI,20,c,3,true)
 static func trajectory(g:Node,from:Vector2,to:Vector2,age:float,c:Color):
+	if Waves.enabled(g):
+		Waves.corridor(g,from,to,14,age,age+1,c);return
 	g.draw_line(from,to,Color(c,.30),1.5,true)
 	var length=from.distance_to(to);var d=from.direction_to(to)
 	var offset=fmod(phase(g,age)*110,52.0)

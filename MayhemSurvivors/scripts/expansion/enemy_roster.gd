@@ -130,7 +130,12 @@ func draw():
 		else:game.encounters.draw_ring(h.at,h.radius,18,h.angle,1.8,color,.23)
 		BossRig.ground(game,h)
 	for e in game.enemies:
-		if not data.has(e.kind) or e.get('u_stage','')!='windup':continue
+		if not data.has(e.kind):continue
+		var waves=preload('res://scripts/combat/high_attack_waves.gd')
+		if e.get('u_stage','')=='dash' and waves.enabled(game):
+			var dir:Vector2=e.pos.direction_to(e.u_target)
+			waves.corridor(game,e.pos-dir*85,e.pos+dir*22,e.radius,game.run_time,0,Color('#F68A59'))
+		if e.get('u_stage','')!='windup':continue
 		var ink=preload('res://scripts/combat/attack_art.gd')
 		var age:float=1.3-e.u_clock
 		var role:String=data[e.kind].role

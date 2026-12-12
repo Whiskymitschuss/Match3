@@ -261,6 +261,8 @@ func draw_shots():
 		var s=game.shots[index]
 		if not s.active: continue
 		if str(s.get('weapon','')).begins_with('sig_'):
+			if s.hostile and preload('res://scripts/combat/high_attack_waves.gd').enabled(game):
+				preload('res://scripts/combat/high_attack_waves.gd').corridor(game,s.pos-s.vel.normalized()*48,s.pos,10,game.run_time,0,game.united.bosses.signatures.color(str(s.weapon).trim_prefix('sig_')))
 			preload('res://scripts/bosses/projectile_art.gd').draw(game,s);continue
 		if game.united.draw_shot(s):continue
 		var draw_pos=shot_position(s,index) if shot_offsets.size()>0 else Vector2(s.pos)
@@ -270,7 +272,8 @@ func draw_shots():
 		if s.hostile and s.get('enemy_kind','')=='spitter':
 			var side=direction.orthogonal()
 			var wave=sin(preload('res://scripts/combat/attack_art.gd').phase(game,game.run_time)*18+index)*2
-			game.draw_line(draw_pos-direction*28+side*wave,draw_pos,Color('#C5EF58',.25),9,true)
+			if preload('res://scripts/combat/high_attack_waves.gd').enabled(game):preload('res://scripts/combat/high_attack_waves.gd').corridor(game,draw_pos-direction*38,draw_pos,10,game.run_time,0,Color('#C5EF58'))
+			else:game.draw_line(draw_pos-direction*28+side*wave,draw_pos,Color('#C5EF58',.25),9,true)
 			game.draw_circle(draw_pos,10,Color('#163B31'))
 			game.draw_circle(draw_pos,7,Color('#B1E85C'))
 			game.draw_circle(draw_pos-direction*2-side*2,3,Color('#F4FFD0'))

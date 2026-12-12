@@ -128,6 +128,9 @@ func update_hazards(dt:float):
 		if c.age>=c.warm+float(data.crack_duration):cracks.remove_at(i)
 func draw_floor():
 	for c in cracks:
+		var waves=preload('res://scripts/combat/high_attack_waves.gd')
+		if waves.enabled(game):
+			waves.corridor(game,c.a,c.b,22,c.age,c.warm,Color('#FF653B'));continue
 		var hot=c.age>=c.warm;var color=Color('#FF653B') if hot else Color('#FFD166')
 		game.draw_line(c.a,c.b,Color(color,.17),44,true)
 		game.draw_line(c.a,c.b,color,3,true)
@@ -137,6 +140,9 @@ func draw_floor():
 			game.draw_line(at-side*13,at+side*15+dir*10,color,3,true)
 	for r in rings:
 		if r.radius<=r.max+float(data.ring_width):
+			var waves=preload('res://scripts/combat/high_attack_waves.gd')
+			if waves.enabled(game):
+				waves.ring(game,r.origin,minf(r.radius,r.max),float(data.ring_width),0,TAU-.001,Color('#FF713E'));continue
 			game.draw_arc(r.origin,minf(r.radius,r.max),0,TAU,64,Color('#FF713E'),float(data.ring_width)*2,true)
 			game.draw_arc(r.origin,minf(r.radius,r.max),0,TAU,64,Color('#FFE8AF'),4,true)
 	var e=actor()

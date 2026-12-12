@@ -37,7 +37,7 @@ func release(e:Dictionary):
 	if e.kind=='tank':
 		game.vfx.ground_impact(e.pos,150,Color('#BA86FF'));game.united.enemies.circle(e.pos,150,0,.25,e.damage,e,Color('#BA86FF'));return
 	var offset:Vector2=game.player.position-e.pos;var aim:Vector2=e.core_target-e.core_origin
-	game.vfx.event('slash',e.pos,Color('#91E65A'),80,aim.normalized(),.22)
+	game.vfx.event('slash',e.pos,Color('#FF8556'),105,aim.normalized(),.22)
 	if offset.length()<105 and (offset.length()<1 or aim.normalized().dot(offset.normalized())>.45):game.hurt(e.damage)
 func after_move(e:Dictionary,before:Vector2):
 	if not active(e) or e.get('core_stage','')!='pounce':return
@@ -46,7 +46,11 @@ func after_move(e:Dictionary,before:Vector2):
 func draw():
 	var ink=preload('res://scripts/combat/attack_art.gd')
 	for e in game.enemies:
-		if not active(e) or e.get('core_stage','')!='windup':continue
+		if not active(e):continue
+		if e.get('core_stage','')=='pounce' and ink.Waves.enabled(game):
+			var dir:Vector2=e.pos.direction_to(e.core_target)
+			ink.Waves.corridor(game,e.pos-dir*65,e.pos+dir*20,e.radius,game.run_time,0,Color('#FF8556'))
+		if e.get('core_stage','')!='windup':continue
 		var duration:float={'grunt':.65,'runner':.9,'tank':1.3}[e.kind]
 		var age:float=duration-e.core_clock
 		var aim:Vector2=e.pos.direction_to(e.core_target)

@@ -18,6 +18,7 @@ p.add_argument('--password-file',type=Path,required=True)
 p.add_argument('--play-games-config',type=Path,help='Real Google Play Games project and leaderboard IDs')
 p.add_argument('--alias',default='rfworlds_upload')
 p.add_argument('--godot',default='godot')
+p.add_argument('--staging-dir',type=Path,help='Temporary export/ZIP ordering directory; finalized bundle is copied to builds/android')
 p.add_argument('--clean-build-cache',action='store_true',help='Remove generated Gradle output after validating the exported bundle, before ZIP ordering')
 args=p.parse_args()
 root=Path(__file__).resolve().parents[1]
@@ -26,8 +27,11 @@ password=args.password_file.read_text().strip()
 if not key.is_file() or not password:raise SystemExit('Upload key or password missing.')
 if key.is_relative_to(root) or args.password_file.resolve().is_relative_to(root):
     raise SystemExit('Keep private signing files outside the source project.')
-out=root/'builds/android/MayhemSurvivors-v0.40.0-beta16-store.aab'
+out=root/'builds/android/MayhemSurvivors-v0.40.1-beta17-store.aab'
+final_out=out
+if args.staging_dir:out=args.staging_dir.resolve()/out.name
 out.parent.mkdir(parents=True,exist_ok=True)
+final_out.parent.mkdir(parents=True,exist_ok=True)
 env=os.environ.copy()
 env.update(GODOT_ANDROID_KEYSTORE_RELEASE_PATH=str(key),
            GODOT_ANDROID_KEYSTORE_RELEASE_USER=args.alias,
@@ -72,7 +76,7 @@ command+=['--export-release','Google Play',str(out)]
 result=subprocess.run(command,env=env,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True)
 log=result.stdout.replace(password,'[REDACTED]')
 logs=root/'tests/results';logs.mkdir(exist_ok=True)
-(logs/'v0.40.0-beta16-store-build.log').write_text(log)
+(logs/'v0.40.1-beta17-store-build.log').write_text(log)
 print(log)
 if result.returncode or re.search(r'SCRIPT ERROR|\bERROR:',log) or not out.is_file():
     raise SystemExit(result.returncode or 1)
@@ -93,5 +97,6 @@ with zipfile.ZipFile(out) as source:
                     shutil.copyfileobj(src,dst)
     else:temporary=None
 if temporary:temporary.replace(out)
-print('Release bundle built:',out)
+if out!=final_out:shutil.copyfile(out,final_out)
+print('Release bundle built:',final_out)
 print('Verify signature and bundle contents before Play Console upload.')

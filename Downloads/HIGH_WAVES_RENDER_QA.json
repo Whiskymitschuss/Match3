@@ -1,0 +1,412 @@
+[
+  {
+    "hash": "c39ef86a5a7cdbd8d5aa74cf7e5c1dc4496381301cfe23728be293c67fee436b",
+    "label": "bruiser-cast",
+    "time": 0
+  },
+  {
+    "hash": "ab36d007f6986f873d4b281b03a7aec907350e87cd3a77df6fdbb4d54bd41445",
+    "label": "bruiser-motion",
+    "time": 0.233333333333333
+  },
+  {
+    "hash": "b7f4629233a5aceebf23415982377bd49cd0938ea92f89adf8a21964afe3b07c",
+    "label": "bruiser-impact",
+    "time": 0.666666666666667
+  },
+  {
+    "hash": "1fbf1d7251a20681c2b27444cc88b978eb058229e306890e174ef308685cd20f",
+    "label": "sparky-cast",
+    "time": 0
+  },
+  {
+    "hash": "5577b1ae1cd14786ebc02a1e67d853815f4d45eb96829175d24262550e1ad9ab",
+    "label": "sparky-motion",
+    "time": 0.233333333333333
+  },
+  {
+    "hash": "001f4fcf64cbe0c5c21215f34f45b78657afdde25022245107968ff7868b9b72",
+    "label": "sparky-impact",
+    "time": 0.666666666666667
+  },
+  {
+    "hash": "e8078e002be44bec58e464e15aa4d90166f9ea7567db9ed81a925deb67496226",
+    "label": "shade-cast",
+    "time": 0
+  },
+  {
+    "hash": "380a298d5361a1045c6a779a63d91db54f686aeceed8d811f786bef5ea20a63c",
+    "label": "shade-motion",
+    "time": 0.233333333333333
+  },
+  {
+    "hash": "70b037d01e9c31fd278600f7353177cbc0eb8fe31ee4c36ff82859a1d2525902",
+    "label": "shade-impact",
+    "time": 0.666666666666667
+  },
+  {
+    "hash": "3380d63127077fddce3a8ffaccdc9870227d00a648ae4a9a55cae0f0f3ef5868",
+    "label": "twinkle-cast",
+    "time": 0
+  },
+  {
+    "hash": "07822cacd0e4b03442cfb3d7c5f687d8fb24613de90f041c90984d1f90a60c47",
+    "label": "twinkle-motion",
+    "time": 0.233333333333333
+  },
+  {
+    "hash": "47b386050f58e34cfcb995299b20c04d95e4e6240a648af01e1e4e8ed93115d4",
+    "label": "twinkle-impact",
+    "time": 0.666666666666667
+  },
+  {
+    "hash": "5ed1286ac186e1e10ab92ddbe71d5026cd2a8b6523d6cee1b4953cdf29594262",
+    "label": "kicksy-cast",
+    "time": 0
+  },
+  {
+    "hash": "7b15c1456f57a3eb3d7c68d9a739813e560695e160064ed563a07420a4370c05",
+    "label": "kicksy-motion",
+    "time": 0.233333333333333
+  },
+  {
+    "hash": "1bad4139faf416cd4a7ede8ffb5de1ba87e6ae9e4a9d18d7d720a43c52187602",
+    "label": "kicksy-impact",
+    "time": 0.666666666666667
+  },
+  {
+    "hash": "56d9e40a49ad633bbb8fe0e29202cd87396465fdc4068568c583c91c2a61320e",
+    "label": "steelfist-cast",
+    "time": 0
+  },
+  {
+    "hash": "3e3af16fa82fc84e18b3c02a474c10cddb688149db4454afbd4e71e3f664426b",
+    "label": "steelfist-motion",
+    "time": 0.233333333333333
+  },
+  {
+    "hash": "f5964696407d773510e2d1ba4663e32d0a7d47f6571b47e7092df35eaf12b311",
+    "label": "steelfist-impact",
+    "time": 0.666666666666667
+  },
+  {
+    "hash": "8aee5b3c4f92f454ece44f1b4f5bde291de890daf74f37ee90da6ccfa77190d3",
+    "label": "cinder-cast",
+    "time": 0
+  },
+  {
+    "hash": "9dd47b1d2121d2f306cd3e31c08c1ae93f9c5d0b430a45318a3ff5b06b526083",
+    "label": "cinder-motion",
+    "time": 0.233333333333333
+  },
+  {
+    "hash": "01c2e733ccaa9e4f7ffade9aa4e8cf667e8f54a9d3625d483fd1e1393f5b48da",
+    "label": "cinder-impact",
+    "time": 0.666666666666667
+  },
+  {
+    "hash": "bb4cd622a92fba839d4e80cd6922833d501ea1be3698e40d6a2944af899a35e1",
+    "label": "frosty-cast",
+    "time": 0
+  },
+  {
+    "hash": "979371ae2fff911bfd58b921fe5745005b37bd71b72f89322cf267d1ba7c6495",
+    "label": "frosty-motion",
+    "time": 0.233333333333333
+  },
+  {
+    "hash": "e2331e0c72ebd7ae68122406ae01b25224a2e32af2c6c8a857eb8266023866d2",
+    "label": "frosty-impact",
+    "time": 0.666666666666667
+  },
+  {
+    "hash": "268be420c0497907b62fb728ddbeaa75a488eab3009f1ed1bcbdacbe88b5c348",
+    "label": "volt-cast",
+    "time": 0
+  },
+  {
+    "hash": "8eef8588d1f79bbe753d31e07ea54989b32cbe32b8c9944de04f4413b51493df",
+    "label": "volt-motion",
+    "time": 0.233333333333333
+  },
+  {
+    "hash": "a2e4a3ed60c093c5c29d742a03c06777666426e01fd94ef666e0da68e7943312",
+    "label": "volt-impact",
+    "time": 0.666666666666667
+  },
+  {
+    "hash": "726e437f6ac37d8130762fc1b417a1f3e3d2aabda552503925f32a8f08b6858c",
+    "label": "rook-cast",
+    "time": 0
+  },
+  {
+    "hash": "ff15e50ff3786d3818b49a456adfe5d08da58ee3e2534b8de1adedd8928f026c",
+    "label": "rook-motion",
+    "time": 0.233333333333333
+  },
+  {
+    "hash": "b42acb8100a27504582c6058a80bf9e49b299fbc4672969207cb5f8732e5d2a6",
+    "label": "rook-impact",
+    "time": 0.666666666666667
+  },
+  {
+    "hash": "da67ea31745ba683067e85b1c6a8f9ecc33618536528f4e5d03a79839b6a7313",
+    "label": "nyx-cast",
+    "time": 0
+  },
+  {
+    "hash": "c63aa214fa98388034c81356782a055c668a1ddf47a65c59ae160039c00dc6f8",
+    "label": "nyx-motion",
+    "time": 0.233333333333333
+  },
+  {
+    "hash": "da0f2be2d39c61ab0a9778340b13b90279014df80daed25703f62cfdfdedd6e0",
+    "label": "nyx-impact",
+    "time": 0.666666666666667
+  },
+  {
+    "hash": "510dee5ce56287c3f3f8c8669d6ac35011526bf71d59fb39ec0a5c5d46d272e6",
+    "label": "viper-cast",
+    "time": 0
+  },
+  {
+    "hash": "500f015fbd996c17da0c3a87d8d1a9852899c39a232cac893614f68fbd7c387f",
+    "label": "viper-motion",
+    "time": 0.233333333333333
+  },
+  {
+    "hash": "91c497008c13c76819ec71c6974ca795a3979106ef6234dc00fe098af3d90fcc",
+    "label": "viper-impact",
+    "time": 0.666666666666667
+  },
+  {
+    "hash": "471154cc7398a5cb36b2ea77969ee36f5ff2df7bb6814bd2efc59c0b2890d6fe",
+    "label": "echo-cast",
+    "time": 0
+  },
+  {
+    "hash": "a6aa1f5e14d1dbc6e2c281a18d59bfacef626fd713df8faffd3d366ea07f8f29",
+    "label": "echo-motion",
+    "time": 0.233333333333333
+  },
+  {
+    "hash": "e82c895a561864da6af069f1500f7988284273a0ebb3f89ddd9e41e4ce0796cf",
+    "label": "echo-impact",
+    "time": 0.666666666666667
+  },
+  {
+    "hash": "6763ebdfe86c33d925541a24b0ef3488199f6e1a2e09cc01cd9664ddeed64c0e",
+    "label": "nova-cast",
+    "time": 0
+  },
+  {
+    "hash": "813d12e12e8b2f32c2e6d3d5c78dcdcb6704bcb81f184bc4430b8a1fa011ac88",
+    "label": "nova-motion",
+    "time": 0.233333333333333
+  },
+  {
+    "hash": "1b89f95bbe18b60474f3698688f8379d2ab8e5a64b0f5c2f29f9b4c47ce0c40a",
+    "label": "nova-impact",
+    "time": 0.666666666666667
+  },
+  {
+    "hash": "19ab9a2067225f853d758854f1a20a3023fe4d80fd1c5320ce9501da21c8f7f9",
+    "label": "rivet-cast",
+    "time": 0
+  },
+  {
+    "hash": "99ead23f8315e33f64f8c5f12d2f432ac0138dae85c6d0e32488deccb94c8d35",
+    "label": "rivet-motion",
+    "time": 0.233333333333333
+  },
+  {
+    "hash": "00138f415894a3d175201945a15ce0ad4027f11938f756f618b7cc66bca52bcd",
+    "label": "rivet-impact",
+    "time": 0.666666666666667
+  },
+  {
+    "hash": "6127ae1fdac12987fd5320b92f5c1bda055288a58ead95f30ec8297e56bab016",
+    "label": "boss-scrapyard-0.2",
+    "time": 0.4
+  },
+  {
+    "hash": "fd93d9ba0ff0550978d1c263ca2f64901583e8ffbefef5db88363af6f8e921f7",
+    "label": "boss-scrapyard-0.7",
+    "time": 1.4
+  },
+  {
+    "hash": "47ee6b97e0cd4a7ee66b1941372af115c41756865e6c908f73e7b180ff69784a",
+    "label": "boss-scrapyard-1.1",
+    "time": 2.2
+  },
+  {
+    "hash": "7073b1ada78ee90b1fc2fdaf38ed3582b1ec6c4039fdf28742cd5b52d6babf43",
+    "label": "boss-reactor-0.2",
+    "time": 0.4
+  },
+  {
+    "hash": "2eb2b099ec9f7ab8e8c442d6381d8a88c94ca10fbaffaf25e95996fb44146ab4",
+    "label": "boss-reactor-0.7",
+    "time": 1.4
+  },
+  {
+    "hash": "7c8262e4e7bf020dda746eb7078381e736a6fefc9416ced717741633d78a8221",
+    "label": "boss-reactor-1.1",
+    "time": 2.2
+  },
+  {
+    "hash": "18786e315d8fc7bff239ab8559ea3217c1dc2544706da33bdfe391986a83a1e7",
+    "label": "boss-docks-0.2",
+    "time": 0.4
+  },
+  {
+    "hash": "182cb556a4c434887bb2180fc1801a4fa903483ad9f12dc712330ca042b439cd",
+    "label": "boss-docks-0.7",
+    "time": 1.4
+  },
+  {
+    "hash": "02c4556f0e55f317ad8fc0596790d8fefbc78812d7455e80d90ed946a5207430",
+    "label": "boss-docks-1.1",
+    "time": 2.2
+  },
+  {
+    "hash": "3c2851761fe0fd62becf94583a271bb70d554142af2f8578f10a15da7880e1b1",
+    "label": "boss-foundry-0.2",
+    "time": 0.4
+  },
+  {
+    "hash": "38d7adbc4b61c4b0394e80e6da2b3ba8e12c0b04083f3cd58cc3e9aa79eafbcb",
+    "label": "boss-foundry-0.7",
+    "time": 1.4
+  },
+  {
+    "hash": "8ac8d861e5692e6da3d32ff2963d54283e049afe6c991fb969f78d215336b2b0",
+    "label": "boss-foundry-1.1",
+    "time": 2.2
+  },
+  {
+    "hash": "a0365e3eeb98de52ad3e9e807e5f545a4b565c2b5c000ee100452b625db99ebb",
+    "label": "boss-gardens-0.2",
+    "time": 0.4
+  },
+  {
+    "hash": "5b46307fc4943f57178334c17221f02dd6e1f84faff927091e5f2a56d0e0c805",
+    "label": "boss-gardens-0.7",
+    "time": 1.4
+  },
+  {
+    "hash": "0278b6b48976d37aab7d0cce7e66845c4cac41aa89367e59e1656ae81a33c51b",
+    "label": "boss-gardens-1.1",
+    "time": 2.2
+  },
+  {
+    "hash": "99d9bb96e4a9d981d29c7d0f70b54ad0ff5fa65486623ccac6befc9cc097721f",
+    "label": "boss-frost-0.2",
+    "time": 0.4
+  },
+  {
+    "hash": "c60ff3244f242b07e4673e9c7983f44ec846df6be985ba7ace938148c5768bf6",
+    "label": "boss-frost-0.7",
+    "time": 1.4
+  },
+  {
+    "hash": "54e3adbc76334b94ebd73bc4d0efc8df597ce64e1df7d54bf85220ec29a0bc29",
+    "label": "boss-frost-1.1",
+    "time": 2.2
+  },
+  {
+    "hash": "9aec2e176057b59189bcf3353de5235566edfb31e7640c56ba3aa08010bfce49",
+    "label": "boss-storm-0.2",
+    "time": 0.4
+  },
+  {
+    "hash": "a65d1cb99b205f7e5de56da288280c22306b6579166129ac34d21c32ba5124e2",
+    "label": "boss-storm-0.7",
+    "time": 1.4
+  },
+  {
+    "hash": "1d60bb4f6fad7814f8fcb00af2a2fdbfb787d3d7cf2d1dfe6808839fbed384a9",
+    "label": "boss-storm-1.1",
+    "time": 2.2
+  },
+  {
+    "hash": "357729d6d01ebe9607e7e5b04df605d173c5df3fbe1b45be9adadebd4bf36591",
+    "label": "boss-crystal-0.2",
+    "time": 0.4
+  },
+  {
+    "hash": "585badf95d15a6c903cf7cfcc697bab7713dbd4d255a12d50531725e9f0d78b0",
+    "label": "boss-crystal-0.7",
+    "time": 1.4
+  },
+  {
+    "hash": "b3c00e09f905ddb9345f785ca953d0db666523969d91e618d85e14d645dd518d",
+    "label": "boss-crystal-1.1",
+    "time": 2.2
+  },
+  {
+    "hash": "420f5ea0d9e61d4a208fe9b6b5a9bee318bdd22360ab5259a3970e50994e79e6",
+    "label": "boss-carnival-0.2",
+    "time": 0.4
+  },
+  {
+    "hash": "f3ed3ff54bdc6b9e06360a9a436710925c24b36eba0bfe9a879c038973790993",
+    "label": "boss-carnival-0.7",
+    "time": 1.4
+  },
+  {
+    "hash": "f33d3420a8788f13a85964609dba111ebf1eb3ecf71c883f4c3af2adfca98210",
+    "label": "boss-carnival-1.1",
+    "time": 2.2
+  },
+  {
+    "hash": "843d0d70de408975ea74ba599ab3585aea3de2f8f58dea78609bea9a8c9d84e7",
+    "label": "boss-void-0.2",
+    "time": 0.4
+  },
+  {
+    "hash": "2379a0120c1d2b707641037b88730cd8f431bb0302b6fe6c6fc28171d6a07331",
+    "label": "boss-void-0.7",
+    "time": 1.4
+  },
+  {
+    "hash": "720e1c6225e43872587924551c6d6aed629616233df755fc836dde68a2416f33",
+    "label": "boss-void-1.1",
+    "time": 2.2
+  },
+  {
+    "hash": "33e33943cedc53d2de6224bad59fc6f81780b3b755f2f594d6ebcbc606885218",
+    "label": "warnings-LOW",
+    "time": 0
+  },
+  {
+    "hash": "0d3c8c4bc02930a50d0d128315aecf12d4cf358f36dc48afbe6198c3f7c4b8f3",
+    "label": "reduced-LOW",
+    "time": 0
+  },
+  {
+    "hash": "36416119e69fc7bea512062d30e7261203b31282f4293da9042dceb54770af36",
+    "label": "warnings-MEDIUM",
+    "time": 0
+  },
+  {
+    "hash": "dc7d40e2567cf702a1947159a0290b0a20dc2302d62a2fc08397cd58201700f8",
+    "label": "reduced-MEDIUM",
+    "time": 0
+  },
+  {
+    "hash": "6856abd77922b8fb3f4ce8a68e530fdc148e6dc9c09f2db099d6c534a095adab",
+    "label": "warnings-HIGH",
+    "time": 0
+  },
+  {
+    "hash": "43faa80b4edf2577c50cdd5889baf5ea1ddb5a1225531cd663d7dbb19fd787cf",
+    "label": "attacks-HIGH",
+    "time": 0.333333333333333
+  },
+  {
+    "hash": "e2ac2a2258895697587fb8f94e624166d4374dcb3e5f5c78be5b78cd75435b9a",
+    "label": "reduced-HIGH",
+    "time": 0.333333333333333
+  }
+]

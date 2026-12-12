@@ -62,6 +62,9 @@ func draw_floor():
 		if e.kind!='ravox':continue
 		if e.ravox_stage not in ['windup','dash']:continue
 		var a:Vector2=e.ravox_origin;var b:Vector2=e.ravox_target
+		var waves=preload('res://scripts/combat/high_attack_waves.gd')
+		if waves.enabled(game):
+			waves.corridor(game,a,b,e.radius+27,float(data.windup)-e.ravox_clock if e.ravox_stage=='windup' else game.run_time,float(data.windup) if e.ravox_stage=='windup' else 0,Color('#FF653B'));continue
 		var direction:Vector2=(b-a).normalized();var side=direction.orthogonal()*(e.radius+27)
 		var color=Color('#FF653B');var alpha=.18 if e.ravox_stage=='windup' else .10
 		game.draw_circle(a,e.radius+27,Color(color,alpha));game.draw_circle(b,e.radius+27,Color(color,alpha))

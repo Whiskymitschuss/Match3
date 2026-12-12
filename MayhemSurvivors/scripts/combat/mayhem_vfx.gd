@@ -169,6 +169,8 @@ func draw_floor():
 	for e in events:
 		if e.kind!='crack':continue
 		var alpha=minf(1,e.life*5)
+		if preload('res://scripts/combat/high_attack_waves.gd').enabled(game):
+			preload('res://scripts/combat/high_attack_waves.gd').radial(game,e.pos,e.radius,(1-e.life/e.full)*.34,0,Color(e.color,alpha));continue
 		for i in range(7):
 			var dir=Vector2.from_angle(i*TAU/7+e.phase)
 			var normal=dir.orthogonal()
@@ -200,6 +202,8 @@ func draw_front():
 		var color=Color(e.color,alpha)
 		match e.kind:
 			'impact_wave','power_burst':
+				if e.kind=='impact_wave' and preload('res://scripts/combat/high_attack_waves.gd').enabled(game):
+					preload('res://scripts/combat/high_attack_waves.gd').radial(game,e.pos,e.radius,t*.34,0,Color(e.color));continue
 				var r:float=e.radius*(.2+.8*(1-pow(1-t,3)))
 				game.draw_arc(e.pos,r,0,TAU,32,Color(e.color,alpha*.65),2+alpha*3,true)
 				if e.kind=='impact_wave' and not game.saved.settings.get('reduced_motion',false):
@@ -246,6 +250,8 @@ func draw_front():
 					game.draw_line(e.pos+dir*12,e.pos+dir*e.radius*(.6+.3*t),color,3*alpha+1,true)
 				game.draw_circle(e.pos,4*alpha,Color(1,1,.85,alpha))
 			'sweep','slash':
+				if e.kind=='slash' and preload('res://scripts/combat/high_attack_waves.gd').enabled(game):
+					preload('res://scripts/combat/high_attack_waves.gd').cleave(game,e.pos,e.radius,e.direction.angle(),t,Color(e.color));continue
 				var angle:float=e.direction.angle()
 				game.draw_arc(e.pos,e.radius*(.6+.4*t),angle-1.2+t,angle+.8+t,24,Color(e.color,alpha*.3),13,true)
 				game.draw_arc(e.pos,e.radius*(.6+.4*t),angle-1+t,angle+.6+t,24,color,4,true)

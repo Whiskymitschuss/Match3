@@ -1,0 +1,24 @@
+MAYHEM SURVIVORS / 0.40.1-beta17 / VersionCode 53
+Package: com.rfworlds.mayhemsurvivors
+AAB: MayhemSurvivors-v0.40.1-beta17-store.aab
+Bytes: 84300398
+SHA256: 113d9aa3e5ea421580308d244225eddcd20b56a388d276fc2f857d0c6e1e16bc
+Upload certificate SHA256: 2a1895fa8d27ed97530ce018f9ccaed3e7b28243625cf1efb4aceaf74d234f8c
+
+Bundletool validation / JAR signature: PASS
+ARM64 libraries / >=16 KB ELF LOAD alignment: PASS
+Offline manifest, no INTERNET permission: PASS
+Studio/test content absent from store bundle: PASS
+All four new wave flipbooks present in the exported bundle: PASS
+9 targeted test groups including historical simulation comparisons: PASS
+759 assertions in those groups, 0 failures.
+Native render smoke: 82 frames; 15 fighters, 10 boss arenas, 3 quality levels.
+Actual exported wave resources: 78 assertions PASS.
+Actual exported attack controls/state: 86 assertions PASS.
+Exported fresh-player smoke: Sparky, zero currencies, Studio disabled, HIGH waves load.
+Video decoding: 8 seconds, 240 frames, H.264 + AAC, 1280x720.
+Audio reconstructed from original cues at their actual simulation timestamps.
+
+Select Settings / Graphics / HIGH to see the new wave presentation.
+Physical Android performance test remains required.
+No Play Console upload or public publication performed.

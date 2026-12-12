@@ -1,0 +1,81 @@
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+PASS Soft alpha coverage rather than a hard primitive res://assets/vfx/waves/charge.png
+PASS Frame 0 inside charge.png
+PASS Frame 1 inside charge.png
+PASS Frame 2 inside charge.png
+PASS Frame 3 inside charge.png
+PASS Frame 4 inside charge.png
+PASS Frame 5 inside charge.png
+PASS Frame 6 inside charge.png
+PASS Frame 7 inside charge.png
+PASS Frame 8 inside charge.png
+PASS Frame 9 inside charge.png
+PASS Frame 10 inside charge.png
+PASS Frame 11 inside charge.png
+PASS Frame 12 inside charge.png
+PASS Frame 13 inside charge.png
+PASS Frame 14 inside charge.png
+PASS Frame 15 inside charge.png
+PASS Wave front changes over its flipbook charge.png
+PASS Soft alpha coverage rather than a hard primitive res://assets/vfx/waves/shock.png
+PASS Frame 0 inside shock.png
+PASS Frame 1 inside shock.png
+PASS Frame 2 inside shock.png
+PASS Frame 3 inside shock.png
+PASS Frame 4 inside shock.png
+PASS Frame 5 inside shock.png
+PASS Frame 6 inside shock.png
+PASS Frame 7 inside shock.png
+PASS Frame 8 inside shock.png
+PASS Frame 9 inside shock.png
+PASS Frame 10 inside shock.png
+PASS Frame 11 inside shock.png
+PASS Frame 12 inside shock.png
+PASS Frame 13 inside shock.png
+PASS Frame 14 inside shock.png
+PASS Frame 15 inside shock.png
+PASS Wave front changes over its flipbook shock.png
+PASS Soft alpha coverage rather than a hard primitive res://assets/vfx/waves/cleave.png
+PASS Frame 0 inside cleave.png
+PASS Frame 1 inside cleave.png
+PASS Frame 2 inside cleave.png
+PASS Frame 3 inside cleave.png
+PASS Frame 4 inside cleave.png
+PASS Frame 5 inside cleave.png
+PASS Frame 6 inside cleave.png
+PASS Frame 7 inside cleave.png
+PASS Frame 8 inside cleave.png
+PASS Frame 9 inside cleave.png
+PASS Frame 10 inside cleave.png
+PASS Frame 11 inside cleave.png
+PASS Frame 12 inside cleave.png
+PASS Frame 13 inside cleave.png
+PASS Frame 14 inside cleave.png
+PASS Frame 15 inside cleave.png
+PASS Wave front changes over its flipbook cleave.png
+PASS Soft alpha coverage rather than a hard primitive res://assets/vfx/waves/flow.png
+PASS Frame 0 inside flow.png
+PASS Frame 1 inside flow.png
+PASS Frame 2 inside flow.png
+PASS Frame 3 inside flow.png
+PASS Frame 4 inside flow.png
+PASS Frame 5 inside flow.png
+PASS Frame 6 inside flow.png
+PASS Frame 7 inside flow.png
+PASS Frame 8 inside flow.png
+PASS Frame 9 inside flow.png
+PASS Frame 10 inside flow.png
+PASS Frame 11 inside flow.png
+PASS Frame 12 inside flow.png
+PASS Frame 13 inside flow.png
+PASS Frame 14 inside flow.png
+PASS Frame 15 inside flow.png
+PASS Wave front changes over its flipbook flow.png
+PASS Four sheets fit a fixed 13 MiB RGBA budget
+PASS Wave presentation selected only for HIGH LOW
+PASS Wave presentation selected only for HIGH MEDIUM
+PASS Wave presentation selected only for HIGH HIGH
+PASS Reduced motion holds decorative travel
+PASS Animation follows the supplied simulation clock
+HIGH WAVES RESULT 78 passed, 0 failed

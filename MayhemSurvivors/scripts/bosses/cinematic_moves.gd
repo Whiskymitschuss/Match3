@@ -85,6 +85,9 @@ static func contains(h:Dictionary,at:Vector2) -> bool:
  if h.signature=='void_horizon':return absf(offset.length()-lerpf(460,145,t))<=28+27 and absf(wrapf(offset.angle()-h.angle,-PI,PI))>=.65
  return false
 static func beam(g:Node,a:Vector2,b:Vector2,width:float,c:Color,hot:bool):
+ var waves=preload('res://scripts/combat/high_attack_waves.gd')
+ if waves.enabled(g):
+  waves.corridor(g,a,b,width,g.run_time,0 if hot else g.run_time+1,c);return
  if a.distance_squared_to(b)<.01:
   g.draw_circle(a,width,Color(c,.2));g.draw_arc(a,width,0,TAU,16,c,2,true);return
  var side=a.direction_to(b).orthogonal()*width
@@ -98,13 +101,38 @@ static func beam(g:Node,a:Vector2,b:Vector2,width:float,c:Color,hot:bool):
   var at=a.lerp(b,progress)
   g.draw_line(at,at+a.direction_to(b)*minf(12,distance*(1-progress)),Color(1,1,1,.65 if hot else .3),2,true)
 static func marker(g:Node,at:Vector2,radius:float,c:Color,fill:float):
+ var waves=preload('res://scripts/combat/high_attack_waves.gd')
+ if waves.enabled(g):
+  waves.radial(g,at,radius,.65,1,c);return
  g.draw_circle(at,radius,Color(c,fill));g.draw_arc(at,radius,0,TAU,32,c,3,true)
 static func draw(g:Node,h:Dictionary):
  var warm=h.age<h.warm;var t=progress(h);var c:Color=Color('#FFD166') if warm else h.color
  var charge=clampf(h.age/h.warm,0,1);var quality=g.saved.settings.quality;var reduced=bool(g.saved.settings.get('reduced_motion',false))
  var clock:float=h.age if not reduced else 0.0
+ var high=preload('res://scripts/combat/high_attack_waves.gd')
+ if high.enabled(g):
+  c=h.color
+  if h.signature in ['dock_surge','void_horizon']:
+   var radius=(540.0 if warm else lerpf(140,540,t)) if h.signature=='dock_surge' else (460.0 if warm else lerpf(460,145,t))
+   var start=h.angle-1.05 if h.signature=='dock_surge' else h.angle+.65
+   var end=h.angle+1.05 if h.signature=='dock_surge' else h.angle+TAU-.65
+   high.ring(g,h.at,radius,28,start,end,c);return
+  if h.signature=='reactor_rotor':
+   if warm:
+    for i in range(3):high.ring(g,h.at,320,120,h.angle+i*TAU/3,h.angle+i*TAU/3+.95,Color(c,.35))
+   for s in segments(h,0 if warm else t):high.corridor(g,s.a,s.b,s.width,h.age,h.warm,c)
+   return
  match h.signature:
   'scrap_compactor':
+   var waves=preload('res://scripts/combat/high_attack_waves.gd')
+   if waves.enabled(g):
+    if warm:
+     for sign in [-1,1]:
+      var side:Vector2=h.aim.orthogonal()*sign
+      waves.corridor(g,h.at+side*287,h.at+side*73,160,h.age,h.warm,c)
+    else:
+     for s in segments(h,t):waves.corridor(g,s.a,s.b,s.width,h.age,0,h.color)
+    return
    if warm:
     for sign in [-1,1]:
      var side:Vector2=h.aim.orthogonal()*sign
@@ -163,7 +191,8 @@ static func draw(g:Node,h:Dictionary):
     else:
      var scale=1.0+(.2*sin(clock*13+circle.index) if not reduced else 0.0)
      g.draw_circle(circle.at,25*scale,Color('#273247'));g.draw_arc(circle.at+Vector2(0,-24),16,PI,TAU,12,c,4,true)
-     if live:
+     if live and high.enabled(g):high.radial(g,circle.at,circle.radius,maxf(0,elapsed),0,c)
+     if live and not high.enabled(g):
       for ray in range(8):
        var dir=Vector2.from_angle(ray*TAU/8)
        g.draw_line(circle.at+dir*25,circle.at+dir*(50+elapsed*60),c,5,true)
@@ -173,6 +202,7 @@ static func draw(g:Node,h:Dictionary):
      for i in range(4):beam(g,path[i],path[i+1],18,Color(c,.6),false)
    for s in segments(h,charge*.18 if warm else t):
     if warm:beam(g,s.a,s.b,s.width,c,false)
+    elif high.enabled(g):high.corridor(g,s.a,s.b,s.width,h.age,0,Color('#8AD748'))
     else:
      g.draw_line(s.a,s.b,Color('#193B2D'),34,true);g.draw_line(s.a,s.b,Color('#8AD748'),24,true);g.draw_line(s.a,s.b,Color('#D6F68C'),5,true)
     for sign in [-1,1]:
@@ -189,19 +219,21 @@ static func draw(g:Node,h:Dictionary):
     var center:Vector2=(s.a+s.b)*.5;var dir:Vector2=h.aim;var side=dir.orthogonal()
     var points=PackedVector2Array([center+dir*35,center+side*20,center-dir*35,center-side*20])
     g.draw_colored_polygon(points,Color('#315371') if warm else c);g.draw_polyline(points+PackedVector2Array([points[0]]),c,3,true)
-    if not warm:g.draw_line(center-dir*70,center-dir*25,Color(c,.6),7,true)
+    if not warm and high.enabled(g):high.corridor(g,center-dir*85,center,20,h.age,0,c)
+    elif not warm:g.draw_line(center-dir*70,center-dir*25,Color(c,.6),7,true)
   'storm_circuit':
    for i in range(3):beam(g,h.points[i],h.points[i+1],24,Color(c,.45),false)
    for s in segments(h,0 if warm else t):
     beam(g,s.a,s.b,s.width,c,not warm)
-    if not warm:
+    if not warm and not high.enabled(g):
      var points=PackedVector2Array()
      for i in range(9):points.append(s.a.lerp(s.b,i/8.0)+s.a.direction_to(s.b).orthogonal()*sin(i*2.3+clock*35)*8)
      g.draw_polyline(points,Color.WHITE,4,true)
    for point in h.points:marker(g,point,28,c,.12)
   'crystal_orbit':
    for i in range(3):
-    g.draw_line(h.points[i],h.points[(i+1)%3],Color(c,.5),3,true)
+    if high.enabled(g):high.corridor(g,h.points[i],h.points[(i+1)%3],12,h.age,h.warm,c)
+    else:g.draw_line(h.points[i],h.points[(i+1)%3],Color(c,.5),3,true)
     var point:Vector2=h.points[i]
     g.draw_colored_polygon(PackedVector2Array([point+Vector2(0,-25),point+Vector2(16,0),point+Vector2(0,25),point+Vector2(-16,0)]),c)
    for circle in circles(h,0 if warm else t):

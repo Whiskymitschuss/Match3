@@ -1,0 +1,30 @@
+MAYHEM SURVIVORS – 0.40.1 Beta 17 / Versionscode 53
+
+GEGNERANGRIFFE AUF HIGH
+Grafikqualität im Spiel auf HIGH stellen.
+
+Die Angriffsdarstellung nutzt auf HIGH farbige, weich auslaufende Wellenflächen.
+- Nahkampf: aufbauende orange Schlagwelle mit wandernder Front.
+- Tank: violette Druckfläche und ausbreitender Einschlag; keine gezackten Bodenstrahlen.
+- Anstürme/Ravox: fließende Energiespur statt Korridorlinien und Pfeilen.
+- Projektilbahnen: farbiger Energiefluss statt gestrichelter Hilfslinien.
+- Bossflächen und Magnetbacken: Wellenfelder statt gelber Rahmen.
+- Ringschläge: breite Farbfront mit freier Fluchtöffnung.
+- Eis, Gift, Feuer und weitere Bosse verwenden ihre vorhandenen Elementfarben.
+
+Die Effekte sind aus vier animierten Masken aufgebaut (16 Frames je Maske),
+mit weichen Transparenzverläufen statt harter geometrischer Konturen.
+Schaden, Gegnerwerte, Reichweiten, Speicherformat und Freischaltungen bleiben gleich.
+LOW und MEDIUM behalten die bisherige Darstellung; reduzierte Bewegung wird berücksichtigt.
+
+PRÜFUNG
+Kampflogik, Bosszustände, Speicherstände und historische Simulationsvergleiche geprüft.
+Native Renderprüfung umfasst 15 Kämpfer, zehn Bossarenen und die Grafikstufen.
+Gameplay-Video: kontrollierte achtsekündige Linux-Testszene mit echter Spielsimulation;
+Original-Sounds zu den tatsächlichen Auslösezeitpunkten nachträglich gemischt.
+Kein Android-Leistungstest; dieser steht auf einem echten Handy noch aus.
+
+INSTALLATION
+AAB in der Google Play Console als neuen Testrelease hochladen.
+App nicht deinstallieren, damit lokale Spielstände erhalten bleiben.
+Nach dem Update: Einstellungen → Grafik → HIGH.

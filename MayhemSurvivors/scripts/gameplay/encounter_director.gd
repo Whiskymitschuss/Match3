@@ -205,6 +205,11 @@ func draw_floor():
 		else:draw_ring(h.origin,h.radius,h.width,h.angle,h.gap,color,.34 if active else .13)
 func draw_ring(origin:Vector2,radius:float,width:float,angle:float,gap:float,color:Color,alpha:float):
 	var start=angle+gap*.5;var end=angle+TAU-gap*.5
+	var waves=preload('res://scripts/combat/high_attack_waves.gd')
+	if waves.enabled(game):
+		waves.ring(game,origin,radius,width,start,end,color)
+		for side in [-1,1]:waves.radial(game,origin+Vector2.from_angle(angle+gap*.5*side)*radius,13,0,1,Color('#41F4DE'))
+		return
 	game.draw_arc(origin,radius,start,end,64,Color(color,alpha),width*2,true)
 	game.draw_arc(origin,radius-width,start,end,64,color,3,true);game.draw_arc(origin,radius+width,start,end,64,color,3,true)
 	for side in [-1,1]:
