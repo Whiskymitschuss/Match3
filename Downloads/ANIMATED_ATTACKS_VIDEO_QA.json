@@ -1,0 +1,10 @@
+{
+  "frames": 240,
+  "physics_steps": 480,
+  "duration_seconds": 8,
+  "capture": "Controlled native Linux OpenGL encounter, actual physics at 60 Hz. Not Android footage.",
+  "audio": "Original game cues mixed at actual requested event times; Dummy capture audio driver.",
+  "ability_requests": 1,
+  "kills": 6,
+  "hp": 90.0
+}

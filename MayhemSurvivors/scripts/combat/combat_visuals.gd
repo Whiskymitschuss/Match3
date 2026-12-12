@@ -227,8 +227,8 @@ func draw_weapons(behind: bool = false):
 				var spec=Specs.definition(w)
 				if spec.is_empty():continue
 				var at=Vector2(54,-33) if pose.id=='hammer' else Vector2(3,-25)
-				game.draw_texture_rect(Specs.icon(w.spec),Rect2(at,Vector2(28,28)),false)
-				game.draw_line(at+Vector2(2,29),at+Vector2(29,29),Color(spec.color),4,true)
+				game.draw_line(at+Vector2(3,14),at+Vector2(17,14),Color(Color(spec.color),.35),7,true)
+				game.draw_line(at+Vector2(3,14),at+Vector2(17,14),Color(spec.color),2,true)
 			if pose.id not in ['hammer','mop','bomb'] and pose.pulse>0 and not sparky_blaster(pose.id):
 				var color=Art.color_for(game.selected)
 				var kick=pose.pulse/.115
@@ -253,7 +253,7 @@ func draw_weapons(behind: bool = false):
 		var blade_size:float=orbit_pose.size
 		game.draw_texture_rect_region(Art.weapon_texture('orbit'),Rect2(Vector2.ONE*(-blade_size/2),Vector2.ONE*blade_size),Art.weapon('orbit'),game.GearArt.weapon_tint(game.run_loadout))
 		preload('res://scripts/ui/weapon_skins.gd').livery(game,Rect2(Vector2.ONE*(-blade_size/2),Vector2.ONE*blade_size),game.run_loadout,game.animation_clock)
-		if not Specs.definition(w).is_empty():game.draw_texture_rect(Specs.icon(w.spec),Rect2(-11,-11,22,22),false)
+		if not Specs.definition(w).is_empty():game.draw_line(Vector2(-6,0),Vector2(6,0),Color(Specs.definition(w).color),3,true)
 		game.draw_set_transform(Vector2.ZERO)
 
 func draw_shots():
@@ -268,10 +268,12 @@ func draw_shots():
 		var color=Color('#FF592E') if s.hostile else preload('res://scripts/ui/weapon_skins.gd').color(game.run_loadout,Art.color_for(skin))
 		var direction: Vector2=s.vel.normalized()
 		if s.hostile and s.get('enemy_kind','')=='spitter':
-			game.draw_line(draw_pos-direction*28,draw_pos,Color(1,.3,.15,.45),8,true)
-			game.draw_circle(draw_pos,12,Color('#14213D'))
-			game.draw_circle(draw_pos,9,Color('#FF7040'))
-			game.draw_circle(draw_pos+Vector2(-2,-3),4,Color('#FFD166'))
+			var side=direction.orthogonal()
+			var wave=sin(preload('res://scripts/combat/attack_art.gd').phase(game,game.run_time)*18+index)*2
+			game.draw_line(draw_pos-direction*28+side*wave,draw_pos,Color('#C5EF58',.25),9,true)
+			game.draw_circle(draw_pos,10,Color('#163B31'))
+			game.draw_circle(draw_pos,7,Color('#B1E85C'))
+			game.draw_circle(draw_pos-direction*2-side*2,3,Color('#F4FFD0'))
 			continue
 		if not s.hostile and Specs.all().has(s.get('spec','')):
 			var accent=Color(Specs.all()[s.spec].color)

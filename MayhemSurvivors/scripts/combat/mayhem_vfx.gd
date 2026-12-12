@@ -143,7 +143,7 @@ func explosion(pos:Vector2,radius:float,color:Color):
 	stain(pos,Color('#252B3E'),radius*.8,false)
 func ability(kind:String,pos:Vector2):
 	var d=game.hero_ability.definition()
-	event('power_burst',pos,Color(d.color),125,Vector2.RIGHT,.55)
+	event('power_burst',pos,Color(d.color),48,Vector2.RIGHT,.22)
 	event('hero_signature',pos,Color(d.color),135,Vector2.RIGHT,.65)
 	events.back().hero=game.characters[game.selected].id
 	burst(pos,Color(d.color),limits().burst*2,'wisp',210)
@@ -202,7 +202,7 @@ func draw_front():
 			'impact_wave','power_burst':
 				var r:float=e.radius*(.2+.8*(1-pow(1-t,3)))
 				game.draw_arc(e.pos,r,0,TAU,32,Color(e.color,alpha*.65),2+alpha*3,true)
-				if e.kind=='power_burst' and not game.saved.settings.get('reduced_motion',false):
+				if e.kind=='impact_wave' and not game.saved.settings.get('reduced_motion',false):
 					var rays=8 if game.saved.settings.quality=='LOW' else 12
 					for i in range(rays):
 						var dir=Vector2.from_angle(i*TAU/rays+e.phase)

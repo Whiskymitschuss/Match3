@@ -75,8 +75,11 @@ static func draw(g:Node,e:Dictionary,front:bool,decorative:bool=false):
   'scrapyard':
    for side in [-1,1]:
     var at=center+Vector2(side*(radius+30-p*18),-10)
-    var points=PackedVector2Array([at+Vector2(-12,-34),at+Vector2(12,-34),at+Vector2(18,34),at+Vector2(-18,34)])
-    g.draw_colored_polygon(points,Color('#486479'));g.draw_polyline(points+PackedVector2Array([points[0]]),c,3,true)
+    # Curved magnetic jaws replace the floating rectangular plates.
+    var points=PackedVector2Array([at+Vector2(-side*8,-30),at+Vector2(side*8,-19),at+Vector2(side*14,0),at+Vector2(side*8,23),at+Vector2(-side*9,32)])
+    g.draw_polyline(points,Color('#182E3E'),12,true)
+    g.draw_polyline(points,Color('#7894A4'),7,true)
+    g.draw_polyline(points,c,2,true)
   'reactor':
    g.draw_arc(center,radius+30,time,time+TAU*.8,40,c,4,true)
    g.draw_arc(center,radius+45,-time,-time+TAU*.7,40,Color(c,.45),3,true)

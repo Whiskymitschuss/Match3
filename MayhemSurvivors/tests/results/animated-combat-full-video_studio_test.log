@@ -1,0 +1,44 @@
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+PASS Ordinary build keeps video feature disabled
+PASS No unlocks or director entry outside feature build
+PASS Video studio is the primary menu entry without overlap
+PASS All 15 heroes and 10 arenas available
+PASS Every collection item,skin,spell and budget unlocked
+PASS Mastery style bruiser
+PASS Mastery style sparky
+PASS Mastery style shade
+PASS Mastery style twinkle
+PASS Mastery style kicksy
+PASS Mastery style steelfist
+PASS Mastery style cinder
+PASS Mastery style frosty
+PASS Mastery style volt
+PASS Mastery style rook
+PASS Mastery style nyx
+PASS Mastery style viper
+PASS Mastery style echo
+PASS Mastery style nova
+PASS Mastery style rivet
+PASS Scrollable director setup actually constructed
+PASS Independent weapon slot callback
+PASS Independent outfit callback
+PASS Start directly into selected boss wave
+PASS Configured health,level,power,rate and slots applied
+PASS Weapon evolution installed without shop
+PASS Real wave boss starts at chosen health/phase
+PASS Video runs never create campaign resume snapshots
+PASS Invulnerability prevents real incoming damage
+PASS Frozen timer,no automatic spawns,no XP modal
+PASS Twelve real enemies spawned on demand
+PASS Manual spawn cap remains 100
+PASS Four coin tiers and XP available for footage
+PASS Clean video view and slow motion active
+PASS Three fingers restore paused director from clean view
+PASS Continue applies settings and restores clean recording
+PASS Android pause path restores visible UI and ordinary clock
+PASS Regie remains reachable from pause
+PASS Arbitrary later wave uses real endless rules
+PASS Scene can restart with another hero and matching rig
+PASS Leaving studio resets clock,HUD and active cheats
+VIDEO STUDIO RESULT 41 passed, 0 failed

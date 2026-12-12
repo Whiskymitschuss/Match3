@@ -123,16 +123,21 @@ func update(dt:float):
 func draw():
 	for h in hazards:
 		if h.shape=='cinematic':Cinematic.draw(game,h);continue
+		var ink=preload('res://scripts/combat/attack_art.gd')
 		var color=Color('#FF6370') if h.age>=h.warm else Color('#FFD166')
-		if h.shape=='lane':game.draw_rect(h.rect,Color(color,.18));game.draw_rect(h.rect,color,false,3,true)
-		elif h.shape=='circle':game.draw_circle(h.at,h.radius,Color(color,.14));game.draw_arc(h.at,h.radius,0,TAU,48,color,3,true)
+		if h.shape=='lane':ink.lane(game,h.rect,h.age,h.warm)
+		elif h.shape=='circle':ink.disc(game,h.at,h.radius,h.age,h.warm,Color(h.color))
 		else:game.encounters.draw_ring(h.at,h.radius,18,h.angle,1.8,color,.23)
 		BossRig.ground(game,h)
 	for e in game.enemies:
 		if not data.has(e.kind) or e.get('u_stage','')!='windup':continue
-		game.draw_arc(e.pos,e.radius+12,0,TAU,24,Color('#FFD166'),3,true)
-		if data[e.kind].role=='dash':
-			var side:Vector2=e.u_origin.direction_to(e.u_target).orthogonal()*(e.radius+27)
-			game.draw_colored_polygon(PackedVector2Array([e.u_origin+side,e.u_target+side,e.u_target-side,e.u_origin-side]),Color(1,.7,.2,.16));game.draw_line(e.u_origin+side,e.u_target+side,Color('#FFD166'),3,true);game.draw_line(e.u_origin-side,e.u_target-side,Color('#FFD166'),3,true)
-		elif data[e.kind].role in ['blink','mortar']:game.draw_arc(e.u_target,85,0,TAU,40,Color('#FFD166'),3,true)
-		elif data[e.kind].role=='frost':game.draw_arc(e.u_origin,170,0,TAU,40,Color('#89EDFF'),3,true)
+		var ink=preload('res://scripts/combat/attack_art.gd')
+		var age:float=1.3-e.u_clock
+		var role:String=data[e.kind].role
+		if role=='dash':ink.corridor(game,e.u_origin,e.u_target,e.radius+27,age,1.3)
+		elif role in ['blink','mortar']:ink.disc(game,e.u_target,82 if role=='blink' else 100,age,1.3,Color('#C19AF5') if role=='blink' else Color('#FFAE64'))
+		elif role=='frost':ink.disc(game,e.u_origin,170,age,1.3,Color('#89EDFF'))
+		else:
+			# Channeling roles have a local cast indicator, not a fake damaging circle.
+			var c=Color('#82E7B0') if role=='medic' else Color('#FFAE64')
+			game.draw_arc(e.pos,e.radius+10,-PI*.5,-PI*.5+TAU*ink.progress(age,1.3),32,c,3,true)

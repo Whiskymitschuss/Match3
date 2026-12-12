@@ -1,0 +1,22 @@
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+PASS Real boot selects Sparky
+PASS Starting hero change grants no progression or currency
+PASS Both free starters and exact starter blueprints
+PASS Free Sparky excluded from paid draws
+PASS Actual legacy fixture written
+PASS Migration adds starter without downgrading old gear
+PASS Migration preserves wallet, statistics and deliberate hero choice
+PASS Old pending Sparky reward can still be claimed once
+PASS Actual first combat uses unchanged Sparky stats and blaster
+PASS Sparky automatic ranged attack really defeats first enemy
+PASS Player vitals are a compact single line
+PASS Boss name no longer contains the long status paragraph
+PASS HUD reflows without boss label overlap (1280, 720)
+PASS HUD reflows without boss label overlap (2400, 1080)
+PASS HUD reflows without boss label overlap (1440, 1080)
+PASS New boss presentation preserves paused attack timing
+PASS Decorative HUD leaves touch input available
+PASS Real tutorial uses the same Sparky starter
+PASS Leaving training returns to Sparky without fake run results
+STARTER HUD RESULT 19 passed, 0 failed

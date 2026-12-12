@@ -1,0 +1,89 @@
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+PASS Bounded draw tessellation LOW
+PASS Reduced motion suppresses decorative travel LOWfalse
+PASS Timing remains legible across accessibility/quality LOWfalse
+PASS Reduced motion suppresses decorative travel LOWtrue
+PASS Timing remains legible across accessibility/quality LOWtrue
+PASS Bounded draw tessellation MEDIUM
+PASS Reduced motion suppresses decorative travel MEDIUMfalse
+PASS Timing remains legible across accessibility/quality MEDIUMfalse
+PASS Reduced motion suppresses decorative travel MEDIUMtrue
+PASS Timing remains legible across accessibility/quality MEDIUMtrue
+PASS Bounded draw tessellation HIGH
+PASS Reduced motion suppresses decorative travel HIGHfalse
+PASS Timing remains legible across accessibility/quality HIGHfalse
+PASS Reduced motion suppresses decorative travel HIGHtrue
+PASS Timing remains legible across accessibility/quality HIGHtrue
+PASS Presentation helpers consume no RNG or Nodes
+PASS Existing full touch target preserved 0
+PASS No rectangular ability frame in any interaction state 0
+PASS Circular control still activates actual power 0
+PASS Pause freezes effect clock and cooldown 0
+PASS Existing full touch target preserved 1
+PASS No rectangular ability frame in any interaction state 1
+PASS Circular control still activates actual power 1
+PASS Pause freezes effect clock and cooldown 1
+PASS Existing full touch target preserved 2
+PASS No rectangular ability frame in any interaction state 2
+PASS Circular control still activates actual power 2
+PASS Pause freezes effect clock and cooldown 2
+PASS Existing full touch target preserved 3
+PASS No rectangular ability frame in any interaction state 3
+PASS Circular control still activates actual power 3
+PASS Pause freezes effect clock and cooldown 3
+PASS Existing full touch target preserved 4
+PASS No rectangular ability frame in any interaction state 4
+PASS Circular control still activates actual power 4
+PASS Pause freezes effect clock and cooldown 4
+PASS Existing full touch target preserved 5
+PASS No rectangular ability frame in any interaction state 5
+PASS Circular control still activates actual power 5
+PASS Pause freezes effect clock and cooldown 5
+PASS Existing full touch target preserved 6
+PASS No rectangular ability frame in any interaction state 6
+PASS Circular control still activates actual power 6
+PASS Pause freezes effect clock and cooldown 6
+PASS Existing full touch target preserved 7
+PASS No rectangular ability frame in any interaction state 7
+PASS Circular control still activates actual power 7
+PASS Pause freezes effect clock and cooldown 7
+PASS Existing full touch target preserved 8
+PASS No rectangular ability frame in any interaction state 8
+PASS Circular control still activates actual power 8
+PASS Pause freezes effect clock and cooldown 8
+PASS Existing full touch target preserved 9
+PASS No rectangular ability frame in any interaction state 9
+PASS Circular control still activates actual power 9
+PASS Pause freezes effect clock and cooldown 9
+PASS Existing full touch target preserved 10
+PASS No rectangular ability frame in any interaction state 10
+PASS Circular control still activates actual power 10
+PASS Pause freezes effect clock and cooldown 10
+PASS Existing full touch target preserved 11
+PASS No rectangular ability frame in any interaction state 11
+PASS Circular control still activates actual power 11
+PASS Pause freezes effect clock and cooldown 11
+PASS Existing full touch target preserved 12
+PASS No rectangular ability frame in any interaction state 12
+PASS Circular control still activates actual power 12
+PASS Pause freezes effect clock and cooldown 12
+PASS Existing full touch target preserved 13
+PASS No rectangular ability frame in any interaction state 13
+PASS Circular control still activates actual power 13
+PASS Pause freezes effect clock and cooldown 13
+PASS Existing full touch target preserved 14
+PASS No rectangular ability frame in any interaction state 14
+PASS Circular control still activates actual power 14
+PASS Pause freezes effect clock and cooldown 14
+PASS Original sprite anticipates with continuous charge grunt
+PASS Pose query does not mutate enemy grunt
+PASS Reduced motion keeps original sprite steady grunt
+PASS Original sprite anticipates with continuous charge runner
+PASS Pose query does not mutate enemy runner
+PASS Reduced motion keeps original sprite steady runner
+PASS Original sprite anticipates with continuous charge tank
+PASS Pose query does not mutate enemy tank
+PASS Reduced motion keeps original sprite steady tank
+PASS Circle collision remains radius plus player radius
+ANIMATED ATTACKS RESULT 86 passed, 0 failed

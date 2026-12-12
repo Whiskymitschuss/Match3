@@ -1,0 +1,23 @@
+MAYHEM SURVIVORS / 0.40.0-beta16 / VersionCode 52
+Package: com.rfworlds.mayhemsurvivors
+AAB: MayhemSurvivors-v0.40.0-beta16-store.aab
+Bytes: 83885566
+SHA256: bc03b41ecd53ea31c152915f9a3e385bde25280899e3a75b619197f7cc244d10
+Upload certificate SHA256: 2a1895fa8d27ed97530ce018f9ccaed3e7b28243625cf1efb4aceaf74d234f8c
+
+Bundletool validation: PASS
+JAR signature verification: PASS
+ARM64 libraries / >=16 KB ELF LOAD alignment: PASS
+Offline manifest, no INTERNET permission: PASS
+Studio/test content absent from store bundle: PASS
+63 source suites including two historical simulation traces: PASS
+11065 assertions in those suites, 0 failures.
+Native touch route: 98 assertions PASS.
+Native render smoke: 81 frames; 15 fighters, 10 boss arenas, 3 quality levels.
+Actual exported resources: 86 assertions PASS.
+Exported fresh-player smoke: Sparky, zero currencies, Studio disabled, circular ability activates.
+Video decoding: 8 seconds, 240 frames, H.264 + AAC, 1280x720.
+Audio in the video is reconstructed from original cues at their actual simulation timestamps.
+
+Physical Android gameplay/performance test remains required.
+No Play Console upload or public publication performed.

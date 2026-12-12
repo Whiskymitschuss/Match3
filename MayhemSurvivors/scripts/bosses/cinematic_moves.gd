@@ -90,7 +90,13 @@ static func beam(g:Node,a:Vector2,b:Vector2,width:float,c:Color,hot:bool):
  var side=a.direction_to(b).orthogonal()*width
  g.draw_colored_polygon(PackedVector2Array([a+side,b+side,b-side,a-side]),Color(c,.13 if not hot else .26))
  g.draw_line(a+side,b+side,c,2,true);g.draw_line(a-side,b-side,c,2,true)
- if hot:g.draw_line(a,b,Color.WHITE,4,true)
+ if hot:g.draw_line(a,b,Color(c,.7),4,true)
+ var distance=a.distance_to(b)
+ var clock=preload('res://scripts/combat/attack_art.gd').phase(g,g.run_time)
+ for i in range(3):
+  var progress=fmod(clock*.8+i/3.0,1.0)
+  var at=a.lerp(b,progress)
+  g.draw_line(at,at+a.direction_to(b)*minf(12,distance*(1-progress)),Color(1,1,1,.65 if hot else .3),2,true)
 static func marker(g:Node,at:Vector2,radius:float,c:Color,fill:float):
  g.draw_circle(at,radius,Color(c,fill));g.draw_arc(at,radius,0,TAU,32,c,3,true)
 static func draw(g:Node,h:Dictionary):
@@ -103,13 +109,20 @@ static func draw(g:Node,h:Dictionary):
     for sign in [-1,1]:
      var side:Vector2=h.aim.orthogonal()*sign
      var points=PackedVector2Array([h.at+side*73-h.aim*160,h.at+side*287-h.aim*160,h.at+side*287+h.aim*160,h.at+side*73+h.aim*160])
-     g.draw_colored_polygon(points,Color(c,.10));g.draw_polyline(points+PackedVector2Array([points[0]]),c,2,true)
+     # Show the swept envelope quietly; inward particles explain the clamp motion.
+     g.draw_colored_polygon(points,Color(c,.045));g.draw_polyline(points+PackedVector2Array([points[0]]),Color(c,.35),1.5,true)
+     for i in range(5):
+      var distance=lerpf(275,85,fmod(clock*.55+i*.2,1.0))
+      var particle:Vector2=h.at+side*distance+h.aim*(i-2)*52
+      g.draw_line(particle+side*12,particle,Color(c,.65),3,true)
    for s in segments(h,0 if warm else t):
     beam(g,s.a,s.b,s.width,c,not warm)
     for i in range(5):
      var at:Vector2=s.a.lerp(s.b,(i+.5)/5.0);var inward=at.direction_to(h.at)
      g.draw_colored_polygon(PackedVector2Array([at-inward*10,at+inward*24+inward.orthogonal()*12,at+inward*24-inward.orthogonal()*12]),Color('#607F92') if warm else c)
-   g.draw_line(h.at-h.aim*135,h.at+h.aim*135,Color('#2ED573'),4,true)
+   for sign in [-1,1]:
+    var gate:Vector2=h.at+h.aim*sign*125
+    g.draw_polyline(PackedVector2Array([gate-h.aim*sign*14-h.aim.orthogonal()*12,gate,gate-h.aim*sign*14+h.aim.orthogonal()*12]),Color('#58E9BD'),3,true)
   'reactor_rotor':
    if warm:
     for i in range(3):

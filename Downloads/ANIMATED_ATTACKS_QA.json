@@ -1,0 +1,29 @@
+{
+  "test_suites_including_traces": 63,
+  "passed_assertions": 11065,
+  "failed_assertions": 0,
+  "world_regression_checkpoints": 33,
+  "effects_regression_checkpoints": 87,
+  "native_render_frames": 81,
+  "fighters_rendered": 15,
+  "boss_arenas_rendered": 10,
+  "quality_modes": [
+    "LOW",
+    "MEDIUM",
+    "HIGH"
+  ],
+  "native_renderer": "Linux OpenGL llvmpipe; no physical Android test",
+  "bundle": {
+    "version": "0.40.0-beta16",
+    "version_code": 52,
+    "bytes": 83885566,
+    "sha256": "bc03b41ecd53ea31c152915f9a3e385bde25280899e3a75b619197f7cc244d10",
+    "certificate_sha256": "2a1895fa8d27ed97530ce018f9ccaed3e7b28243625cf1efb4aceaf74d234f8c",
+    "arm64_16kb_alignment": true,
+    "internet_permission": false,
+    "studio_enabled": false
+  },
+  "native_touch_assertions_passed": 98,
+  "exported_resource_assertions_passed": 86,
+  "exported_fresh_player_smoke_passed": true
+}

@@ -199,10 +199,9 @@ func draw_floor():
 	if not enabled:return
 	for h in hazards:
 		var active=h.age>=h.warm;var color=Color('#FF4757') if active else Color('#FFD166')
-		if h.shape=='lane':
-			game.draw_rect(h.rect,Color(color,.28 if active else .10));game.draw_rect(h.rect,color,false,3,true)
-		elif h.shape=='circle':
-			game.draw_circle(h.origin,h.radius,Color(color,.30 if active else .1));game.draw_arc(h.origin,h.radius,0,TAU,48,color,3,true)
+		var ink=preload('res://scripts/combat/attack_art.gd')
+		if h.shape=='lane':ink.lane(game,h.rect,h.age,h.warm)
+		elif h.shape=='circle':ink.disc(game,h.origin,h.radius,h.age,h.warm)
 		else:draw_ring(h.origin,h.radius,h.width,h.angle,h.gap,color,.34 if active else .13)
 func draw_ring(origin:Vector2,radius:float,width:float,angle:float,gap:float,color:Color,alpha:float):
 	var start=angle+gap*.5;var end=angle+TAU-gap*.5
@@ -211,6 +210,11 @@ func draw_ring(origin:Vector2,radius:float,width:float,angle:float,gap:float,col
 	for side in [-1,1]:
 		var edge=origin+Vector2.from_angle(angle+gap*.5*side)*radius
 		game.draw_circle(edge,9,Color('#41F4DE'))
+	# Traveling sparks are clipped to the dangerous arc, never across its safe opening.
+	var motion=preload('res://scripts/combat/attack_art.gd').phase(game,game.run_time)
+	for i in range(8):
+		var a=start+fmod(i*(end-start)/8+motion*.35,end-start)
+		game.draw_arc(origin,radius,a,minf(end,a+.07),5,Color(color,.8),4,true)
 	var center=origin+Vector2.from_angle(angle)*radius
 	game.draw_arc(center,18,0,TAU,24,Color('#41F4DE'),3,true)
 func draw_elite(e:Dictionary):
@@ -228,11 +232,7 @@ func draw_elite(e:Dictionary):
 	game.draw_arc(e.pos,e.radius+17,-PI*.5,-PI*.5+TAU*progress,36,Color('#FFD166'),5,true)
 	if e.elite=='pulse':draw_ring(e.elite_origin,data.pulse.radius,data.pulse.width,e.elite_gap,data.pulse.gap,Color('#FFD166'),.12)
 	else:
-		var direction:Vector2=(e.elite_target-e.elite_origin).normalized();var normal=direction.orthogonal()*(e.radius+20)
-		game.draw_colored_polygon(PackedVector2Array([e.elite_origin+normal,e.elite_target+normal,e.elite_target-normal,e.elite_origin-normal]),Color(1,.8,.3,.14))
-		game.draw_line(e.elite_origin+normal,e.elite_target+normal,Color('#FFD166'),3,true)
-		game.draw_line(e.elite_origin-normal,e.elite_target-normal,Color('#FFD166'),3,true)
-		game.draw_arc(e.elite_target,e.radius+20,0,TAU,32,Color('#FFD166'),3,true)
+		preload('res://scripts/combat/attack_art.gd').corridor(game,e.elite_origin,e.elite_target,e.radius+20,float(data[e.elite].windup)-e.elite_clock,float(data[e.elite].windup))
 func draw_notice(canvas:Control):
 	if notice_time<=0:return
 	var font=game.UISkin.HEADING

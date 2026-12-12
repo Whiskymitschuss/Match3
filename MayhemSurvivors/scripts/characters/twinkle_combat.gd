@@ -127,14 +127,18 @@ func draw_floor():
 	var origin:Vector2=game.player.position
 	var radius:float=game.hero_ability.definition().radius
 	game.draw_circle(origin,radius,Color(.65,.3,.9,.08))
-	var arcs=3 if game.saved.settings.quality=='LOW' else 6
+	var ink=preload('res://scripts/combat/attack_art.gd')
+	var clock=ink.phase(game,tornado_age)
+	var arcs=3 if game.saved.settings.quality=='LOW' else 5
 	for i in range(arcs):
-		var angle=tornado_age*7+i*TAU/arcs
-		var r=radius*(.5+.5*float(i+1)/arcs)
-		game.draw_arc(origin,r,angle,angle+PI*1.2,32,Color(.7,1,1,.35+.05*i),4,true)
-		var at=origin+Vector2.from_angle(angle)*r
-		game.draw_circle(at,9,Color(.8,1,1,.3))
-		game.draw_arc(at,9,PI,TAU,12,Color('#CFFFF6'),2,true)
+		var points=PackedVector2Array()
+		for j in range(25):
+			var t=j/24.0;var angle=clock*5+i*TAU/arcs+t*PI*1.1
+			points.append(origin+Vector2.from_angle(angle)*radius*(.18+.8*t)-Vector2(0,sin(t*PI)*18))
+		game.draw_polyline(points,Color(.65,.94,1,.13),12,true)
+		game.draw_polyline(points,Color(.8,1,1,.58),2.5,true)
+		var at:Vector2=points[24]
+		game.draw_arc(at,7,0,TAU,12,Color('#CFFFF6'),2,true)
 
 func draw_bottle(at:Vector2):
 	game.draw_set_transform(at-Vector2(0,8),-.15*game.character_facing())

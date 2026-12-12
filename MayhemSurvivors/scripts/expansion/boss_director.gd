@@ -82,14 +82,13 @@ func after_move(e:Dictionary,before:Vector2,after:Vector2):
 func draw():
 	if stage!='windup' or actor().is_empty():return
 	if attack in ['charge','crusher_ram']:
-		var side:Vector2=origin.direction_to(target).orthogonal()*(actor().radius+27)
-		game.draw_colored_polygon(PackedVector2Array([origin+side,target+side,target-side,origin-side]),Color(1,.7,.2,.15));game.draw_line(origin+side,target+side,Color('#FFD166'),3,true);game.draw_line(origin-side,target-side,Color('#FFD166'),3,true)
+		preload('res://scripts/combat/attack_art.gd').corridor(game,origin,target,actor().radius+27,maxf(0,float(actor().get('boss_anim_warm',1.5))-clock),float(actor().get('boss_anim_warm',1.5)))
 	elif attack=='fan':
 		var angle:float=origin.direction_to(target).angle()
 		var count=9 if tier==3 else 7
 		for i in range(count):
 			var ray=Vector2.from_angle(angle+(i-(count-1)*.5)*.17)
-			game.draw_line(origin,origin+ray*600,Color(1,.8,.3,.55),3,true)
+			preload('res://scripts/combat/attack_art.gd').trajectory(game,origin,origin+ray*600,game.run_time,Color('#FFAE64'))
 	signatures.draw()
 	var left=maxf(0,clock);var value='%s / %.1f s' % [signatures.NAMES.get(attack,ATTACK_NAMES.get(attack,'ANGRIFF')).split(' / ')[0],left]
 	var font=game.UISkin.HEADING;var width=font.get_string_size(value,HORIZONTAL_ALIGNMENT_LEFT,-1,23).x

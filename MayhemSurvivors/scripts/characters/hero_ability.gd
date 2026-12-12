@@ -108,13 +108,7 @@ func update(dt:float):
 			e.ability_slow_time=definition().slow_duration
 func draw():
 	for r in rings:
-		var t:float=r.age/r.life
-		var color=Color(r.color,1-t)
-		game.draw_arc(r.pos,r.radius*(.3+.7*t),0,TAU,64,color,8*(1-t)+2,true)
-		game.draw_arc(r.pos,r.radius*(.2+.6*t),0,TAU,48,Color(r.color,(1-t)*.45),3,true)
-		for i in range(10):
-			var dir=Vector2.from_angle(i*TAU/10)
-			game.draw_line(r.pos+dir*r.radius*t,r.pos+dir*(r.radius*t+15),color,4,true)
+		preload('res://scripts/combat/attack_art.gd').impact(game,r.pos,r.radius,r.age/r.life,Color(r.color))
 	for a in afterimages:
 		game.draw_set_transform(a.pos,0,Vector2(game.character_facing(),1))
 		game.draw_texture_rect_region(game.CharacterArt.texture(game.characters[game.selected].id,true),Rect2(-48,-64,96,96),game.CharacterArt.body_region(game.characters[game.selected].id),Color(.65,.37,.92,a.life*2.2))
@@ -122,8 +116,12 @@ func draw():
 	if not grenade.is_empty():
 		var t:float=clampf(grenade.age/grenade.fuse,0,1)
 		var at:Vector2=grenade.from.lerp(grenade.target,t)-Vector2(0,sin(t*PI)*100)
-		game.draw_arc(grenade.target,grenade.radius,0,TAU,48,Color(0,.85,.82,.45),2,true)
-		game.draw_line(at+Vector2(0,-15),at+Vector2(6,-24),Color('#FFD166'),4,true)
-		game.draw_circle(at,15,Color('#14213D'))
-		game.draw_circle(at,11,Color('#00D9D0'))
-		game.draw_line(at+Vector2(-5,0),at+Vector2(5,0),Color.WHITE,3,true)
+		var ink=preload('res://scripts/combat/attack_art.gd')
+		# A quiet landing marker, not a hostile warning fill.
+		game.draw_arc(grenade.target,grenade.radius,-PI*.5,-PI*.5+TAU*t,ink.segments(game),Color(0,.85,.82,.4),2,true)
+		var tail:Vector2=grenade.from.lerp(grenade.target,maxf(0,t-.10))-Vector2(0,sin(maxf(0,t-.10)*PI)*100)
+		game.draw_line(tail,at,Color(0,.85,.82,.22),9,true)
+		game.draw_line(tail,at,Color(0,.95,.9,.8),2,true)
+		game.draw_circle(at,13,Color('#0D2934'))
+		game.draw_arc(at,11,0,TAU,20,Color('#63FFF0'),3,true)
+		game.draw_line(at-Vector2(5,0),at+Vector2(5,0),Color.WHITE,3,true)

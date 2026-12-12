@@ -44,12 +44,14 @@ func after_move(e:Dictionary,before:Vector2):
 	if not e.core_hit and Geometry2D.get_closest_point_to_segment(game.player.position,before,e.pos).distance_to(game.player.position)<e.radius+27:e.core_hit=true;game.hurt(e.damage)
 	if e.pos.distance_to(e.core_target)<2:e.core_stage='recovery';e.core_clock=1.4
 func draw():
+	var ink=preload('res://scripts/combat/attack_art.gd')
 	for e in game.enemies:
 		if not active(e) or e.get('core_stage','')!='windup':continue
-		var color=Color('#FFD166');var aim:Vector2=e.pos.direction_to(e.core_target)
-		if e.kind=='tank':game.draw_circle(e.core_origin,150,Color(color,.10));game.draw_arc(e.core_origin,150,0,TAU,32,color,3,true)
-		elif e.kind=='grunt':game.draw_arc(e.pos,90,aim.angle()-.95,aim.angle()+.95,16,color,4,true)
+		var duration:float={'grunt':.65,'runner':.9,'tank':1.3}[e.kind]
+		var age:float=duration-e.core_clock
+		var aim:Vector2=e.pos.direction_to(e.core_target)
+		if e.kind=='tank':ink.disc(game,e.core_origin,150,age,duration,Color('#BC92F5'))
+		elif e.kind=='grunt':ink.sector(game,e.pos,105,aim.angle(),acos(.45),age,duration)
 		else:
-			var to:Vector2=e.pos+aim*260;var side=aim.orthogonal()*32
-			game.draw_polyline(PackedVector2Array([to-aim*36+side,to,to-aim*36-side]),color,4,true)
-			game.draw_line(e.pos,to,Color(color,.3),3,true)
+			var to:Vector2=(e.pos+aim*minf(260,e.pos.distance_to(e.core_target)+55)).clamp(Vector2(40,40),Vector2(2360,1560))
+			ink.corridor(game,e.pos,to,e.radius+27,age,duration)

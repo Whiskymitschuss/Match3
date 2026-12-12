@@ -48,16 +48,7 @@ func update(dt: float):
 			pattern+=1
 			game.sound('boss_radial_warning')
 func draw():
+	var ink=preload('res://scripts/combat/attack_art.gd')
 	for h in items:
-		var active=h.age>=h.warm
-		var color=Color('#FF4757') if active else Color('#FFD166')
-		var pulse=.65+.25*sin(h.age*16)
-		if h.shape=='lane':
-			game.draw_rect(h.rect,Color(color,.4 if active else .10))
-			game.draw_rect(h.rect,Color(color,pulse),false,4,true)
-			if active:game.draw_rect(h.rect.grow(-8),Color(1,1,.75,.5))
-		else:
-			game.draw_circle(h.pos,h.radius,Color(color,.4 if active else .12))
-			game.draw_arc(h.pos,h.radius,0,TAU,48,Color(color,pulse),4,true)
-			game.draw_line(h.pos-Vector2(12,0),h.pos+Vector2(12,0),color,3,true)
-			game.draw_line(h.pos-Vector2(0,12),h.pos+Vector2(0,12),color,3,true)
+		if h.shape=='lane':ink.lane(game,h.rect,h.age,h.warm)
+		else:ink.disc(game,h.pos,h.radius,h.age,h.warm)

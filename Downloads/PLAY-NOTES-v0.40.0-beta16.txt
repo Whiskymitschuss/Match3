@@ -1,0 +1,4 @@
+<de-DE>
+Neue runde Spezialanzeige mit animiertem Cooldown. Überarbeitete Aktivierungseffekte, Granatenflug und Seifentornado. Gegner holen sichtbar aus; Warnflächen und Ansturmspuren sind animiert. Bossangriffe und Schrottplatz-Magnetbacken wurden optisch überarbeitet. Schwebende Waffen-Kärtchen entfernt. Originalgrafiken und lokale Spielstände bleiben erhalten.
+Bitte Spezialfähigkeiten, Ausweichbarkeit und Lesbarkeit bei vielen Gegnern testen.
+</de-DE>

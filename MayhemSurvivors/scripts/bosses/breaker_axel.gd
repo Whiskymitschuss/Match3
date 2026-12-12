@@ -142,19 +142,11 @@ func draw_floor():
 	var e=actor()
 	if e.is_empty():return
 	if stage=='windup' and attack=='charge':
-		var side:Vector2=origin.direction_to(target).orthogonal()*(e.radius+27)
-		game.draw_colored_polygon(PackedVector2Array([origin+side,target+side,target-side,origin-side]),Color(1,.63,.1,.18))
-		game.draw_line(origin+side,target+side,Color('#FFD166'),3,true);game.draw_line(origin-side,target-side,Color('#FFD166'),3,true)
-		game.draw_arc(target,e.radius+27,0,TAU,48,Color('#FFD166'),3,true)
-		for i in range(1,5):
-			var at:Vector2=origin.lerp(target,i/5.0)
-			game.draw_line(at-direction*16+direction.orthogonal()*15,at,Color('#FFE9A1'),4,true)
-			game.draw_line(at-direction*16-direction.orthogonal()*15,at,Color('#FFE9A1'),4,true)
+		preload('res://scripts/combat/attack_art.gd').corridor(game,origin,target,e.radius+27,maxf(0,float(data.windup)-clock),float(data.windup))
 	elif stage=='windup' or stage=='hammer':
 		var at:Vector2=origin if attack=='ring' else target
 		var radius:float=float(data.ring_radius)+(60 if tier==3 else 0) if attack=='ring' else float(data.hammer_radius)
-		game.draw_circle(at,radius,Color(1,.67,.15,.12));game.draw_arc(at,radius,0,TAU,64,Color('#FFD166'),4,true)
-		if stage=='windup':game.draw_arc(at,radius+8,-PI*.5,-PI*.5+TAU*clampf(1-clock/float(data.windup),0,1),64,Color.WHITE,3,true)
+		preload('res://scripts/combat/attack_art.gd').disc(game,at,radius,maxf(0,float(data.windup)-clock),float(data.windup),Color('#FFAE64'))
 func intro():
 	game.backdrop('BREAKER AXEL',data.title+' / WELLE '+str(game.wave_number))
 	game.UISkin.image(game,ART,Rect2(110,260,600,700))

@@ -134,5 +134,5 @@ func pulse(e:Dictionary):
 func draw():
 	var b=game.united.bosses
 	if b.stage!='windup' or not owns(b.attack):return
-	for ray in rays(b.attack):game.draw_line(ray.at,ray.at+ray.dir*570,Color('#FFD166')*Color(1,1,1,.42),2,true)
+	for ray in rays(b.attack):preload('res://scripts/combat/attack_art.gd').trajectory(game,ray.at,ray.at+ray.dir*570,game.run_time,color(b.attack))
 	if b.attack=='storm_spiral':game.draw_arc(b.origin,120,0,TAU,32,Color('#FFD166'),4,true)

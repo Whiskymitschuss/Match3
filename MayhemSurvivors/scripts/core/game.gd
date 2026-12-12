@@ -761,11 +761,12 @@ func make_hud():
 	ability_button=button('',ability_rect().position,ability_rect().size,func():hero_ability.activate())
 	ability_button.set_script(preload('res://scripts/ui/ability_button.gd'))
 	ability_button.game=self
+	ability_button.configure()
 	ability_button.focus_mode=Control.FOCUS_NONE
 	ability_button.action_mode=BaseButton.ACTION_MODE_BUTTON_PRESS
 	if equipped_spell.id!='':
 		spell_button=button('',equipped_spell.rect().position,equipped_spell.rect().size,func():equipped_spell.activate())
-		spell_button.set_script(preload('res://scripts/ui/spell_button.gd'));spell_button.game=self
+		spell_button.set_script(preload('res://scripts/ui/spell_button.gd'));spell_button.game=self;spell_button.configure()
 	joystick = Control.new()
 	joystick.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	joystick.set_script(load('res://scripts/mobile/joystick_visual.gd'))

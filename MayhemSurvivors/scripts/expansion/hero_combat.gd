@@ -116,8 +116,8 @@ func update(dt:float):
 		fire_fields[i].life-=dt
 		if fire_fields[i].life<=0:fire_fields.remove_at(i)
 func draw():
-	for f in fire_fields:game.draw_circle(f.pos,f.radius,Color(1,.35,.05,.16));game.draw_arc(f.pos,f.radius,0,TAU,32,Color('#FF9F45'),3,true)
-	if fire_clock>0:game.draw_arc(game.player.position,220,0,TAU,64,Color(1,.55,.15,.6),8,true)
+	for f in fire_fields:preload('res://scripts/combat/attack_art.gd').flame(game,f.pos,f.radius,game.run_time,Color('#FF9F45'))
+	if fire_clock>0:preload('res://scripts/combat/attack_art.gd').flame(game,game.player.position,220,game.run_time,Color('#FF9F45'))
 	if shield>0:game.draw_arc(game.player.position,49,0,TAU*shield/80,48,Color('#8BAEFF'),6,true)
 	if decoy_time>0:
 		var art=preload('res://scripts/expansion/comic_art.gd');game.draw_texture_rect_region(art.HEROES,Rect2(decoy-Vector2(48,64),Vector2(96,96)),art.hero('nyx'),Color(.8,.4,1,.4))

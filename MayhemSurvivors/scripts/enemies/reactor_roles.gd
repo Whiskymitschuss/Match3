@@ -97,7 +97,7 @@ func draw_telegraphs():
 		var dir:Vector2=(e.aim-origin).normalized()
 		var end:Vector2=origin+dir*float(data.spitter.shot_speed)*float(data.spitter.shot_life)
 		var progress=1-e.windup/float(data.spitter.windup)
-		game.draw_line(origin,end,Color(1,.3,.25,.22+progress*.35),3,true)
+		preload('res://scripts/combat/attack_art.gd').trajectory(game,origin,end,game.run_time,Color('#FFAE64'))
 		game.draw_arc(e.aim,27,0,TAU,24,Color('#FFD166'),3,true)
 		game.draw_arc(e.pos,e.radius+12,-PI*.5,-PI*.5+TAU*progress,32,Color('#FF7040'),4,true)
 		game.draw_colored_polygon(PackedVector2Array([e.pos+Vector2(-9,-e.radius-32),e.pos+Vector2(9,-e.radius-32),e.pos+Vector2(0,-e.radius-47)]),Color('#FFD166'))

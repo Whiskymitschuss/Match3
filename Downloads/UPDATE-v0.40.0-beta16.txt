@@ -1,0 +1,44 @@
+MAYHEM SURVIVORS – 0.40.0 Beta 16 / Versionscode 52
+
+SPEZIALFÄHIGKEITEN
+- Große rechteckige Fähigkeitskarte durch eine runde Anzeige mit Cooldown-Ring ersetzt.
+- Kurze Statusanzeige: BEREIT, AKTIV, Abklingzeit oder PAUSIERT.
+- Bestehende Berührungsfläche, Linkshänder-Modus und eigene HUD-Positionen bleiben erhalten.
+- 15 Aktivierungseffekte nach Material und Bewegung differenziert, ohne vergrößerte Inventar-Icons.
+- Sparky: Flugspur und Landeanzeige für die Impulsgranate, elektrischer Aktivierungseffekt.
+- Twinkle: rotierende, geschwungene Seifenbänder und Blasen.
+- Bruiser: aufbrechende Bodenlinien und gestaffelte Druckfront.
+- Steelfist: aufsteigender Dampf als Aktivierungsakzent.
+- Cinder: animierte Flammenakzente an den aktiven Feuerflächen.
+- Zusätzliche Zauberanzeige an das runde Layout angepasst.
+- Schwebende Spezialisierungs-Kärtchen an gehaltenen Waffen und Orbitklingen durch kleine Farbnähte ersetzt.
+
+GEGNER UND BOSSE
+- Normale Gegner holen abhängig vom echten Angriffstimer sichtbar aus und erholen sich danach.
+- Nahkampf: aufbauender Angriffssektor statt einer einzelnen gelben Linie.
+- Ansturm: festgelegte Spur mit bewegten Richtungspfeilen.
+- Flächenangriffe: feste Außenkante, aufbauender Zeitring und eigener Einschlagzustand.
+- Spucker und Bossfächer: wandernde Flugbahnmarkierungen.
+- Boss-Warnflächen, Arena-Gefahren und Eliten nutzen die gemeinsame Darstellung.
+- Alle zehn vorhandenen Boss-Signaturmuster bleiben mechanisch unterschiedlich.
+- Schrottplatz-Boss: gebogene Magnetbacken statt schwebender Platten, ruhigere Warnflächen mit einströmenden Partikeln.
+
+TECHNIK
+- Originale Figuren und Arenagrafiken beibehalten.
+- Schaden, Reichweiten, Gegnerwerte und Belohnungen nicht neu ausbalanciert.
+- Effekte verwenden Spielzeit und halten beim Pausieren an.
+- LOW/MEDIUM/HIGH sowie reduzierte Bewegung berücksichtigt.
+- Lokale Offline-Spielstände und Freischaltungen bleiben im gleichen Speicherformat.
+- Regulärer Store-Build: kein Regiemodus und keine Testprofile enthalten.
+
+TESTHINWEIS
+Native Linux-Renderprüfung mit 15 Kämpfern, zehn Bossarenen und drei Grafikstufen.
+Gameplay-Video: kontrollierte achtsekündige Testszene, echte Spielsimulation mit 60 Hz,
+30 Bilder/Sekunde; Original-Sounds anhand ihrer tatsächlichen Auslösezeitpunkte gemischt.
+Kein auf einem Android-Handy aufgezeichnetes Video. Gerätetest über Google Play steht aus.
+63 Testsuiten inkl. Simulationsvergleichen ohne Fehler; zusätzlich native Touchprüfung
+und Tests mit den tatsächlich exportierten Ressourcen bestanden.
+
+INSTALLATION
+Die .aab-Datei in der Play Console als neuen Testrelease hochladen.
+App nicht deinstallieren, damit lokale Spielstände erhalten bleiben.

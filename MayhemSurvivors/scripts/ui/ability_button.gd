@@ -1,25 +1,34 @@
 extends Button
 var game:Node2D
-const ICONS={'toxin_cloud':preload('res://assets/ui/abilities/toxin_cloud.svg'),'sonic_burst':preload('res://assets/ui/abilities/sonic_burst.svg'),'light_pulse':preload('res://assets/ui/abilities/light_pulse.svg'),'repair_drone':preload('res://assets/ui/abilities/repair_drone.svg'),'firestorm':preload('res://assets/ui/abilities/firestorm.svg'),'absolute_zero':preload('res://assets/ui/abilities/absolute_zero.svg'),'overcharge':preload('res://assets/ui/abilities/overcharge.svg'),'bastion':preload('res://assets/ui/abilities/bastion.svg'),'phase_dance':preload('res://assets/ui/abilities/phase_dance.svg'),'pipe_burst':preload('res://assets/ui/abilities/pipe_burst.svg'),'chain_reaction':preload('res://assets/ui/abilities/chain_reaction.svg'),'twinkle_tornado':preload('res://assets/ui/abilities/twinkle_tornado.svg'),'shockwave':preload('res://assets/ui/abilities/shockwave.svg'),'impulse':preload('res://assets/ui/abilities/impulse.svg'),'shadow_step':preload('res://assets/ui/abilities/shadow_step.svg')}
+const Ink=preload('res://scripts/combat/attack_art.gd')
+func configure():
+	for state in ['normal','hover','pressed','disabled','focus']:add_theme_stylebox_override(state,StyleBoxEmpty.new())
 func _draw():
 	if not is_instance_valid(game):return
-	var touch_scale=game.touch_geometry().scale
-	draw_set_transform(Vector2.ZERO,0,Vector2.ONE*touch_scale)
-	var a=game.hero_ability
-	var d=a.definition()
-	var ready=a.ready_to_use()
-	var color=Color(d.color)
-	var icon_rect=Rect2(Vector2((size.x/touch_scale)/2-38,10),Vector2(76,76))
-	draw_texture_rect(ICONS.get(d.id,preload('res://scripts/ui/icon_catalog.gd').get_icon('shockwave')),icon_rect,false,Color.WHITE if ready else Color(.65,.65,.75))
-	var font=preload('res://assets/ui/fonts/BarlowCondensed-Bold.ttf')
-	draw_string(font,Vector2(10,121),d.name,HORIZONTAL_ALIGNMENT_CENTER,(size.x/touch_scale)-20,23,color)
-	var status='BEREIT' if ready else ('AKTIV' if a.invulnerable() or game.twinkle.tornado_left>0 else '%.1f s' % a.cooldown)
-	if d.id=='pipe_burst' and game.steelfist.buff_left>0:status='KRAFT %.1f s / CD %.0f s' % [game.steelfist.buff_left,a.cooldown]
+	var scale_factor=game.touch_geometry().scale
+	draw_set_transform(Vector2.ZERO,0,Vector2.ONE*scale_factor)
+	var a=game.hero_ability;var d=a.definition();var ready=a.ready_to_use();var color=Color(d.color)
+	var width=size.x/scale_factor;var center=Vector2(width*.5,86);var radius=63.0
+	var progress=1-clampf(a.cooldown/d.cooldown,0,1)
+	var active=a.invulnerable() or game.twinkle.tornado_left>0
+	if d.id=='pipe_burst':active=game.steelfist.buff_left>0
 	if d.id in ['firestorm','overcharge','bastion','phase_dance']:
-		var left={'firestorm':game.united.heroes.fire_clock,'overcharge':game.united.heroes.overcharge,'bastion':game.united.heroes.shield_time,'phase_dance':game.united.heroes.decoy_time}[d.id]
-		if left>0:status='AKTIV %.1f s / CD %.0f s' % [left,a.cooldown]
-	if d.id in ['toxin_cloud','light_pulse','repair_drone'] and game.crew.active_left()>0:status='AKTIV %.1f s / CD %.0f s' % [game.crew.active_left(),a.cooldown]
+		active={'firestorm':game.united.heroes.fire_clock,'overcharge':game.united.heroes.overcharge,'bastion':game.united.heroes.shield_time,'phase_dance':game.united.heroes.decoy_time}[d.id]>0
+	if d.id in ['toxin_cloud','light_pulse','repair_drone']:active=game.crew.active_left()>0
+	# Circular silhouette. Full existing touch target and handedness remain intact.
+	draw_circle(center,radius+4,Color('#071522',.78))
+	draw_arc(center,radius,0,TAU,64,Color(color,.20),4,true)
+	if progress>0:draw_arc(center,radius,-PI*.5,-PI*.5+TAU*progress,64,color if ready else Color(color,.65),4,true)
+	if active:draw_arc(center,radius-9,0,TAU,64,Color(color,.55),2,true)
+	if ready:
+		var clock=Ink.phase(game,game.run_time)
+		for i in range(3):
+			var angle=clock*.65+i*TAU/3
+			draw_arc(center,radius+7,angle,angle+.18,8,Color(color,.65),2,true)
+	Ink.glyph(self,d.id,center-Vector2(0,8),25,color if ready or active else Color(color,.5))
+	var font=preload('res://assets/ui/fonts/BarlowCondensed-Bold.ttf')
+	var status='BEREIT' if ready else ('AKTIV' if active else '%.1f s' % a.cooldown)
 	if game.tutorial and game.tutorial.frozen():status='PAUSIERT'
-	draw_string(font,Vector2(10,164),status,HORIZONTAL_ALIGNMENT_CENTER,(size.x/touch_scale)-20,30,Color.WHITE)
-	draw_rect(Rect2(14,185,(size.x/touch_scale)-28,9),Color('#0E182B'))
-	draw_rect(Rect2(14,185,((size.x/touch_scale)-28)*(1-clampf(a.cooldown/d.cooldown,0,1)),9),color)
+	draw_string(font,center+Vector2(-55,42),status,HORIZONTAL_ALIGNMENT_CENTER,110,22,Color.WHITE)
+	draw_string_outline(font,Vector2(5,178),d.name,HORIZONTAL_ALIGNMENT_CENTER,width-10,23,4,Color('#08121E'))
+	draw_string(font,Vector2(5,178),d.name,HORIZONTAL_ALIGNMENT_CENTER,width-10,23,color)
