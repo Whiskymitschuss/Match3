@@ -1,0 +1,27 @@
+{
+  "package": "com.rfworlds.mayhemsurvivors.prototype3d",
+  "version": "0.1.0-3d-test",
+  "bytes": 32878315,
+  "sha256": "203f0db0376bc260070d06f2f3329319d8cad7c12832a683e2c58cd92fc7a18f",
+  "signature_v2": true,
+  "native_abi": "arm64-v8a",
+  "elf_and_zip_alignment_16kb": true,
+  "internet_permission": false,
+  "separate_from_2d_app": true,
+  "physical_android_test": "not performed",
+  "source_integration_assertions": 25,
+  "native_touch_assertions": 21,
+  "touch_window_sizes": [
+    "1280x720",
+    "1600x720",
+    "2560x1440"
+  ],
+  "exported_integration_assertions": 25,
+  "regular_campaign_completed": true,
+  "campaign_seconds": 98.0333,
+  "campaign_kills": 93,
+  "campaign_coins": 153,
+  "physics_steps": 5883,
+  "geometry": "Native 3D meshes, no character Sprite3D billboards",
+  "original_2d_source_unchanged": true
+}

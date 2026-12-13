@@ -1,0 +1,28 @@
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+PASS Explicit native touch activates the main menu start button
+PASS Native 3D root, physical actor and perspective camera
+PASS Perspective instead of a sprite camera
+PASS Actual mesh models and arena; no character Sprite3D billboards
+PASS Native 3D capsule lands on the collidable arena
+PASS WASD-compatible input moves a physical 3D body
+PASS Automatic fire actually hits 3D collision bodies with swept raycasts
+PASS Projectile and particle budgets stay bounded
+PASS Pause freezes combat, movement and gameplay RNG
+PASS Telegraph precedes actual ground damage
+PASS Leaving the warning radius genuinely dodges the attack
+PASS Special has a real cooldown and cannot double-activate
+PASS Impulse deals area damage, stun and physical knockback
+PASS Special cooldown freezes on pause
+PASS Run coins can be physically collected
+PASS Wave clear enters a paused upgrade choice and grants healing
+PASS Upgrade affects the next actual wave
+PASS Separate 3D records/settings persist locally
+PASS Prototype never writes the 2D game save path
+PASS Final boss has an actual staged attack
+PASS Defeating the final boss completes the prototype and awards bonus
+PASS Floating touch joystick appears where the left side is touched
+PASS Touch drag produces analog movement
+PASS A second finger triggers the ability without stealing movement
+PASS Finger release clears movement
+3D INTEGRATION RESULT 25 passed, 0 failed

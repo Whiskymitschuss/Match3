@@ -1,0 +1,17 @@
+MAYHEM SURVIVORS 3D TEST / 0.1.0
+Package: com.rfworlds.mayhemsurvivors.prototype3d
+APK bytes: 32878315
+APK SHA256: 203f0db0376bc260070d06f2f3329319d8cad7c12832a683e2c58cd92fc7a18f
+
+APK v2/v3 debug signature: verified. ARM64, minimum SDK 24, target SDK 36.
+ZIP/native ELF 16 KB alignment verified. No INTERNET permission.
+25 source integration assertions and 21 native touch assertions passed.
+25 assertions also passed with resources extracted from the actual exported APK.
+All 5 regular waves completed automatically: 5883 physics steps / 98.03 seconds / 93 kills / 153 coins.
+The same full campaign also completed with the exported game resources.
+Gameplay video: 240 frames / 480 physics steps, Linux OpenGL software renderer.
+Video audio reconstructed from original cues at their actual requested times.
+
+Separate test app and save namespace. Original 2D project untouched.
+Physical Android play/performance test remains required.
+Low-poly mesh prototype: Sparky, one arena, three regular enemy types, Breaker Axel.
