@@ -1,0 +1,279 @@
+[
+  {
+    "name": "SCHROTTPLATZ",
+    "description": "Zehn Wellen, fünf Bosse und freiwillige Bergungen für zusätzliche Run-Coins.",
+    "floor": "scrapyard",
+    "waves": "waves/waves",
+    "boss_name": "THE OVERLORD",
+    "boss_art": 4,
+    "rank": 0,
+    "id": "scrapyard",
+    "palette": [
+      "#6A4C3A",
+      "#EFAF45",
+      "#25333B",
+      "#F5D6A3"
+    ],
+    "boss_hp": 720,
+    "event_interval": 18.0,
+    "unlock_after": -1
+  },
+  {
+    "name": "REAKTORZONE",
+    "description": "Sammle Energiekerne und locke Gegner in deine Überladung.",
+    "floor": "reactor",
+    "waves": "waves/reactor",
+    "boss_name": "REAKTORWÄCHTER",
+    "boss": {
+      "hp": 4200,
+      "speed": 62,
+      "damage": 18,
+      "radius": 82,
+      "xp": 120,
+      "coins": 140,
+      "color": "#2ED573"
+    },
+    "boss_art": 5,
+    "rank": 1,
+    "id": "reactor",
+    "palette": [
+      "#253C44",
+      "#4FF0C6",
+      "#122B31",
+      "#C4EEE0"
+    ],
+    "boss_hp": 800,
+    "event_interval": 18.0,
+    "unlock_after": 0
+  },
+  {
+    "name": "NEONHAFEN",
+    "description": "Weiche Containerabwürfen aus und locke Verfolger in die Einschlagzone.",
+    "floor": "docks",
+    "waves": "waves/waves",
+    "boss_name": "DOCK-TYRANN",
+    "boss": {
+      "hp": 2600,
+      "speed": 85,
+      "damage": 20,
+      "radius": 78,
+      "xp": 110,
+      "coins": 130,
+      "color": "#00D9D0"
+    },
+    "boss_art": 6,
+    "rank": 2,
+    "id": "docks",
+    "palette": [
+      "#29435A",
+      "#47DCE8",
+      "#101E38",
+      "#B0BCE5"
+    ],
+    "boss_hp": 880,
+    "event_interval": 18.0,
+    "unlock_after": 1
+  },
+  {
+    "name": "GLUTWERK",
+    "description": "Nutze Dampfventile im grünen Druckbereich und dränge Gegner in heiße Bahnen.",
+    "floor": "foundry",
+    "waves": "waves/reactor",
+    "boss_name": "OFENKÖNIG",
+    "boss": {
+      "hp": 4200,
+      "speed": 62,
+      "damage": 18,
+      "radius": 82,
+      "xp": 120,
+      "coins": 140,
+      "color": "#FF9F1C"
+    },
+    "boss_art": 7,
+    "rank": 3,
+    "id": "foundry",
+    "palette": [
+      "#593C37",
+      "#FF8341",
+      "#251E2C",
+      "#FFCC8F"
+    ],
+    "boss_hp": 960,
+    "event_interval": 18.0,
+    "unlock_after": 2
+  },
+  {
+    "name": "GIFTGÄRTEN",
+    "description": "Aktiviere Sporenfilter: Reinigungspulse treffen Gegner und entfernen fremde Kreisfelder.",
+    "floor": "united",
+    "waves": "waves/waves",
+    "boss_name": "DIE GIFTKÖNIGIN",
+    "boss": {
+      "hp": 3000,
+      "speed": 78,
+      "damage": 20,
+      "radius": 78,
+      "xp": 150,
+      "coins": 150,
+      "color": "#A0DC58"
+    },
+    "event": "poison",
+    "boss_art": 8,
+    "rank": 4,
+    "id": "gardens",
+    "palette": [
+      "#354936",
+      "#B5E655",
+      "#182C2A",
+      "#D7E8AE"
+    ],
+    "boss_hp": 1040,
+    "event_interval": 18.0,
+    "unlock_after": 3
+  },
+  {
+    "name": "FROSTDEPOT",
+    "description": "Zünde Thermofackeln: Wärme schützt im Kreis vor Frost und verlangsamt Gegner.",
+    "floor": "united",
+    "waves": "waves/waves",
+    "boss_name": "DER FROSTFÜRST",
+    "boss": {
+      "hp": 3000,
+      "speed": 78,
+      "damage": 20,
+      "radius": 78,
+      "xp": 150,
+      "coins": 150,
+      "color": "#89EDFF"
+    },
+    "event": "frost",
+    "boss_art": 9,
+    "rank": 5,
+    "id": "frost",
+    "palette": [
+      "#607F99",
+      "#AAEFFF",
+      "#243F61",
+      "#DBF4FF"
+    ],
+    "boss_hp": 1120,
+    "event_interval": 18.0,
+    "unlock_after": 4
+  },
+  {
+    "name": "STURMDÄCHER",
+    "description": "Blitzableiter richten eine feste Bahn auf Gegner: ausweichen, Verfolger hineinlocken.",
+    "floor": "united",
+    "waves": "waves/waves",
+    "boss_name": "DIE STURMMASCHINE",
+    "boss": {
+      "hp": 3000,
+      "speed": 78,
+      "damage": 20,
+      "radius": 78,
+      "xp": 150,
+      "coins": 150,
+      "color": "#6DC4FF"
+    },
+    "event": "storm",
+    "boss_art": 10,
+    "rank": 6,
+    "id": "storm",
+    "palette": [
+      "#3C5269",
+      "#89BDFF",
+      "#1A253B",
+      "#BBCBFF"
+    ],
+    "boss_hp": 1200,
+    "event_interval": 18.0,
+    "unlock_after": 5
+  },
+  {
+    "name": "KRISTALLMINE",
+    "description": "Verbinde drei Runen und nutze das angekündigte Kristallkreuz gegen Verfolger.",
+    "floor": "united",
+    "waves": "waves/waves",
+    "boss_name": "DER KRISTALLGOLEM",
+    "boss": {
+      "hp": 3000,
+      "speed": 78,
+      "damage": 20,
+      "radius": 78,
+      "xp": 150,
+      "coins": 150,
+      "color": "#DB8AFF"
+    },
+    "event": "crystal",
+    "boss_art": 11,
+    "rank": 7,
+    "id": "crystal",
+    "palette": [
+      "#51465B",
+      "#E49FFF",
+      "#27213D",
+      "#E5D2F2"
+    ],
+    "boss_hp": 1280,
+    "event_interval": 18.0,
+    "unlock_after": 6
+  },
+  {
+    "name": "CHAOS-KIRMES",
+    "description": "Zünde eine gestaffelte Bombenkaskade und locke Gegner durch die drei Markierungen.",
+    "floor": "united",
+    "waves": "waves/waves",
+    "boss_name": "DER CHAOSNARR",
+    "boss": {
+      "hp": 3000,
+      "speed": 78,
+      "damage": 20,
+      "radius": 78,
+      "xp": 150,
+      "coins": 150,
+      "color": "#FF8AC9"
+    },
+    "event": "carnival",
+    "boss_art": 12,
+    "rank": 8,
+    "id": "carnival",
+    "palette": [
+      "#484167",
+      "#FF7AB9",
+      "#231735",
+      "#FFE0BD"
+    ],
+    "boss_hp": 1360,
+    "event_interval": 18.0,
+    "unlock_after": 7
+  },
+  {
+    "name": "RISSKERN",
+    "description": "Rissanker ziehen normale Gegner in einen Gefahrenring. Der Innenkreis bleibt sicher.",
+    "floor": "united",
+    "waves": "waves/waves",
+    "boss_name": "DER RISSKAISER",
+    "boss": {
+      "hp": 3000,
+      "speed": 78,
+      "damage": 20,
+      "radius": 78,
+      "xp": 150,
+      "coins": 150,
+      "color": "#BD79FF"
+    },
+    "event": "void",
+    "boss_art": 13,
+    "rank": 9,
+    "id": "void",
+    "palette": [
+      "#31304C",
+      "#B59BFF",
+      "#100F24",
+      "#C6B9EE"
+    ],
+    "boss_hp": 1440,
+    "event_interval": 18.0,
+    "unlock_after": 8
+  }
+]

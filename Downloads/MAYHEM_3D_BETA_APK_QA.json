@@ -1,0 +1,12 @@
+{
+  "package": "com.rfworlds.mayhemsurvivors.prototype3d",
+  "version": "0.2.0-3d-beta",
+  "bytes": 32932320,
+  "sha256": "8d9ef09b7e4ea540004e6d87fd7490273ca87fb2cc7d124d8b9552d6184ecdb6",
+  "signature_v2": true,
+  "native_abi": "arm64-v8a",
+  "elf_and_zip_alignment_16kb": true,
+  "internet_permission": false,
+  "separate_from_2d_app": true,
+  "physical_android_test": "not performed"
+}

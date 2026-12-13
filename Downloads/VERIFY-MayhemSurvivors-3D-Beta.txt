@@ -1,0 +1,9 @@
+Mayhem Survivors Native 3D Content Beta 0.2
+Android ARM64 test APK, separate from the 2D app. No physical Android device test performed.
+
+8d9ef09b7e4ea540004e6d87fd7490273ca87fb2cc7d124d8b9552d6184ecdb6  MayhemSurvivors-3D-Beta-v0.2.0.apk
+b8ca7e207f56e0d053a80680c9e0ddd11c16ca0304379f3e63f0860d18999e5b  MayhemSurvivors-3D-Beta-v0.2.0-source.zip
+e76491f10a3c160fba4549ab89103ef57e92b519807b2a672aac19bb5f6c1343  MayhemSurvivors-3D-Beta-Gameplay.mp4
+b91e11965c66ee74b2b00f77bc3bb6d7b2f63e503ad9e1bc7294bc12a79e47b6  MayhemSurvivors-3D-Beta-Kaempfer.jpg
+4000c8595c9ddd4a0bedde690b4d29280d290ceac36731698ee8eb0342053b1a  MayhemSurvivors-3D-Beta-Arenen.jpg
+2ad04a8b1fa2b7904af34de5035ef6cf5d84ab26d6af62c2850d5874b710caed  MayhemSurvivors-3D-Beta-Anleitung.md

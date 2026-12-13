@@ -1,0 +1,368 @@
+[
+  {
+    "id": "bruiser",
+    "name": "BRUISER",
+    "hp": 120,
+    "speed": 180,
+    "weapon": "hammer",
+    "color": "#FF9F1C",
+    "description": "Panzerfaust • +10% Nahkampfschaden • +3 Rüstung",
+    "melee_bonus": 0.1,
+    "attack_speed_bonus": 0,
+    "crit_bonus": 0,
+    "allowed_weapons": [
+      "hammer"
+    ],
+    "armor": 3,
+    "skill": "SEISMISCHER SCHLAG",
+    "cost": 0,
+    "skin": "#D9A077",
+    "hair": "#653C28"
+  },
+  {
+    "id": "sparky",
+    "name": "SPARKY",
+    "hp": 90,
+    "speed": 200,
+    "weapon": "blaster",
+    "color": "#00D9D0",
+    "description": "Funkenpilot • +15% Angriffstempo",
+    "melee_bonus": 0,
+    "attack_speed_bonus": 0.15,
+    "crit_bonus": 0,
+    "allowed_weapons": [
+      "blaster",
+      "splitgun",
+      "arc"
+    ],
+    "unlock": {
+      "case": "crew"
+    },
+    "skill": "IMPULSGRANATE",
+    "cost": 0,
+    "skin": "#E1AA83",
+    "hair": "#C62649"
+  },
+  {
+    "id": "shade",
+    "name": "SHADE",
+    "hp": 80,
+    "speed": 235,
+    "weapon": "orbit",
+    "color": "#A55EEA",
+    "description": "Nachtklinge • +10% kritische Chance",
+    "melee_bonus": 0,
+    "attack_speed_bonus": 0,
+    "crit_bonus": 0.1,
+    "allowed_weapons": [
+      "orbit"
+    ],
+    "unlock": {
+      "case": "crew"
+    },
+    "skill": "SCHATTENSCHRITT",
+    "cost": 200,
+    "skin": "#A59DC2",
+    "hair": "#171B34"
+  },
+  {
+    "id": "twinkle",
+    "name": "TWINKLE",
+    "hp": 100,
+    "speed": 210,
+    "weapon": "mop",
+    "color": "#E879F9",
+    "description": "Blitzblank: +15 % Flächenschaden",
+    "melee_bonus": 0,
+    "attack_speed_bonus": 0,
+    "crit_bonus": 0,
+    "area_bonus": 0.15,
+    "allowed_weapons": [
+      "mop"
+    ],
+    "unlock": {
+      "case": "crew"
+    },
+    "skill": "SEIFENTORNADO",
+    "cost": 220,
+    "skin": "#E7AB84",
+    "hair": "#E67428"
+  },
+  {
+    "id": "kicksy",
+    "name": "KICKSY",
+    "hp": 100,
+    "speed": 220,
+    "weapon": "bomb",
+    "color": "#FF667F",
+    "description": "Schneller Zunder • +10 % Bewegungstempo",
+    "melee_bonus": 0,
+    "attack_speed_bonus": 0,
+    "crit_bonus": 0,
+    "move_bonus": 0.1,
+    "allowed_weapons": [
+      "bomb"
+    ],
+    "rarity": "EPISCH",
+    "unlock": {
+      "case": "crew"
+    },
+    "skill": "KETTENREAKTION",
+    "cost": 240,
+    "skin": "#DFAC87",
+    "hair": "#965339"
+  },
+  {
+    "id": "steelfist",
+    "name": "STEELFIST",
+    "title": "TIMO / DER STAHLKOLOSS / EPISCH",
+    "hp": 160,
+    "hp_bonus": 0.3,
+    "speed": 165,
+    "weapon": "tools",
+    "color": "#5DDCFF",
+    "description": "Stahlkraft • +25 % Nahkampfschaden",
+    "melee_bonus": 0.25,
+    "attack_speed_bonus": 0,
+    "crit_bonus": 0,
+    "damage_reduction": 0.1,
+    "allowed_weapons": [
+      "tools"
+    ],
+    "rarity": "EPISCH",
+    "quote": "Wo rohe Kräfte sinnvoll walten, kann kein Rohr die Fresse halten!",
+    "unlock": {
+      "case": "crew"
+    },
+    "skill": "ROHRBRUCH",
+    "cost": 260,
+    "skin": "#DDA57C",
+    "hair": "#A37546"
+  },
+  {
+    "id": "cinder",
+    "name": "CINDER",
+    "hp": 95,
+    "speed": 205,
+    "weapon": "flamer",
+    "color": "#FF843E",
+    "description": "Feuerherz • +15 % Brandschaden",
+    "element_bonus": 0.15,
+    "role": "FLAMMENALCHEMISTIN",
+    "melee_bonus": 0,
+    "attack_speed_bonus": 0,
+    "crit_bonus": 0,
+    "allowed_weapons": [
+      "flamer"
+    ],
+    "rarity": "EPISCH",
+    "unlock": {
+      "case": "crew"
+    },
+    "skill": "INFERNO",
+    "cost": 280,
+    "skin": "#C78B69",
+    "hair": "#E9442C"
+  },
+  {
+    "id": "frosty",
+    "name": "FROSTY",
+    "hp": 110,
+    "speed": 190,
+    "weapon": "cryo",
+    "color": "#89EDFF",
+    "description": "Eiszeit • +20 % Verlangsamungsdauer",
+    "slow_bonus": 0.2,
+    "role": "FROSTJÄGERIN",
+    "melee_bonus": 0,
+    "attack_speed_bonus": 0,
+    "crit_bonus": 0,
+    "allowed_weapons": [
+      "cryo"
+    ],
+    "rarity": "EPISCH",
+    "unlock": {
+      "case": "crew"
+    },
+    "skill": "ABSOLUTER NULLPUNKT",
+    "cost": 300,
+    "skin": "#E7B8A0",
+    "hair": "#DBEAF3"
+  },
+  {
+    "id": "volt",
+    "name": "VOLT",
+    "hp": 90,
+    "speed": 220,
+    "weapon": "tesla",
+    "color": "#68E7E0",
+    "description": "Hochspannung • +15 % Angriffstempo",
+    "attack_speed_bonus": 0.15,
+    "role": "STROMBÄNDIGER",
+    "melee_bonus": 0,
+    "crit_bonus": 0,
+    "allowed_weapons": [
+      "tesla"
+    ],
+    "rarity": "EPISCH",
+    "unlock": {
+      "case": "crew"
+    },
+    "skill": "ÜBERSPANNUNG",
+    "cost": 320,
+    "skin": "#BF967B",
+    "hair": "#D9E7C3"
+  },
+  {
+    "id": "rook",
+    "name": "ROOK",
+    "hp": 145,
+    "speed": 170,
+    "weapon": "lance",
+    "color": "#8BAEFF",
+    "description": "Stahlwacht • +2 Basis-Rüstung",
+    "armor": 2,
+    "role": "SCHILDWÄCHTER",
+    "melee_bonus": 0,
+    "attack_speed_bonus": 0,
+    "crit_bonus": 0,
+    "allowed_weapons": [
+      "lance"
+    ],
+    "rarity": "EPISCH",
+    "unlock": {
+      "case": "crew"
+    },
+    "skill": "BASTION",
+    "cost": 340,
+    "skin": "#A4B3CE",
+    "hair": "#505872"
+  },
+  {
+    "id": "nyx",
+    "name": "NYX",
+    "hp": 85,
+    "speed": 245,
+    "weapon": "chakram",
+    "color": "#E875EA",
+    "description": "Mondklinge • +8 % kritische Chance",
+    "crit_bonus": 0.08,
+    "role": "PHASENTÄNZERIN",
+    "melee_bonus": 0,
+    "attack_speed_bonus": 0,
+    "allowed_weapons": [
+      "chakram"
+    ],
+    "rarity": "EPISCH",
+    "unlock": {
+      "case": "crew"
+    },
+    "skill": "MONDTANZ",
+    "cost": 360,
+    "skin": "#CE9DAD",
+    "hair": "#E7B5F8"
+  },
+  {
+    "id": "viper",
+    "name": "VIPER",
+    "hp": 95,
+    "speed": 215,
+    "weapon": "venom",
+    "color": "#B2EB42",
+    "role": "GIFTJÄGERIN",
+    "description": "Giftspitzen • Blaster-Treffer vergiften 3 Sekunden",
+    "melee_bonus": 0,
+    "attack_speed_bonus": 0,
+    "crit_bonus": 0,
+    "allowed_weapons": [
+      "blaster"
+    ],
+    "rarity": "EPISCH",
+    "unlock": {
+      "case": "crew"
+    },
+    "poison_duration": 3.0,
+    "poison_dps": 2.0,
+    "skill": "GIFTNOVA",
+    "cost": 380,
+    "skin": "#B39C76",
+    "hair": "#233B29"
+  },
+  {
+    "id": "echo",
+    "name": "ECHO",
+    "hp": 110,
+    "speed": 205,
+    "weapon": "splitgun",
+    "color": "#FFAE45",
+    "role": "SCHALLBRECHER",
+    "description": "Schallkraft • +12 % Fernkampfschaden",
+    "ranged_bonus": 0.12,
+    "melee_bonus": 0,
+    "attack_speed_bonus": 0,
+    "crit_bonus": 0,
+    "allowed_weapons": [
+      "splitgun"
+    ],
+    "rarity": "EPISCH",
+    "unlock": {
+      "case": "crew"
+    },
+    "skill": "SCHALLBRUCH",
+    "cost": 400,
+    "skin": "#CD9370",
+    "hair": "#1D232B"
+  },
+  {
+    "id": "nova",
+    "name": "NOVA",
+    "hp": 105,
+    "speed": 200,
+    "weapon": "arc",
+    "color": "#FFE8A1",
+    "role": "LICHTSANITÄTERIN",
+    "description": "Erste Hilfe • Jeder 25. Kill heilt 3 HP",
+    "melee_bonus": 0,
+    "attack_speed_bonus": 0,
+    "crit_bonus": 0,
+    "allowed_weapons": [
+      "arc",
+      "blaster"
+    ],
+    "rarity": "EPISCH",
+    "unlock": {
+      "case": "crew"
+    },
+    "heal_every_kills": 25,
+    "heal_per_cycle": 3,
+    "skill": "LICHTQUELLE",
+    "cost": 420,
+    "skin": "#A9C3CE",
+    "hair": "#F4E4C1"
+  },
+  {
+    "id": "rivet",
+    "name": "RIVET",
+    "hp": 100,
+    "speed": 220,
+    "weapon": "rivetgun",
+    "color": "#6EDDD2",
+    "role": "NIETENJÄGER",
+    "description": "Schnellniet • +20 % Projektiltempo",
+    "projectile_bonus": 0.2,
+    "melee_bonus": 0,
+    "attack_speed_bonus": 0,
+    "crit_bonus": 0,
+    "allowed_weapons": [
+      "blaster"
+    ],
+    "rarity": "EPISCH",
+    "unlock": {
+      "case": "crew"
+    },
+    "skill": "NIETENSTURM",
+    "cost": 440,
+    "skin": "#BE987B",
+    "hair": "#775E40"
+  }
+]

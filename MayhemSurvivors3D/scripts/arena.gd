@@ -1,70 +1,149 @@
 extends Node3D
 const F=preload('res://scripts/mesh_factory.gd')
+const C=preload('res://scripts/catalog.gd')
+var index=0
+var world:Dictionary
 var rotors:Array=[]
+var movers:Array=[]
 var sun:DirectionalLight3D
+var settings:Environment
+var floor_material:ShaderMaterial
+var elapsed=0.0
+var rng=RandomNumberGenerator.new()
+func _init(id:int=0):index=clampi(id,0,9)
 func solid(at:Vector3,size:Vector3):
 	var body=StaticBody3D.new();body.position=at;body.collision_layer=1;body.collision_mask=0
 	var shape=CollisionShape3D.new();var box=BoxShape3D.new();box.size=size;shape.shape=box;body.add_child(shape);add_child(body)
 func _ready():
-	var environment=WorldEnvironment.new();var settings=Environment.new();settings.background_mode=Environment.BG_COLOR;settings.background_color=Color('#101523');settings.ambient_light_source=Environment.AMBIENT_SOURCE_COLOR;settings.ambient_light_color=Color('#B1B6D7');settings.ambient_light_energy=.48;settings.tonemap_mode=Environment.TONE_MAPPER_LINEAR;environment.environment=settings;add_child(environment)
-	sun=DirectionalLight3D.new();sun.rotation_degrees=Vector3(-52,-28,0);sun.light_color=Color('#FFF0D7');sun.light_energy=1.15;sun.shadow_enabled=true;sun.directional_shadow_max_distance=65;add_child(sun)
-	for spec in [[Vector3(-12,5,-8),Color('#37D7D1')],[Vector3(13,5,6),Color('#D66D9B')]]:
-		var light=OmniLight3D.new();light.position=spec[0];light.light_color=spec[1];light.omni_range=19;light.light_energy=1.0;add_child(light)
+	C.init();world=C.worlds[index];rng.seed=91733+index
+	var palette=world.palette;var base:String=palette[0];var accent:String=palette[1];var dark:String=palette[2];var warm:String=palette[3]
+	var environment=WorldEnvironment.new();settings=Environment.new()
+	# A mesh sky avoids compatibility-renderer radiance allocations on mobile.
+	settings.background_mode=Environment.BG_COLOR;settings.background_color=Color(dark)
+	settings.ambient_light_source=Environment.AMBIENT_SOURCE_COLOR;settings.ambient_light_color=Color(warm);settings.ambient_light_energy=.42;settings.tonemap_mode=Environment.TONE_MAPPER_FILMIC;settings.reflected_light_source=Environment.REFLECTION_SOURCE_DISABLED;environment.environment=settings;add_child(environment)
+	var dome=SphereMesh.new();dome.radius=70;dome.height=140;dome.radial_segments=32;dome.rings=16
+	var backdrop=F.instance(dome,self);backdrop.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	var gradient=ShaderMaterial.new();gradient.shader=preload('res://assets/shaders/backdrop.gdshader');gradient.set_shader_parameter('sky_top',Color(dark));gradient.set_shader_parameter('horizon',Color(base).lightened(.08));backdrop.material_override=gradient
+	sun=DirectionalLight3D.new();sun.rotation_degrees=Vector3(-49,-32,0);sun.light_color=Color(warm);sun.light_energy=1.2;sun.shadow_enabled=true;sun.directional_shadow_max_distance=60;sun.shadow_bias=.1;sun.shadow_normal_bias=2.0;sun.directional_shadow_blend_splits=true;add_child(sun)
+	for spec in [[Vector3(-12,5,-8),Color(accent)],[Vector3(13,5,6),Color(warm)]]:
+		var light=OmniLight3D.new();light.position=spec[0];light.light_color=spec[1];light.omni_range=19;light.light_energy=1.8;add_child(light)
 	solid(Vector3(0,-.3,0),Vector3(42,.6,30))
 	for side in [-1,1]:solid(Vector3(side*20,1,0),Vector3(.8,2,29));solid(Vector3(0,1,side*14),Vector3(41,2,.8))
+	var ground=PlaneMesh.new();ground.size=Vector2(41,29);ground.subdivide_width=12;ground.subdivide_depth=8
+	var floor=F.instance(ground,self,Vector3(0,.01,0));floor_material=ShaderMaterial.new();floor_material.shader=preload('res://assets/shaders/terrain.gdshader');floor_material.set_shader_parameter('terrain',index);floor_material.set_shader_parameter('base_color',Color(base));floor_material.set_shader_parameter('accent',Color(accent));floor.material_override=floor_material
 	var parts=[]
-	parts.append(F.box(Vector3(0,-.2,0),Vector3(41,.4,29),'#27313D'))
-	for x in range(-4,5):
-		for z in range(-3,4):
-			var color=['#394654','#424C58','#35414F'][posmod(x+z*2,3)]
-			parts.append(F.box(Vector3(x*4.4,.015,z*3.8),Vector3(4.32,.03,3.72),color))
-	# Inset central service ring: real 3D metal, no bitmap arena background.
-	parts.append(F.tube(Vector3(0,.045,0),3.7,.07,'#202D36'))
-	parts.append(F.tube(Vector3(0,.088,0),3.45,.02,'#435B64'))
-	parts.append(F.tube(Vector3(0,.103,0),3.12,.02,'#34414B'))
-	for i in range(12):
-		var angle=i*TAU/12;var at=Vector3(sin(angle)*3.36,.13,cos(angle)*3.36)
-		parts.append(F.box(at,Vector3(.10,.025,.32),'#57A6A7',Vector3(0,angle,0),.2))
+	parts.append(F.box(Vector3(0,-.40,0),Vector3(42,.75,30),dark))
 	for side in [-1,1]:
-		parts.append(F.box(Vector3(side*20,1.0,0),Vector3(.65,2.0,28.5),'#202A35'))
-		parts.append(F.box(Vector3(0,1.0,side*14),Vector3(40,2.0,.65),'#202A35'))
-		parts.append(F.box(Vector3(side*19.3,.15,0),Vector3(.25,.25,27),'#C49A43'))
-		parts.append(F.box(Vector3(0,.15,side*13.3),Vector3(39,.25,.25),'#C49A43'))
-		parts.append(F.box(Vector3(side*19.6,1.8,0),Vector3(.13,.16,27),'#38C3CA',Vector3.ZERO,.45))
-		parts.append(F.box(Vector3(0,1.8,side*13.6),Vector3(39,.16,.13),'#4FC8C7',Vector3.ZERO,.45))
-		for x in [-15,-9,9,15]:
-			parts.append(F.box(Vector3(x,.22,side*13),Vector3(3.2,.35,.65),'#272C37'))
-			for i in range(5):parts.append(F.box(Vector3(x-1.3+i*.65,.415,side*13),Vector3(.28,.03,.68),'#D6A749',Vector3(0,-.4,0)))
-	# Distinct perimeter machinery leaves the playing surface open and readable.
+		parts.append(F.box(Vector3(side*20,.37,0),Vector3(.65,.74,29),dark))
+		parts.append(F.box(Vector3(0,.37,side*14),Vector3(40,.74,.65),dark))
+		parts.append(F.box(Vector3(side*19.7,.78,0),Vector3(.12,.06,28.5),accent,Vector3.ZERO,.2))
+		parts.append(F.box(Vector3(0,.78,side*13.7),Vector3(39.6,.06,.12),accent,Vector3.ZERO,.2))
+		for z in [-11,-6,0,6,11]:
+			parts.append(F.box(Vector3(side*19.8,1.3,z),Vector3(.47,2.1,.47),dark))
+			parts.append(F.box(Vector3(side*19.45,1.8,z),Vector3(.11,.35,.23),accent,Vector3.ZERO,.6))
+	# Authored service markings; a quiet central floor leaves room for combat.
 	for side in [-1,1]:
-		for z in [-9,-3,3,9]:
-			var at=Vector3(side*19,0,z)
-			parts.append(F.tube(at+Vector3(0,.75,0),.58,1.5,'#4A4D58'))
-			parts.append(F.tube(at+Vector3(0,1.35,0),.61,.12,'#D9A347'))
-			parts.append(F.tube(at+Vector3(0,.22,0),.61,.12,'#D9A347'))
-			parts.append(F.box(at+Vector3(-side*.59,.8,0),Vector3(.04,.55,.3),'#46E4CE',Vector3.ZERO,.9))
-	for x in [-12,-6,6,12]:
-		parts.append(F.box(Vector3(x,.8,-13),Vector3(2.4,1.6,1.3),'#4B4E5B'))
-		parts.append(F.box(Vector3(x,1.65,-13),Vector3(2.5,.15,1.4),'#262B35'))
-		parts.append(F.box(Vector3(x,1.05,-12.31),Vector3(1.7,.25,.05),'#67DFCA',Vector3.ZERO,.75))
-	for x in [-16,16]:
-		parts.append(F.tube(Vector3(x,2.0,-12),.65,4.0,'#2E535D'))
-		parts.append(F.tube(Vector3(x,3.9,-12),.78,.22,'#CE8B49'))
-		parts.append(F.tube(Vector3(x,1.9,-12),.70,2.7,'#3A9D98'))
+		for z in range(-10,12,4):parts.append(F.box(Vector3(side*18.6,.025,z),Vector3(.11,.015,1.6),warm))
+		for x in range(-16,18,4):parts.append(F.box(Vector3(x,.025,side*12.7),Vector3(1.6,.015,.11),warm))
+	var center_parts=[]
+	for i in range(24):
+		var a=i*TAU/24;center_parts.append(F.box(Vector3(sin(a)*4.1,.026,cos(a)*4.1),Vector3(.09,.015,.40),Color(accent).darkened(.35).to_html(false),Vector3(0,a,0)))
+	F.instance(F.compile_parts('center-'+str(index),center_parts),self)
+	# All theme geometry is outside the combat navigation area.
 	for side in [-1,1]:
-		parts.append(F.tube(Vector3(side*19.8,2.4,0),.19,27.5,'#71574A',-1,Vector3(PI/2,0,0)))
-		for z in [-10,-5,0,5,10]:parts.append(F.tube(Vector3(side*19.8,2.4,z),.28,.13,'#BBA27F',-1,Vector3(PI/2,0,0)))
-	parts.append(F.tube(Vector3(0,2.5,-13.7),.20,39,'#71574A',-1,Vector3(0,0,PI/2)))
-	for x in [-15,-10,-5,0,5,10,15]:parts.append(F.tube(Vector3(x,2.5,-13.7),.29,.13,'#BBA27F',-1,Vector3(0,0,PI/2)))
-	F.instance(F.compile_parts('arena-static',parts),self)
-	var stencil=Label3D.new();stencil.text='RF WORLDS';stencil.font_size=64;stencil.pixel_size=.012;stencil.modulate=Color(.74,.82,.83,.3);stencil.outline_size=0;stencil.position=Vector3(0,.15,0);stencil.rotation.x=-PI/2;add_child(stencil)
-	for side in [-1,1]:
-		var rotor=Node3D.new();rotor.position=Vector3(side*18.9,1.2,side*11);rotor.rotation.z=PI*.5;add_child(rotor)
-		var blades=[]
-		for i in range(4):
-			var angle=i*TAU/4
-			blades.append(F.box(Vector3(sin(angle)*.55,0,cos(angle)*.55),Vector3(.30,.12,.95),'#3A8E93',Vector3(0,angle,0)))
-		blades.append(F.tube(Vector3.ZERO,.24,.17,'#AFB2AF'))
-		F.instance(F.compile_parts('rotor',blades),rotor);rotors.append(rotor)
+		for slot in range(5):
+			var at=Vector3(side*22.2,0,-12+slot*6)
+			prop(parts,at,slot,side,accent,dark,warm)
+		for slot in range(6):
+			var at=Vector3(-17+slot*7,0,side*17)
+			prop(parts,at,slot,side,accent,dark,warm)
+	background(parts,accent,dark,warm)
+	F.instance(F.compile_parts('world-'+str(index),parts),self)
+	var sign=Label3D.new();sign.text=world.name;sign.font=preload('res://assets/fonts/BarlowCondensed-Bold.ttf');sign.font_size=48;sign.pixel_size=.012;sign.outline_size=0;sign.modulate=Color(accent);sign.position=Vector3(0,2.3,-16.3);add_child(sign)
+	if index in [2,6]:
+		var water=PlaneMesh.new();water.size=Vector2(140,110);water.subdivide_width=50;water.subdivide_depth=40
+		var node=F.instance(water,self,Vector3(0,-.9,0));var mat=ShaderMaterial.new();mat.shader=preload('res://assets/shaders/water.gdshader');mat.set_shader_parameter('tint',Color('#163746') if index==2 else Color('#152B43'));node.material_override=mat
+	# Ambient motes have a bounded, single MultiMesh draw call.
+	var motes=MultiMeshInstance3D.new();var mm=MultiMesh.new();mm.transform_format=MultiMesh.TRANSFORM_3D;mm.use_colors=true
+	var speck=SphereMesh.new();speck.radius=.035 if index!=5 else .055;speck.height=speck.radius*2;speck.radial_segments=6;speck.rings=3;mm.mesh=speck;mm.instance_count=36;motes.multimesh=mm;motes.material_override=F.mat(accent,.3);motes.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF;add_child(motes)
+	for i in range(mm.instance_count):mm.set_instance_transform(i,Transform3D(Basis.IDENTITY,Vector3(rng.randf_range(-20,20),rng.randf_range(1,7),rng.randf_range(-14,14))));mm.set_instance_color(i,Color(warm))
+	movers.append({'node':motes,'type':'motes'})
+func prop(parts:Array,at:Vector3,slot:int,side:int,accent:String,dark:String,warm:String):
+	var steel='#697481';var rust='#85634A'
+	match index:
+		0:
+			parts.append(F.box(at+Vector3(0,.4,0),Vector3(3.0,.8,2.5),dark))
+			for j in range(4):
+				parts.append(F.box(at+Vector3((j%2)*1.0-.5,.9+(j/2)*.7,.1),Vector3(1.5,.65,1.15),rust if j%2==0 else steel,Vector3(0,(j-.5)*.24,.08)))
+			parts.append(F.tube(at+Vector3(0,2.3,.5),.18,3.8,steel,-1,Vector3(0,0,.7)))
+		1:
+			parts.append(F.tube(at+Vector3(0,.3,0),1.0,.6,dark));parts.append(F.tube(at+Vector3(0,1.9,0),.82,2.7,accent,-1,Vector3.ZERO,.15))
+			for y in [.3,1.0,2.7,3.6]:parts.append(F.tube(at+Vector3(0,y,0),1.08,.16,steel))
+			for x in [-.8,.8]:
+				for z in [-.5,.5]:parts.append(F.box(at+Vector3(x,1.9,z),Vector3(.18,3.4,.20),dark))
+			parts.append(F.tube(at+Vector3(0,3.9,0),.26,.60,rust));fan(at+Vector3(0,3.6,0),accent)
+		2:
+			var color=['#344F67','#805248','#497477'][slot%3]
+			parts.append(F.box(at+Vector3(0,1.4,0),Vector3(4.5,2.8,2.7),color))
+			for j in range(7):parts.append(F.box(at+Vector3(-1.9+j*.63,1.4,-1.37),Vector3(.10,2.5,.07),Color(color).lightened(.1).to_html(false)))
+			parts.append(F.box(at+Vector3(0,2.86,0),Vector3(4.6,.12,2.8),steel))
+			for face in [-1,1]:
+				for j in range(7):parts.append(F.box(at+Vector3(-1.9+j*.63,1.4,face*1.38),Vector3(.09,2.55,.10),Color(color).lightened(.1).to_html(false)))
+				for x in [-2.18,2.18]:parts.append(F.box(at+Vector3(x,1.4,face*1.32),Vector3(.16,2.85,.18),steel))
+				parts.append(F.box(at+Vector3(0,1.6,face*1.45),Vector3(1.0,.38,.04),dark))
+		3:
+			parts.append(F.box(at+Vector3(0,1.4,0),Vector3(3.7,2.8,2.7),dark))
+			parts.append(F.box(at+Vector3(0,1.5,-1.4),Vector3(2.4,1.9,.12),accent,Vector3.ZERO,.5))
+			for j in range(6):parts.append(F.box(at+Vector3(-1+j*.4,1.5,-1.5),Vector3(.12,2.0,.12),steel))
+			parts.append(F.tube(at+Vector3(.8,3.6,.6),.48,2.5,rust));fan(at+Vector3(-1,2.8,0),warm)
+		4:
+			parts.append(F.tube(at+Vector3(0,.1,0),1.6,.25,dark))
+			for j in range(5):
+				var a=j*TAU/5;var off=Vector3(cos(a),0,sin(a));parts.append(F.segment(at+off*.4,at+off*.8+Vector3.UP*(2+j%2),.12,'#586F45'));parts.append(F.ball(at+off*.8+Vector3.UP*(2.5+j%2),Vector3(1.7,.66,1.4),accent if j%2==0 else '#648B55'))
+		5,7:
+			for j in range(5):
+				var off=Vector3((j%3-1)*.7,1.0+(j%3)*.5,(j/3)*.9-.5)
+				parts.append(F.tube(at+off,.50,2+float(j%3),accent if j%2==0 else warm,0,Vector3(.1*j,0,(j-2)*.12),.05))
+		6:
+			parts.append(F.box(at+Vector3(0,.4,0),Vector3(2.7,.8,2.7),dark));parts.append(F.tube(at+Vector3(0,2.6,0),.18,4.4,steel))
+			for y in [1.5,2.1,2.7,3.3]:parts.append(F.tube(at+Vector3(0,y,0),.72,.13,accent,-1,Vector3.ZERO,.3))
+			fan(at+Vector3(0,5.0,0),warm)
+		8:
+			parts.append(F.box(at+Vector3(0,1.2,0),Vector3(3.8,2.4,2.6),dark))
+			parts.append(F.tube(at+Vector3(0,3.0,0),2.6,1.2,accent,0))
+			for j in range(5):parts.append(F.ball(at+Vector3(-1.6+j*.8,2.4,-1.4),Vector3(.18,.18,.18),warm,Vector3.ZERO,.4))
+		9:
+			parts.append(F.tube(at+Vector3(0,.4,0),1.6,.8,dark))
+			var pivot=Node3D.new();pivot.position=at+Vector3.UP*2.7;add_child(pivot)
+			F.part(pivot,F.tube(Vector3.ZERO,1.25,2.8,accent,0,Vector3(0,0,.12),.1));movers.append({'node':pivot,'type':'float','base':pivot.position,'phase':float(slot)})
+func fan(at:Vector3,accent:String):
+	var n=Node3D.new();n.position=at;add_child(n);var p=[]
+	for i in range(4):
+		var a=i*TAU/4;p.append(F.box(Vector3(sin(a)*.58,0,cos(a)*.58),Vector3(.30,.12,.95),accent,Vector3(0,a,0)))
+	p.append(F.tube(Vector3.ZERO,.23,.22,'#B3BAC1'));F.instance(F.compile_parts('fan-'+str(index),p),n);rotors.append(n)
+func background(parts:Array,accent:String,dark:String,warm:String):
+	# Layered silhouettes form an actual distant 3D skyline rather than a wallpaper.
+	for i in range(22):
+		var a=i*TAU/22;var at=Vector3(sin(a)*rng.randf_range(34,48),-2,cos(a)*rng.randf_range(27,36));var h=rng.randf_range(5,15)
+		if index in [4,5,7,9]:
+			parts.append(F.tube(at+Vector3.UP*h*.5,rng.randf_range(3,5),h,Color(dark).lightened(.035).to_html(false),0,Vector3(0,0,rng.randf_range(-.15,.15))))
+		else:
+			parts.append(F.box(at+Vector3.UP*h*.5,Vector3(rng.randf_range(3,6),h,4),dark))
+			for j in range(2,8,2):parts.append(F.box(at+Vector3(0,j,-2.03),Vector3(2,.12,.03),Color(accent).darkened(.4).to_html(false),Vector3.ZERO,.1))
+	if index==2:
+		for x in [-28,28]:
+			parts.append(F.box(Vector3(x,7,-24),Vector3(1,14,1),warm));parts.append(F.box(Vector3(x*.5,14,-24),Vector3(absf(x)+4,.8,.8),warm))
+	if index==8:
+		var wheel=Node3D.new();wheel.position=Vector3(0,9,-29);add_child(wheel);var p=[]
+		for i in range(16):
+			var a=i*TAU/16;var b=(i+1)*TAU/16
+			var v=Vector3(sin(a)*7,cos(a)*7,0);var to=Vector3(sin(b)*7,cos(b)*7,0)
+			p.append(F.segment(v,to,.12,accent));p.append(F.segment(Vector3.ZERO,v,.07,warm));p.append(F.ball(v,Vector3(.35,.35,.35),warm,Vector3.ZERO,.5))
+		F.instance(F.compile_parts('ferris',p),wheel);movers.append({'node':wheel,'type':'wheel'})
 func animate(dt:float):
-	for rotor in rotors:rotor.rotate_y(dt*1.1)
+	elapsed+=dt
+	for rotor in rotors:rotor.rotate_y(dt*.9)
+	for mover in movers:
+		if mover.type=='wheel':mover.node.rotate_z(dt*.10)
+		elif mover.type=='float':mover.node.position.y=mover.base.y+sin(elapsed*.9+mover.phase)*.24;mover.node.rotate_y(dt*.22)
+		else:mover.node.position=Vector3(sin(elapsed*.2)*.5,-fmod(elapsed*.18,5),cos(elapsed*.16)*.5)

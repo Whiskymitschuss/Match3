@@ -1,0 +1,19 @@
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+PASS Hostile projectile physically hits the player
+PASS Animated hazard applies real area damage
+PASS Hazards pause with the game
+PASS Area damage can genuinely be dodged
+PASS Frost projectiles slow actual enemies
+PASS Viper applies damage over time
+PASS Steelfist regenerates health
+PASS Rook special grants a temporary guard
+PASS Nova special genuinely heals
+PASS Endless continues past the tenth wave
+PASS Endless scales past campaign length
+PASS Locked worlds cannot start in progression mode
+PASS Campaign victory awards coins and unlocks the next world
+PASS Result rewards cannot be collected twice
+PASS Free test mode cannot inflate the progression wallet
+PASS Insufficient funds never spend or upgrade
+3D SYSTEMS RESULT 16 passed, 0 failed

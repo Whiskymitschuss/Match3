@@ -4,8 +4,8 @@ var steps=0
 var wave_log=[]
 func _initialize():call_deferred('run')
 func run():
-	g=load('res://scenes/main.tscn').instantiate();g.test_mode=true;g.save_path='user://test3d-campaign.json';DirAccess.remove_absolute(g.save_path);root.add_child(g);g.input_override=true;g.start_run(13821)
-	for i in range(24000):
+	g=load('res://scenes/main.tscn').instantiate();g.test_mode=true;g.save_path='user://test3d-campaign.json';DirAccess.remove_absolute(g.save_path);DirAccess.remove_absolute(g.save_path+'.bak');root.add_child(g);g.input_override=true;g.start_run(13821)
+	for i in range(48000):
 		steps=i
 		if g.state==g.State.UPGRADE:
 			wave_log.append({'wave':g.wave,'seconds':g.run_time,'hp':g.hp,'kills':g.kills,'coins':g.coins})
@@ -19,9 +19,9 @@ func run():
 		var close=0
 		for enemy in g.enemies:
 			if enemy.position.distance_to(g.hero.position)<4.4:close+=1
-		if close>=2 or (g.wave==5 and close>=1):g.special()
+		if close>=2 or (g.wave%2==0 and close>=1):g.special()
 		await physics_frame
-	assert(g.state==g.State.WIN,'All five actual waves must finish within the simulation budget')
-	assert(wave_log.size()==4 and g.wave==5 and g.wins>=1 and g.kills>=65)
+	assert(g.state==g.State.WIN,'All ten actual waves must finish within the simulation budget')
+	assert(wave_log.size()==9 and g.wave==10 and g.wins>=1 and g.kills>=200)
 	print('3D CAMPAIGN PASS: ',JSON.stringify({'wave':g.wave,'steps':steps,'seconds':g.run_time,'hp':g.hp,'kills':g.kills,'coins':g.coins,'skill_uses':g.skill_uses,'waves':wave_log}))
-	g.free();await process_frame;DirAccess.remove_absolute('user://test3d-campaign.json');quit()
+	g.free();await process_frame;DirAccess.remove_absolute('user://test3d-campaign.json');DirAccess.remove_absolute('user://test3d-campaign.json.bak');quit()

@@ -1,0 +1,146 @@
+{
+  "package": "com.rfworlds.mayhemsurvivors.prototype3d",
+  "version": "0.2.0-3d-beta",
+  "bytes": 32932320,
+  "sha256": "8d9ef09b7e4ea540004e6d87fd7490273ca87fb2cc7d124d8b9552d6184ecdb6",
+  "signature_v2": true,
+  "native_abi": "arm64-v8a",
+  "elf_and_zip_alignment_16kb": true,
+  "internet_permission": false,
+  "separate_from_2d_app": true,
+  "physical_android_test": "not performed",
+  "content": {
+    "native_fighters": 15,
+    "arenas": 10,
+    "regular_enemy_types": 20,
+    "map_final_bosses": 10,
+    "additional_boss": "Breaker Axel",
+    "waves_per_campaign": 10,
+    "boss_every_waves": 2,
+    "endless_mode": true,
+    "offline_collection_and_workshop": true,
+    "normal_start": "0 coins, Sparky + Bruiser, world 1",
+    "free_test_unlocks_all_temporarily": true
+  },
+  "verification": {
+    "content_assertions": 114,
+    "fighter_weapons_with_actual_damage": 15,
+    "systems_assertions": 16,
+    "native_touch_assertions": 30,
+    "native_touch_window_sizes": [
+      "1280x720",
+      "1600x720",
+      "2560x1440"
+    ],
+    "actual_exported_resources_verified": true,
+    "complete_campaigns_from_apk_resources": 10,
+    "campaign_waves_completed": 100,
+    "campaign_results": [
+      {
+        "hp": 110.0,
+        "kills": 215,
+        "reward": 460,
+        "seconds": 189.016666666709,
+        "unlocked": 1,
+        "wallet": 460,
+        "world": 0
+      },
+      {
+        "hp": 110.0,
+        "kills": 217,
+        "reward": 444,
+        "seconds": 185.433333333373,
+        "unlocked": 2,
+        "wallet": 904,
+        "world": 1
+      },
+      {
+        "hp": 110.0,
+        "kills": 215,
+        "reward": 454,
+        "seconds": 182.800000000038,
+        "unlocked": 3,
+        "wallet": 1358,
+        "world": 2
+      },
+      {
+        "hp": 110.0,
+        "kills": 215,
+        "reward": 448,
+        "seconds": 178.466666666701,
+        "unlocked": 4,
+        "wallet": 1806,
+        "world": 3
+      },
+      {
+        "hp": 110.0,
+        "kills": 217,
+        "reward": 447,
+        "seconds": 200.850000000052,
+        "unlocked": 5,
+        "wallet": 2253,
+        "world": 4
+      },
+      {
+        "hp": 110.0,
+        "kills": 231,
+        "reward": 467,
+        "seconds": 199.033333333384,
+        "unlocked": 6,
+        "wallet": 2720,
+        "world": 5
+      },
+      {
+        "hp": 87.4,
+        "kills": 219,
+        "reward": 446,
+        "seconds": 205.883333333389,
+        "unlocked": 7,
+        "wallet": 3166,
+        "world": 6
+      },
+      {
+        "hp": 110.0,
+        "kills": 219,
+        "reward": 443,
+        "seconds": 203.466666666721,
+        "unlocked": 8,
+        "wallet": 3609,
+        "world": 7
+      },
+      {
+        "hp": 110.0,
+        "kills": 215,
+        "reward": 442,
+        "seconds": 205.300000000056,
+        "unlocked": 9,
+        "wallet": 4051,
+        "world": 8
+      },
+      {
+        "hp": 110.0,
+        "kills": 225,
+        "reward": 470,
+        "seconds": 211.850000000061,
+        "unlocked": 9,
+        "wallet": 4521,
+        "world": 9
+      }
+    ],
+    "no_invulnerability_or_extra_combat_bonuses_in_campaign_pilot": true,
+    "native_gallery_frames": 26,
+    "native_capture_frames": 240,
+    "native_capture_physics_steps": 480,
+    "native_capture_shutdown_errors": 0,
+    "physical_android_test": "not performed"
+  },
+  "art_status": "Procedural stylized 3D meshes, animated with pivots; beta quality. Not finished high-end production models.",
+  "limitations": [
+    "No full clothing/head/shoes customization",
+    "No daily/weekly tasks or pass in this 3D beta",
+    "No online leaderboard or account sync",
+    "No restore of an interrupted run",
+    "Phone installation, performance, heat and battery tests remain"
+  ],
+  "original_2d_and_website_unchanged": true
+}

@@ -1,6 +1,6 @@
 extends Node3D
 const F=preload('res://scripts/mesh_factory.gd')
-const WAVE_CODE='shader_type spatial; render_mode unshaded, cull_disabled, depth_draw_never, blend_add; uniform vec4 tint:source_color=vec4(0.1,0.9,0.9,1.0); uniform float phase=0.0; uniform float opacity=1.0; uniform int shape=0; void fragment(){vec2 p=UV*2.0-1.0;float r=length(p);float front=0.12+0.83*phase;float wave=exp(-pow((r-front)/0.12,2.0));float a=(0.10+wave*0.65)*smoothstep(1.0,0.94,r);if(shape==1){a=pow(max(0.0,1.0-p.x*p.x),1.4)*(0.18+0.65*pow(0.5+0.5*cos((UV.y-phase)*12.56),2.0))*pow(sin(UV.y*3.14159),0.3);}ALBEDO=tint.rgb;EMISSION=tint.rgb*0.6;ALPHA=a*tint.a*opacity;}'
+const WAVE_CODE='shader_type spatial; render_mode unshaded, cull_disabled, depth_draw_never, blend_add; uniform vec4 tint:source_color=vec4(0.1,0.9,0.9,1.0); uniform float phase=0.0; uniform float opacity=1.0; uniform int shape=0; uniform bool ring_only=false; void fragment(){vec2 p=UV*2.0-1.0;float r=length(p);float front=0.12+0.83*phase;float wave=exp(-pow((r-front)/0.12,2.0));float a=(0.10+wave*0.65)*smoothstep(1.0,0.94,r);if(shape==1){a=pow(max(0.0,1.0-p.x*p.x),1.4)*(0.18+0.65*pow(0.5+0.5*cos((UV.y-phase)*12.56),2.0))*pow(sin(UV.y*3.14159),0.3);}if(ring_only){a=wave*0.85*smoothstep(1.0,0.96,r);}ALBEDO=tint.rgb;EMISSION=tint.rgb*0.6;ALPHA=a*tint.a*opacity;}'
 static var shader:Shader
 static var flat:PlaneMesh
 var pulses:Array=[]
@@ -55,3 +55,15 @@ func clear():
 		for item in list:
 			if is_instance_valid(item.node):item.node.queue_free()
 		list.clear()
+
+func strike(at:Vector3,radius:float,color:Color,facing:Vector3,spread:float=0.0):
+	var node=warning(radius,color,0,spread);node.position=at+Vector3.UP*.12;node.rotation.y=atan2(-facing.x,-facing.z);pulses.append({'node':node,'age':0.0,'life':.42})
+	burst(at+Vector3.UP*.3,color,10,3)
+func beam(from:Vector3,to:Vector3,color:Color):
+	if sparks.size()>40:return
+	var normal=from.direction_to(to).cross(Vector3.UP)
+	for i in range(4):
+		var a=from.lerp(to,i/4.0)+normal*(.12*sin(i*8+game.clock*50) if i>0 else 0.0)
+		var b=from.lerp(to,(i+1)/4.0)+normal*(.12*sin((i+1)*8+game.clock*50) if i<3 else 0.0)
+		var node=MeshInstance3D.new();var mesh=BoxMesh.new();mesh.size=Vector3(.045,.045,a.distance_to(b));node.mesh=mesh;node.material_override=F.mat(color.to_html(false),1.2);node.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF;add_child(node);node.position=(a+b)*.5;node.look_at(b,Vector3.FORWARD if absf(a.direction_to(b).dot(Vector3.UP))>.95 else Vector3.UP)
+		sparks.append({'node':node,'velocity':Vector3.ZERO,'life':.16,'full':.16})

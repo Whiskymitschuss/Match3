@@ -1,0 +1,202 @@
+[
+  {
+    "id": "grunt",
+    "name": "SCHROTTBEISSER",
+    "role": "slash",
+    "color": "#8FBC66",
+    "hp": 25,
+    "speed": 2.4,
+    "damage": 8,
+    "first": 1
+  },
+  {
+    "id": "runner",
+    "name": "ROTFETZER",
+    "role": "charge",
+    "color": "#DA627F",
+    "hp": 29,
+    "speed": 3.8,
+    "damage": 9,
+    "first": 3
+  },
+  {
+    "id": "brute",
+    "name": "BRECHER",
+    "role": "slam",
+    "color": "#9170BC",
+    "hp": 37,
+    "speed": 1.8,
+    "damage": 10,
+    "first": 4
+  },
+  {
+    "id": "spitter",
+    "name": "SÄURESPUCKER",
+    "role": "spit",
+    "color": "#A4D147",
+    "hp": 45,
+    "speed": 2.4,
+    "damage": 11,
+    "first": 5
+  },
+  {
+    "id": "drone",
+    "name": "SCHILDDROHNE",
+    "role": "fan",
+    "color": "#53BBC8",
+    "hp": 53,
+    "speed": 2.4,
+    "damage": 12,
+    "first": 6
+  },
+  {
+    "id": "bombling",
+    "name": "ZÜNDLING",
+    "role": "explode",
+    "color": "#D79043",
+    "hp": 21,
+    "speed": 2.4,
+    "damage": 13,
+    "first": 7
+  },
+  {
+    "id": "longshot",
+    "name": "FERNSCHÜTZE",
+    "role": "snipe",
+    "color": "#709DC5",
+    "hp": 29,
+    "speed": 2.4,
+    "damage": 8,
+    "first": 8
+  },
+  {
+    "id": "hexling",
+    "name": "HEXWICHT",
+    "role": "hex",
+    "color": "#9F78D4",
+    "hp": 37,
+    "speed": 2.4,
+    "damage": 9,
+    "first": 2
+  },
+  {
+    "id": "slicer",
+    "name": "SICHELSCHRECK",
+    "role": "zigzag",
+    "color": "#DA728B",
+    "hp": 45,
+    "speed": 3.8,
+    "damage": 10,
+    "first": 3
+  },
+  {
+    "id": "lurker",
+    "name": "SCHATTENLAUERER",
+    "role": "blink",
+    "color": "#787AAE",
+    "hp": 53,
+    "speed": 2.4,
+    "damage": 11,
+    "first": 4
+  },
+  {
+    "id": "shieldbug",
+    "name": "PANZERKÄFER",
+    "role": "shield",
+    "color": "#6EA692",
+    "hp": 21,
+    "speed": 2.4,
+    "damage": 12,
+    "first": 5
+  },
+  {
+    "id": "medic",
+    "name": "SPORENMEDIK",
+    "role": "heal",
+    "color": "#82B776",
+    "hp": 29,
+    "speed": 2.4,
+    "damage": 13,
+    "first": 6
+  },
+  {
+    "id": "mortar",
+    "name": "MÖRSERWICHT",
+    "role": "mortar",
+    "color": "#CCAB70",
+    "hp": 37,
+    "speed": 1.8,
+    "damage": 8,
+    "first": 7
+  },
+  {
+    "id": "frostling",
+    "name": "FROSTGEIST",
+    "role": "frost",
+    "color": "#90D6E8",
+    "hp": 45,
+    "speed": 2.4,
+    "damage": 9,
+    "first": 8
+  },
+  {
+    "id": "roller",
+    "name": "STACHELRAD",
+    "role": "roll",
+    "color": "#BA8369",
+    "hp": 53,
+    "speed": 2.4,
+    "damage": 10,
+    "first": 2
+  },
+  {
+    "id": "leech",
+    "name": "BLUTFLEDER",
+    "role": "leech",
+    "color": "#B57791",
+    "hp": 21,
+    "speed": 3.8,
+    "damage": 11,
+    "first": 3
+  },
+  {
+    "id": "summoner",
+    "name": "KNOCHENRUFER",
+    "role": "summon",
+    "color": "#B4A9A0",
+    "hp": 29,
+    "speed": 2.4,
+    "damage": 12,
+    "first": 4
+  },
+  {
+    "id": "pyro",
+    "name": "GLUTSTACHEL",
+    "role": "burst",
+    "color": "#D2754D",
+    "hp": 37,
+    "speed": 2.4,
+    "damage": 13,
+    "first": 5
+  },
+  {
+    "id": "scrapling",
+    "name": "SCHROTTHAKEN",
+    "role": "hook",
+    "color": "#9BA6B3",
+    "hp": 45,
+    "speed": 2.4,
+    "damage": 8,
+    "first": 6
+  },
+  {
+    "id": "voltling",
+    "name": "LICHTBOGEN",
+    "role": "arc",
+    "color": "#98D1CB",
+    "hp": 53,
+    "speed": 2.4,
+    "damage": 9,
+    "first": 7
+  }
+]

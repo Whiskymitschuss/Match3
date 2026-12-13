@@ -1,13 +1,13 @@
 """Verify the standalone test APK and unpack its actual game resources for smoke tests."""
 from pathlib import Path
 import hashlib,json,os,struct,subprocess,zipfile
-R=Path(__file__).resolve().parents[1];apk=R/'builds/MayhemSurvivors-3D-Test-v0.1.0.apk';out=R/'tests/results';out.mkdir(exist_ok=True)
+R=Path(__file__).resolve().parents[1];apk=R/'builds/MayhemSurvivors-3D-Beta-v0.2.0.apk';out=R/'tests/results';out.mkdir(exist_ok=True)
 sdk=Path(os.environ.get('ANDROID_SDK_ROOT','/workspace/toolchain/android'))/'build-tools/36.1.0'
 def command(name,args):
  r=subprocess.run([str(x) for x in args],capture_output=True,text=True,timeout=90);(out/(name+'.log')).write_text(r.stdout+r.stderr);assert r.returncode==0,(name,r.stderr[-600:]);return r.stdout+r.stderr
 signature=command('apk-signature',[sdk/'apksigner','verify','--verbose','--print-certs',apk]);assert 'Verified using v2 scheme (APK Signature Scheme v2): true' in signature
 command('apk-zipalignment',[sdk/'zipalign','-c','-P','16','4',apk])
-manifest=command('apk-manifest',[sdk/'aapt2','dump','badging',apk]);assert "name='com.rfworlds.mayhemsurvivors.prototype3d'" in manifest and "versionCode='1'" in manifest and "application-label:'Mayhem 3D Test'" in manifest and 'android.permission.INTERNET' not in manifest
+manifest=command('apk-manifest',[sdk/'aapt2','dump','badging',apk]);assert "name='com.rfworlds.mayhemsurvivors.prototype3d'" in manifest and "versionCode='2'" in manifest and "application-label:'Mayhem 3D Test'" in manifest and 'android.permission.INTERNET' not in manifest
 with zipfile.ZipFile(apk) as z:
  assert z.testzip() is None
  names=z.namelist();native=[n for n in names if n.startswith('lib/') and n.endswith('.so')];assert len(native)==2 and all('/arm64-v8a/' in n for n in native)
@@ -19,7 +19,7 @@ with zipfile.ZipFile(apk) as z:
  with zipfile.ZipFile('/tmp/mayhem-3d-runtime.zip','w',zipfile.ZIP_DEFLATED) as pack:
   for name in names:
    if name.startswith('assets/'):pack.writestr(name[len('assets/'):],z.read(name))
-  for name in ['integration.gd','campaign.gd']:pack.writestr('tests/'+name,(R/'tests'/name).read_text())
-report={'package':'com.rfworlds.mayhemsurvivors.prototype3d','version':'0.1.0-3d-test','bytes':apk.stat().st_size,'sha256':hashlib.sha256(apk.read_bytes()).hexdigest(),'signature_v2':True,'native_abi':'arm64-v8a','elf_and_zip_alignment_16kb':True,'internet_permission':False,'separate_from_2d_app':True,'physical_android_test':'not performed'}
+  for name in ['content.gd','campaign.gd','weapons.gd','systems.gd','world_campaigns.gd']:pack.writestr('tests/'+name,(R/'tests'/name).read_text())
+report={'package':'com.rfworlds.mayhemsurvivors.prototype3d','version':'0.2.0-3d-beta','bytes':apk.stat().st_size,'sha256':hashlib.sha256(apk.read_bytes()).hexdigest(),'signature_v2':True,'native_abi':'arm64-v8a','elf_and_zip_alignment_16kb':True,'internet_permission':False,'separate_from_2d_app':True,'physical_android_test':'not performed'}
 (R.parent/'Downloads').mkdir(exist_ok=True)
-(R.parent/'Downloads/MAYHEM_3D_APK_QA.json').write_text(json.dumps(report,indent=2)+'\n');print(json.dumps(report,indent=2))
+(R.parent/'Downloads/MAYHEM_3D_BETA_APK_QA.json').write_text(json.dumps(report,indent=2)+'\n');print(json.dumps(report,indent=2))

@@ -1,0 +1,13 @@
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+PASS 10-wave world 0 / hp 110.0 / reward 460
+PASS 10-wave world 1 / hp 110.0 / reward 444
+PASS 10-wave world 2 / hp 110.0 / reward 454
+PASS 10-wave world 3 / hp 110.0 / reward 448
+PASS 10-wave world 4 / hp 110.0 / reward 447
+PASS 10-wave world 5 / hp 110.0 / reward 467
+PASS 10-wave world 6 / hp 87.4 / reward 446
+PASS 10-wave world 7 / hp 110.0 / reward 443
+PASS 10-wave world 8 / hp 110.0 / reward 442
+PASS 10-wave world 9 / hp 110.0 / reward 470
+3D WORLDS CAMPAIGN PASS [{"hp":110.0,"kills":215,"reward":460,"seconds":189.016666666709,"unlocked":1,"wallet":460,"world":0},{"hp":110.0,"kills":217,"reward":444,"seconds":185.433333333373,"unlocked":2,"wallet":904,"world":1},{"hp":110.0,"kills":215,"reward":454,"seconds":182.800000000038,"unlocked":3,"wallet":1358,"world":2},{"hp":110.0,"kills":215,"reward":448,"seconds":178.466666666701,"unlocked":4,"wallet":1806,"world":3},{"hp":110.0,"kills":217,"reward":447,"seconds":200.850000000052,"unlocked":5,"wallet":2253,"world":4},{"hp":110.0,"kills":231,"reward":467,"seconds":199.033333333384,"unlocked":6,"wallet":2720,"world":5},{"hp":87.4,"kills":219,"reward":446,"seconds":205.883333333389,"unlocked":7,"wallet":3166,"world":6},{"hp":110.0,"kills":219,"reward":443,"seconds":203.466666666721,"unlocked":8,"wallet":3609,"world":7},{"hp":110.0,"kills":215,"reward":442,"seconds":205.300000000056,"unlocked":9,"wallet":4051,"world":8},{"hp":110.0,"kills":225,"reward":470,"seconds":211.850000000061,"unlocked":9,"wallet":4521,"world":9}]

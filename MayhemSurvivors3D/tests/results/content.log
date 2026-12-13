@@ -1,0 +1,117 @@
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+PASS 15 heroes, 10 arenas and 20 regular enemies
+PASS New save starts at zero with two starter fighters
+PASS Native playable hero bruiser
+PASS Animated physical model and held weapon bruiser
+PASS Native playable hero sparky
+PASS Animated physical model and held weapon sparky
+PASS Native playable hero shade
+PASS Animated physical model and held weapon shade
+PASS Native playable hero twinkle
+PASS Animated physical model and held weapon twinkle
+PASS Native playable hero kicksy
+PASS Animated physical model and held weapon kicksy
+PASS Native playable hero steelfist
+PASS Animated physical model and held weapon steelfist
+PASS Native playable hero cinder
+PASS Animated physical model and held weapon cinder
+PASS Native playable hero frosty
+PASS Animated physical model and held weapon frosty
+PASS Native playable hero volt
+PASS Animated physical model and held weapon volt
+PASS Native playable hero rook
+PASS Animated physical model and held weapon rook
+PASS Native playable hero nyx
+PASS Animated physical model and held weapon nyx
+PASS Native playable hero viper
+PASS Animated physical model and held weapon viper
+PASS Native playable hero echo
+PASS Animated physical model and held weapon echo
+PASS Native playable hero nova
+PASS Animated physical model and held weapon nova
+PASS Native playable hero rivet
+PASS Animated physical model and held weapon rivet
+PASS Entire original fighter roster represented
+PASS Theme geometry, terrain shader and real shadows world 0
+PASS Theme geometry, terrain shader and real shadows world 1
+PASS Theme geometry, terrain shader and real shadows world 2
+PASS Theme geometry, terrain shader and real shadows world 3
+PASS Theme geometry, terrain shader and real shadows world 4
+PASS Theme geometry, terrain shader and real shadows world 5
+PASS Theme geometry, terrain shader and real shadows world 6
+PASS Theme geometry, terrain shader and real shadows world 7
+PASS Theme geometry, terrain shader and real shadows world 8
+PASS Theme geometry, terrain shader and real shadows world 9
+PASS Native collision floor
+PASS Physical player movement
+PASS Swept blaster projectiles hit native collision bodies
+PASS Pause freezes all gameplay
+PASS Readable windup grunt
+PASS Distinct attack releases grunt
+PASS Readable windup runner
+PASS Distinct attack releases runner
+PASS Readable windup brute
+PASS Distinct attack releases brute
+PASS Readable windup spitter
+PASS Distinct attack releases spitter
+PASS Readable windup drone
+PASS Distinct attack releases drone
+PASS Readable windup bombling
+PASS Distinct attack releases bombling
+PASS Readable windup longshot
+PASS Distinct attack releases longshot
+PASS Readable windup hexling
+PASS Distinct attack releases hexling
+PASS Readable windup slicer
+PASS Distinct attack releases slicer
+PASS Readable windup lurker
+PASS Distinct attack releases lurker
+PASS Readable windup shieldbug
+PASS Distinct attack releases shieldbug
+PASS Readable windup medic
+PASS Distinct attack releases medic
+PASS Readable windup mortar
+PASS Distinct attack releases mortar
+PASS Readable windup frostling
+PASS Distinct attack releases frostling
+PASS Readable windup roller
+PASS Distinct attack releases roller
+PASS Readable windup leech
+PASS Distinct attack releases leech
+PASS Readable windup summoner
+PASS Distinct attack releases summoner
+PASS Readable windup pyro
+PASS Distinct attack releases pyro
+PASS Readable windup scrapling
+PASS Distinct attack releases scrapling
+PASS Readable windup voltling
+PASS Distinct attack releases voltling
+PASS Three authored attack patterns boss 0
+PASS Three authored attack patterns boss 1
+PASS Three authored attack patterns boss 2
+PASS Three authored attack patterns boss 3
+PASS Three authored attack patterns boss 4
+PASS Three authored attack patterns boss 5
+PASS Three authored attack patterns boss 6
+PASS Three authored attack patterns boss 7
+PASS Three authored attack patterns boss 8
+PASS Three authored attack patterns boss 9
+PASS Telegraph cannot deal early damage
+PASS Leaving the footprint dodges the slam
+PASS Special damage, cooldown, stun and knockback
+PASS Physical coin collection
+PASS Upgrade and boss every second wave
+PASS Direct earned-coin fighter unlock
+PASS Random case gives a new fighter without duplicates
+PASS Permanent weapon upgrade
+PASS Visible weapon finish purchase
+PASS Atomic save round-trip with collection and progression
+PASS Corrupt primary save recovers from backup
+PASS Floating touch joystick
+PASS Second-finger skill keeps movement
+PASS Finger release clears movement
+PASS Case reward always has working back navigation
+PASS Swipe arena selection
+PASS Swipe fighter selection
+3D CONTENT RESULT 114 passed, 0 failed

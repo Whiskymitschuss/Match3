@@ -1,4 +1,4 @@
-package: name='com.rfworlds.mayhemsurvivors.prototype3d' versionCode='1' versionName='0.1.0-3d-test' platformBuildVersionName='16' platformBuildVersionCode='36' compileSdkVersion='36' compileSdkVersionCodename='16'
+package: name='com.rfworlds.mayhemsurvivors.prototype3d' versionCode='2' versionName='0.2.0-3d-beta' platformBuildVersionName='16' platformBuildVersionCode='36' compileSdkVersion='36' compileSdkVersionCodename='16'
 install-location:'auto'
 minSdkVersion:'24'
 targetSdkVersion:'36'
