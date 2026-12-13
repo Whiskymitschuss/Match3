@@ -1,0 +1,15 @@
+{
+  "roster": {
+    "heroes": 15,
+    "enemies": 20,
+    "bosses": 14,
+    "arenas": 10
+  },
+  "local_media_references_checked": 68,
+  "html_ids": 42,
+  "html_js_css_http_checks": "passed",
+  "gameplay_video": "8 seconds, H.264/AAC, 1280x720",
+  "portrait_source": "Rendered with the original Godot game UI and sprite assets",
+  "browser_visual_verification": "Not performed; no supported CUA browser runtime in this environment",
+  "production_deployment": "Not performed; existing hosting access not connected"
+}
