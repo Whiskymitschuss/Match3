@@ -28,9 +28,6 @@ func run():
  for hero in range(15):
   start(hero);g.vfx.ability(g.hero_ability.definition().id,g.player.position);g.vfx.update(.15);g.queue_redraw();await process_frame;await process_frame;await RenderingServer.frame_post_draw
   if hero==3:root.get_texture().get_image().save_png('res://tests/identity_twinkle.png')
- g.saved.collection.tickets.crew=1;g.garage.cases();g.garage.open_case('crew');await process_frame
- # test_mode skips animation; render a real committed receipt with production painter.
- g.backdrop('DEIN FUND WARTET','Dein gespeicherter Fund wird geöffnet.')
- var fx=Control.new();fx.set_script(preload('res://scripts/ui/case_opening.gd'));fx.garage=g.garage;fx.case_id='crew';fx.revision=g.ui_revision;fx.age=1.05;fx.set_process(false);fx.mouse_filter=Control.MOUSE_FILTER_IGNORE;g.ui_root.add_child(fx)
- await capture('identity_case')
+ g.saved.meta.coins=100;g.saved.collection.heroes=['bruiser','sparky'];g.saved.settings.reduced_motion=true;g.garage.cards();g.garage.cards();g.garage.open_pack();await process_frame
+ await capture('identity_card')
  g.free();await process_frame;Files.clear(path);quit()

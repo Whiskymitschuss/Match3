@@ -1,0 +1,27 @@
+Mayhem Survivors · Android 55 · 0.42.0-beta19
+MayhemSurvivors-v0.42.0-beta19-store.aab
+96119130 Bytes
+SHA-256 716932c34bceb2caa1cc36b2dfd7b8537670974f6c8599b90a778c6ab0b9871d
+
+Google Play App Bundle · com.rfworlds.mayhemsurvivors
+ARM64 · min SDK 24 · target SDK 36
+Bundletool 1.18.3 validiert, CRC und Signatur geprüft.
+Upload-Zertifikat wie bei Version 0.40.1-beta17, selbst signiert, ohne Zeitstempel.
+Keine Internetberechtigung. Kein Upload ausgeführt.
+
+64 Godot-Testsuiten im Verlauf der Entwicklung bestanden, einschließlich Wiederholungen nach Korrekturen.
+30 Eingabeprüfungen im Godot-Fenster mit Touch-Ereignissen. 1280 × 720, 2400 × 1080 und 1440 × 1080.
+Fünf Tests mit direkt aus dem AAB entpackten Spieldaten. Ein echter Android-Gerätetest steht aus.
+
+issue55_test 0 ['ISSUE55 RESULT 89 checks, 0 failed']
+card_navigation_test 0 ['CARD NAVIGATION RESULT 30 passed, 0 failed']
+feedback54_test 0 ['FEEDBACK RESULT 16 checks, 0 failed']
+abilities_test 0 ['ABILITIES RESULT 76 passed, 0 failed']
+first_arena_test 0 ['FIRST ARENA RESULT 168 passed, 0 failed; native_touch=false']
+
+Automatisierte Testläufe · Schrottplatz, Normal · Sparky mit 90 HP, Blaster Stufe 1, 0 Coins
+1. Niederlage in Welle 5 · 141 Kills · 3 min 25 s
+2. Niederlage in Welle 9 · 392 Kills · 7 min 19 s
+3. Sieg in Welle 10 · 487 Kills · 6 min 7 s
+
+Die Kartenvorschau zeigt ein Testprofil mit 250 Studio-Coins. Musik und Geräusche aus dem Spiel wurden der stummen Godot-Testaufnahme hinzugefügt.

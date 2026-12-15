@@ -1,0 +1,7 @@
+<de-DE>
+Kritische Treffer haben jetzt einen eigenen Comic-Schriftzug und eine neue Einschlaganimation. Schnelle Treffer am selben Ort zeigen eine gemeinsame Schadenszahl.
+
+Kombos, Wellenstarts, Münzen und Spezialfähigkeiten haben einen neuen Look. Eigener Schaden erscheint in Rot.
+
+Bleiben die Gegner auch bei vielen Treffern gut sichtbar? Schickt mir gern einen kurzen Clip mit Kämpfer, Welle und Handymodell.
+</de-DE>

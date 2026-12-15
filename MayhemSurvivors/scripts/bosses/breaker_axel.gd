@@ -1,4 +1,5 @@
 extends RefCounted
+const Fx=preload('res://scripts/combat/attack_fx.gd')
 # One deterministic controller, bounded floor hazards, no nodes or gameplay RNG per hit.
 const ART=preload('res://assets/enemies/breaker_axel.png')
 var game:Node2D
@@ -50,9 +51,10 @@ func begin_attack(id:String,e:Dictionary):
 	if direction==Vector2.ZERO:direction=Vector2.RIGHT
 	target=(origin+direction*float(data.charge_distance)).clamp(Vector2(90,90),Vector2(2310,1510)) if id=='charge' else origin+direction*95
 	dash_hit=false
+	e.boss_anim_start=game.run_time;e.boss_anim_warm=clock;e.boss_anim_release=-1.
 	game.sound('axel_warning')
 func recover():
-	stage='recovery';clock=float(data.recovery)*([.9,.8,.7][tier-1] if game.united.enabled else (.7 if tier==3 else 1.0));game.boss_warning=''
+	stage='recovery';clock=float(data.recovery)*([.74,.64,.56][tier-1] if game.united.enabled else (.7 if tier==3 else 1.0));game.boss_warning=''
 func warning_text() -> String:
 	if stage=='windup':return {'ring':'BODENSTOSS / DISTANZ SCHAFFEN','hammer':'PRESSLUFTHAMMER / MARKIERUNG VERLASSEN','charge':'ZOMBIE-ANSTURM / SEITLICH AUSWEICHEN'}[attack]+'  %.1f s' % maxf(0,clock)
 	if stage=='hammer':return 'PRESSLUFTHAMMER-RASEREI / ABSTAND HALTEN'
@@ -67,6 +69,7 @@ func update(dt:float):
 	if game.state!=game.State.COMBAT:return
 	var next=3 if e.hp/e.max_hp<=float(data.phases[1]) else (2 if e.hp/e.max_hp<=float(data.phases[0]) else 1)
 	if next>tier and (not game.united.enabled or stage not in ['windup','dash','hammer']):
+		game.camera_director.impulse(e.pos,.78)
 		tier=next;stage='phase';clock=(float(game.united.bosses.ladder.cadence.phase_pause) if game.united.enabled else 1.1);combo=false;game.sound('axel_rage')
 		game.encounters.warn('BREAKER AXEL / '+('WUTPHASE' if tier==3 else 'PHASE 2'));return
 	if float(e.get('steel_stun',0))>0:return
@@ -81,6 +84,8 @@ func update(dt:float):
 			if combo:combo=false;begin_attack('ring',e)
 			else:begin_attack((game.united.bosses.ladder['6'].sequence if game.united.enabled else ['ring','hammer','charge'])[pattern%3],e);pattern+=1
 		'windup':
+			e.boss_anim_release=game.run_time
+			game.camera_director.impulse(e.pos,.55)
 			match attack:
 				'ring':
 					if rings.size()>=2:rings.pop_front()
@@ -103,6 +108,7 @@ func add_crack(a:Vector2,b:Vector2,power:float):
 func velocity(e:Dictionary,normal:Vector2,dt:float) -> Vector2:
 	if stage=='dash':return e.pos.direction_to(target)*minf(float(data.charge_speed)*(1.15 if tier==3 else 1.0),e.pos.distance_to(target)/maxf(.0001,dt))
 	if stage in ['windup','hammer','phase']:return Vector2.ZERO
+	if game.united.enabled:return game.united.bosses.pursue(e,normal,tier,pattern,clock)
 	return normal*(1.28 if tier==3 else 1.0)
 func after_move(e:Dictionary,before:Vector2,after:Vector2):
 	if game.state!=game.State.COMBAT or stage!='dash':return
@@ -127,24 +133,10 @@ func update_hazards(dt:float):
 			if game.state!=game.State.COMBAT:return
 		if c.age>=c.warm+float(data.crack_duration):cracks.remove_at(i)
 func draw_floor():
-	for c in cracks:
-		var waves=preload('res://scripts/combat/high_attack_waves.gd')
-		if waves.enabled(game):
-			waves.corridor(game,c.a,c.b,22,c.age,c.warm,Color('#FF653B'));continue
-		var hot=c.age>=c.warm;var color=Color('#FF653B') if hot else Color('#FFD166')
-		game.draw_line(c.a,c.b,Color(color,.17),44,true)
-		game.draw_line(c.a,c.b,color,3,true)
-		var dir:Vector2=(c.b-c.a).normalized();var side=dir.orthogonal()
-		for i in range(1,7):
-			var at:Vector2=c.a.lerp(c.b,i/7.0)
-			game.draw_line(at-side*13,at+side*15+dir*10,color,3,true)
+	for c in cracks:Fx.dash(game,c.a,c.b,22,Fx.MAGMA,clampf(c.age/maxf(.01,c.warm),0,1),c.age>=c.warm)
 	for r in rings:
 		if r.radius<=r.max+float(data.ring_width):
-			var waves=preload('res://scripts/combat/high_attack_waves.gd')
-			if waves.enabled(game):
-				waves.ring(game,r.origin,minf(r.radius,r.max),float(data.ring_width),0,TAU-.001,Color('#FF713E'));continue
-			game.draw_arc(r.origin,minf(r.radius,r.max),0,TAU,64,Color('#FF713E'),float(data.ring_width)*2,true)
-			game.draw_arc(r.origin,minf(r.radius,r.max),0,TAU,64,Color('#FFE8AF'),4,true)
+			Fx.crescent(game,r.origin,minf(r.radius,r.max),float(data.ring_width),0,TAU,Fx.MAGMA,1.,Fx.time(game))
 	var e=actor()
 	if e.is_empty():return
 	if stage=='windup' and attack=='charge':
@@ -159,6 +151,6 @@ func intro():
 	game.label_at('BASIS: 1500 HP / 15 % RESISTENZ',Vector2(135,970),25,game.GOLD)
 	game.UISkin.panel(game,Rect2(760,285,1040,510),Color('#FF9F1C'))
 	game.label_at('„'+data.quote+'“',Vector2(800,315),43,game.GOLD)
-	game.label_at('PRESSLUFTHAMMER-RASEREI\nGelbe Kreisfläche verlassen. Mehrere Schläge!\n\nBODENSTOSS & ZOMBIE-ANSTURM\nSchockring ausweichen. Sturmspur seitlich verlassen.\n\nAB 40 % HP: WUTPHASE\nSchneller und stärker. Bodenrisse bleiben gefährlich.',Vector2(800,400),30)
+	game.label_at('PRESSLUFTHAMMER-RASEREI\nRaus aus den glühenden Rissen! Axel schlägt mehrmals zu.\n\nBODENSTOSS & ZOMBIE-ANSTURM\nSchockring ausweichen. Sturmspur seitlich verlassen.\n\nAB 40 % HP: WUTPHASE\nSchneller und stärker. Bodenrisse bleiben gefährlich.',Vector2(800,400),30)
 	game.label_at('75 Sekunden / Sieg öffnet den Shop für Welle %d\nBewegung, Ausweichen und Heilung bleiben entscheidend.' % (game.wave_number+1),Vector2(800,815),27,game.TEAL)
 	game.button('DER BODEN BEBT – LOS!',Vector2(800,930),Vector2(940,100),func():game.queue_ui_action(game.begin_wave),Color('#97502A'))

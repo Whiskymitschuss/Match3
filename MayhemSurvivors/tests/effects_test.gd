@@ -96,6 +96,7 @@ func run():
 	g.hero_ability.activate()
 	check(g.vfx.events.any(func(e):return e.kind=='crack'),'Bruiser ability emits shockwave ground effect')
 	g.selected=1;g.start_run();g.begin_wave()
+	g.spawn_enemy('grunt');g.enemies.back().pos=g.player.position+Vector2.RIGHT*120
 	g.hero_ability.activate();g.hero_ability.update(.7)
 	check(g.vfx.events.any(func(e):return e.kind=='explosion'),'Sparky fuse expiry emits electrical explosion')
 	g.selected=2;g.start_run();g.begin_wave()

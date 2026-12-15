@@ -1,4 +1,5 @@
 extends RefCounted
+const Fx=preload('res://scripts/combat/attack_fx.gd')
 # A rare charging enemy. Uses existing spawn rolls, no independent gameplay RNG.
 var game:Node2D
 var data:Dictionary
@@ -62,19 +63,7 @@ func draw_floor():
 		if e.kind!='ravox':continue
 		if e.ravox_stage not in ['windup','dash']:continue
 		var a:Vector2=e.ravox_origin;var b:Vector2=e.ravox_target
-		var waves=preload('res://scripts/combat/high_attack_waves.gd')
-		if waves.enabled(game):
-			waves.corridor(game,a,b,e.radius+27,float(data.windup)-e.ravox_clock if e.ravox_stage=='windup' else game.run_time,float(data.windup) if e.ravox_stage=='windup' else 0,Color('#FF653B'));continue
-		var direction:Vector2=(b-a).normalized();var side=direction.orthogonal()*(e.radius+27)
-		var color=Color('#FF653B');var alpha=.18 if e.ravox_stage=='windup' else .10
-		game.draw_circle(a,e.radius+27,Color(color,alpha));game.draw_circle(b,e.radius+27,Color(color,alpha))
-		game.draw_colored_polygon(PackedVector2Array([a+side,b+side,b-side,a-side]),Color(color,alpha))
-		game.draw_line(a+side,b+side,Color(color,.9),3,true);game.draw_line(a-side,b-side,Color(color,.9),3,true)
-		game.draw_arc(b,e.radius+27,0,TAU,32,Color(color,.8),3,true)
-		game.draw_line(b-direction*24+side*.25,b,Color('#FFD166'),4,true);game.draw_line(b-direction*24-side*.25,b,Color('#FFD166'),4,true)
-		if e.ravox_stage=='windup':
-			var progress=1-float(e.ravox_clock)/float(data.windup)
-			game.draw_arc(e.pos,e.radius+12,-PI*.5,-PI*.5+TAU*progress,32,Color('#FFD166'),4,true)
+		Fx.dash(game,a,b,e.radius+27,Fx.MAGMA,clampf(1-e.ravox_clock/float(data.windup),0,1),e.ravox_stage=='dash')
 func draw_name(e:Dictionary):
 	if e.kind!='ravox':return
 	game.draw_string(game.UISkin.HEADING,e.pos+Vector2(-50,-e.radius*3.4*.66-22),'RAVOX',HORIZONTAL_ALIGNMENT_CENTER,100,17,Color('#FFAA55'))

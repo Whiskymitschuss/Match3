@@ -1,4 +1,5 @@
 extends RefCounted
+const Fx=preload('res://scripts/combat/attack_fx.gd')
 # Independent boss: locked cross lasers, three mortar targets, directed burst fan.
 var game: Node2D
 var stage='recovery'
@@ -58,9 +59,5 @@ func recover():
 func draw():
 	if stage!='fan_warning':return
 	var color=Color('#FFD166')
-	var left=Vector2.from_angle(angle-.55)*650
-	var right=Vector2.from_angle(angle+.55)*650
-	game.draw_colored_polygon(PackedVector2Array([origin,origin+left,origin+right]),Color(color,.12))
-	game.draw_line(origin,origin+left,color,4,true)
-	game.draw_line(origin,origin+right,color,4,true)
-	game.draw_arc(origin,160,angle-.55,angle+.55,24,color,4,true)
+	for j in [-2,-1,0,1,2]:
+		Fx.wake(game,origin,origin+Vector2.from_angle(angle+j*.225)*650,17,Fx.VOLT,.65,Fx.time(game))

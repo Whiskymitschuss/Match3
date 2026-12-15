@@ -1,4 +1,5 @@
 extends RefCounted
+const Fx=preload('res://scripts/combat/attack_fx.gd')
 const Specs=preload('res://scripts/weapons/specializations.gd')
 var game:Node2D
 var pool:Array=[]
@@ -94,9 +95,8 @@ func update_fields(dt:float):
 		if game.state!=game.State.COMBAT:return
 func draw_floor():
 	for field in fields:
-		game.draw_circle(field.pos,field.radius,Color(1,.25,.05,.22))
-		game.draw_arc(field.pos,field.radius,0,TAU,32,Color('#FF9F1C'),3,true)
-	for event in queued:game.draw_arc(event.pos,event.radius,0,TAU,32,Color(1,.65,.2,.6),2,true)
+		Fx.stamp(game,field.pos,field.radius,Fx.MAGMA,8+Fx.frame(Fx.time(game)*.56),.62*clampf(field.life*4,0,1))
+	for event in queued:Fx.stamp(game,event.pos,event.radius,Fx.MAGMA,2,.36)
 func draw():
 	var art=preload('res://scripts/ui/combat_art.gd')
 	for b in pool:

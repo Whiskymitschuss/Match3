@@ -1,4 +1,5 @@
 extends RefCounted
+const Fx=preload('res://scripts/combat/attack_fx.gd')
 const Moves=preload('res://scripts/bosses/cinematic_moves.gd')
 static func style(g:Node,e:Dictionary) -> String:
  if e.kind=='boss':return g.arena_id
@@ -52,91 +53,39 @@ static func draw(g:Node,e:Dictionary,front:bool,decorative:bool=false):
  if decorative:return
  var s=state(g,e)
  if s.stage not in ['windup','channel','salvo','hammer','dash','phase']:return
- var id=style(g,e);var c:Color=Color('#FFD166') if s.stage=='windup' else s.color
- var moving=not g.saved.settings.get('reduced_motion',false)
- var time:float=s.age if moving else 0.0;var p:float=s.charge;var radius:float=e.radius
- var center:Vector2=e.pos+Vector2(0,-radius*.35)
+ var k=Fx.material_for(s.attack)
+ var r:float=e.radius
+ var center:Vector2=e.pos-Vector2(0,r*.58)
+ var now=Fx.time(g)
+ var p:float=s.charge
  if s.stage=='phase':
-  if not front:
-   for i in range(3):g.draw_arc(e.pos,radius+20+i*15,0,TAU,32,Color(c,.55-i*.12),3,true)
+  var boss=g.breaker if e.kind=='breaker_axel' else g.united.bosses
+  var t=clampf(1.-boss.clock/.8,0,1)
+  if front:Fx.shatter(g,center,r*2.7,k,t)
+  else:
+   for j in 5:
+    var d=Vector2.from_angle(-PI*.5+(j-2)*.58)
+    Fx.wake(g,center+d*r*.48,center+d*r*(1.8+1.6*t),r*.47,k,1.-t,now)
+  return
+ if s.stage=='dash':
+  if front:return
+  var boss=g.breaker if e.kind=='breaker_axel' else g.united.bosses
+  var d:Vector2=boss.origin.direction_to(boss.target)
+  Fx.wake(g,e.pos-d*minf(284.,boss.origin.distance_to(e.pos)),e.pos,r*.96,k,.95,now)
+  for sign in [-1,1]:Fx.lance(g,e.pos+d.orthogonal()*r*.75*sign,d.angle(),k,1.55)
   return
  if front:
-  # Small attached emitters are mechanical/effect accents, never extra character hands.
-  if id in ['reactor','storm','crystal']:
-   for i in range(3):
-    var at=center+Vector2.from_angle(i*TAU/3+time*(2 if id!='crystal' else -2))*(radius*.9+15)
-    g.draw_circle(at,10,Color(c,.22));g.draw_circle(at,5,c);g.draw_circle(at,2,Color.WHITE)
-  elif id=='foundry':
-   for side in [-1,1]:
-    var at=center+Vector2(side*radius*.65,12)
-    g.draw_line(at,at+Vector2(side*18,-25-p*30),Color(c,.65),6,true)
+  if p>.76 and Fx.high(g):
+   for j in [-1,1]:
+    Fx.lance(g,center+Vector2(r*j*.94,r*.38),-PI*.5+j*.33,k,.55+p*.47,(p-.76)*3.65)
   return
- match id:
-  'scrapyard':
-   for side in [-1,1]:
-    var at=center+Vector2(side*(radius+30-p*18),-10)
-    # Curved magnetic jaws replace the floating rectangular plates.
-    var points=PackedVector2Array([at+Vector2(-side*8,-30),at+Vector2(side*8,-19),at+Vector2(side*14,0),at+Vector2(side*8,23),at+Vector2(-side*9,32)])
-    g.draw_polyline(points,Color('#182E3E'),12,true)
-    g.draw_polyline(points,Color('#7894A4'),7,true)
-    g.draw_polyline(points,c,2,true)
-  'reactor':
-   g.draw_arc(center,radius+30,time,time+TAU*.8,40,c,4,true)
-   g.draw_arc(center,radius+45,-time,-time+TAU*.7,40,Color(c,.45),3,true)
-  'docks':
-   for side in [-1,1]:
-    var at=center+Vector2(side*(radius+22),-55-p*25)
-    g.draw_line(center,at,Color('#708495'),4,true);g.draw_arc(at,18,0,PI,12,c,5,true);g.draw_line(at-Vector2(0,22),at+Vector2(0,10),c,4,true)
-  'foundry':
-   for side in [-1,1]:
-    var at=e.pos+Vector2(side*(radius+15),10)
-    g.draw_circle(at,20,Color(c,.13));g.draw_line(at,at-Vector2(0,30+p*55),Color(c,.35),13,true)
-  'gardens':
-   for i in range(5):
-    var dir=Vector2.from_angle(i*TAU/5+time*.35);var at=center+dir*(radius+p*18)
-    g.draw_colored_polygon(PackedVector2Array([at-dir*25,at+dir.orthogonal()*21,at+dir*(25+p*22),at-dir.orthogonal()*21]),Color(c,.65))
-  'frost':
-   for i in range(6):
-    var dir=Vector2.from_angle(i*TAU/6+time*.3);var at=center+dir*(radius+28)
-    g.draw_colored_polygon(PackedVector2Array([at+dir*22,at+dir.orthogonal()*10,at-dir*12,at-dir.orthogonal()*10]),c)
-  'storm':
-   for side in [-1,1]:
-    var a=center+Vector2(side*(radius+18),-70)
-    g.draw_polyline(PackedVector2Array([center,a+Vector2(-side*20,35),a+Vector2(side*12,18),a]),c,4,true)
-  'crystal':
-   var triangle=PackedVector2Array()
-   for i in range(4):triangle.append(center+Vector2.from_angle(i*TAU/3+time*.45)*(radius+35))
-   g.draw_polyline(triangle,Color(c,.7),3,true)
-  'carnival':
-   for i in range(8):
-    var at=center+Vector2.from_angle(i*TAU/8+time*.5)*(radius+30)
-    g.draw_circle(at,7,c if i/8.0<=p else Color(c,.2))
-  'void':
-   for i in range(2):
-    var points=PackedVector2Array()
-    for j in range(41):points.append(center+Vector2(cos(j*TAU/40),sin(j*TAU/40)*.42).rotated((i*2-1)*.5)*(radius+35+i*12))
-    g.draw_polyline(points,Color(c,.65),4,true)
-static func ground(g:Node,h:Dictionary):
- if not h.has('signature') or h.shape!='circle':return
- var id:String=h.signature;var live=h.age>=h.warm;var p=clampf(h.age/h.warm,0,1)
- var c:Color=Color('#FFD166') if not live else h.color
- var at:Vector2=h.at;var height=(1-p)*150
- if id in ['dock_anchors','admiral_mines']:
-  var center=at-Vector2(0,height)
-  g.draw_line(center-Vector2(0,70),center,Color('#7894A4'),4,true)
-  g.draw_line(center-Vector2(0,28),center+Vector2(0,18),c,6,true);g.draw_arc(center,25,0,PI,16,c,6,true)
- elif id.begins_with('garden'):
-  for i in range(5):
-   var dir=Vector2.from_angle(i*TAU/5)
-   g.draw_colored_polygon(PackedVector2Array([at,at+dir*(h.radius*p)+dir.orthogonal()*14,at+dir*(h.radius*p+14),at+dir*(h.radius*p)-dir.orthogonal()*14]),Color(c,.6))
- elif id=='reactor_pylons':
-  g.draw_line(at,at-Vector2(0,35+p*55),c,9,true);g.draw_circle(at-Vector2(0,35+p*55),10,Color.WHITE if live else c)
- elif id=='void_portals':
-  var points=PackedVector2Array()
-  for i in range(33):points.append(at+Vector2(cos(i*TAU/32),sin(i*TAU/32)*.45)*h.radius*(.4+p*.6))
-  g.draw_polyline(points,c,5,true)
- elif id in ['acid_lob','carnival_balloons','crystal_mirrors','scrap_magnets','storm_rod']:
-  var center=at-Vector2(0,height)
-  if id=='crystal_mirrors':g.draw_colored_polygon(PackedVector2Array([center+Vector2(0,-35),center+Vector2(20,0),center+Vector2(0,35),center-Vector2(20,0)]),c)
-  elif id=='storm_rod':g.draw_polyline(PackedVector2Array([center-Vector2(0,55),center+Vector2(-10,-20),center+Vector2(10,-10),at]),c,5,true)
-  else:g.draw_circle(center,22 if not live else 22+p*14,Color(c,.7));g.draw_arc(center,24,0,TAU,20,c,3,true)
+ var sweep=now*2.7
+ for i in 3:
+  var angle=sweep+i*TAU/3
+  var dir=Vector2.from_angle(angle)
+  var extent=r*(1.6-.42*p)
+  var at=center+dir*extent
+  Fx.crescent(g,center,extent,r*(.14+.15*p),angle-1.42,angle,k,.58+.4*p,now)
+  if k==Fx.CRYO:Fx.shard(g,at,dir*22,dir.orthogonal()*10,k,1.)
+  elif s.attack in ['scrap_magnets','scrap_compactor','admiral_mines']:Fx.metal(g,at,17,k,now*3,s.attack)
+  else:Fx.lance(g,at,angle+PI*.5,k,.94)

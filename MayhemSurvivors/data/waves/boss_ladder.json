@@ -1,8 +1,8 @@
 {
   "2": {
     "name": "SÄUREPANZER",
-    "hp": 600,
-    "speed": 88,
+    "hp": 1050,
+    "speed": 111,
     "damage": 10,
     "radius": 54,
     "xp": 35,
@@ -19,8 +19,8 @@
   },
   "4": {
     "name": "SCHROTTWALZE",
-    "hp": 1800,
-    "speed": 95,
+    "hp": 2775,
+    "speed": 132,
     "damage": 13,
     "radius": 61,
     "xp": 60,
@@ -37,8 +37,8 @@
   },
   "8": {
     "name": "STURMADMIRAL",
-    "hp": 5500,
-    "speed": 95,
+    "hp": 8400,
+    "speed": 126,
     "damage": 17,
     "radius": 69,
     "xp": 130,
@@ -54,8 +54,8 @@
     ]
   },
   "6": {
-    "hp": 3200,
-    "speed": 85,
+    "hp": 4900,
+    "speed": 115,
     "sequence": [
       "charge",
       "hammer",
@@ -63,8 +63,8 @@
     ]
   },
   "10": {
-    "hp": 12500,
-    "speed": 85,
+    "hp": 20600,
+    "speed": 130,
     "sequence": [
       "charge",
       "fan",
@@ -76,10 +76,10 @@
     "opening_delay": 1.4,
     "phase_pause": 0.8,
     "recovery": [
-      2.2,
-      1.9,
-      1.7
+      1.55,
+      1.3,
+      1.05
     ],
-    "charge_recovery": 1.6
+    "charge_recovery": 1.13
   }
 }

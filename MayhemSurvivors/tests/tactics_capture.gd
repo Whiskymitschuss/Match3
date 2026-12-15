@@ -37,7 +37,7 @@ func run():
 	for size in [Vector2i(1600,900),Vector2i(2400,1080),Vector2i(1440,1080)]:
 		root.size=size;await process_frame;await process_frame;g.update_safe_area();g.main_menu();g.recap_view.show_recent_compare();await frame('compare_'+str(size.x))
 	g.saved.recent_runs=g.saved.recent_runs.slice(0,1);g.recap_view.render();await frame('compare_empty')
-	g.main_menu();g.saved.collection.heroes=['bruiser'];g.saved.collection.tickets={'crew':0,'arsenal':0,'style':0};g.saved.collection.pity=2;g.saved.meta.coins=37;g.garage.cases();await frame('cases')
+	g.main_menu();g.saved.meta.coins=37;g.garage.cards();await frame('cards')
 	g.saved=original;g.save_game();g.free();call_deferred('finish_capture')
 func finish_capture():
 	await process_frame;await process_frame;await process_frame;quit()

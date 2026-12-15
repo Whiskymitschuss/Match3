@@ -8,6 +8,9 @@ var movers:Array=[]
 var sun:DirectionalLight3D
 var settings:Environment
 var floor_material:ShaderMaterial
+var landscape=preload('res://scripts/landscape.gd').new()
+var surface_level=-1
+var traces=preload("res://scripts/ground_response.gd").new()
 var elapsed=0.0
 var rng=RandomNumberGenerator.new()
 func _init(id:int=0):index=clampi(id,0,9)
@@ -15,6 +18,7 @@ func solid(at:Vector3,size:Vector3):
 	var body=StaticBody3D.new();body.position=at;body.collision_layer=1;body.collision_mask=0
 	var shape=CollisionShape3D.new();var box=BoxShape3D.new();box.size=size;shape.shape=box;body.add_child(shape);add_child(body)
 func _ready():
+	add_child(traces);traces.setup(index)
 	C.init();world=C.worlds[index];rng.seed=91733+index
 	var palette=world.palette;var base:String=palette[0];var accent:String=palette[1];var dark:String=palette[2];var warm:String=palette[3]
 	var environment=WorldEnvironment.new();settings=Environment.new()
@@ -26,7 +30,7 @@ func _ready():
 	var gradient=ShaderMaterial.new();gradient.shader=preload('res://assets/shaders/backdrop.gdshader');gradient.set_shader_parameter('sky_top',Color(dark));gradient.set_shader_parameter('horizon',Color(base).lightened(.08));backdrop.material_override=gradient
 	sun=DirectionalLight3D.new();sun.rotation_degrees=Vector3(-49,-32,0);sun.light_color=Color(warm);sun.light_energy=1.2;sun.shadow_enabled=true;sun.directional_shadow_max_distance=60;sun.shadow_bias=.1;sun.shadow_normal_bias=2.0;sun.directional_shadow_blend_splits=true;add_child(sun)
 	for spec in [[Vector3(-12,5,-8),Color(accent)],[Vector3(13,5,6),Color(warm)]]:
-		var light=OmniLight3D.new();light.position=spec[0];light.light_color=spec[1];light.omni_range=19;light.light_energy=1.8;add_child(light)
+		var light=OmniLight3D.new();light.position=spec[0];light.light_color=spec[1];light.omni_range=19;light.light_energy=1.1;add_child(light)
 	solid(Vector3(0,-.3,0),Vector3(42,.6,30))
 	for side in [-1,1]:solid(Vector3(side*20,1,0),Vector3(.8,2,29));solid(Vector3(0,1,side*14),Vector3(41,2,.8))
 	var ground=PlaneMesh.new();ground.size=Vector2(41,29);ground.subdivide_width=12;ground.subdivide_depth=8
@@ -59,7 +63,6 @@ func _ready():
 			prop(parts,at,slot,side,accent,dark,warm)
 	background(parts,accent,dark,warm)
 	F.instance(F.compile_parts('world-'+str(index),parts),self)
-	var sign=Label3D.new();sign.text=world.name;sign.font=preload('res://assets/fonts/BarlowCondensed-Bold.ttf');sign.font_size=48;sign.pixel_size=.012;sign.outline_size=0;sign.modulate=Color(accent);sign.position=Vector3(0,2.3,-16.3);add_child(sign)
 	if index in [2,6]:
 		var water=PlaneMesh.new();water.size=Vector2(140,110);water.subdivide_width=50;water.subdivide_depth=40
 		var node=F.instance(water,self,Vector3(0,-.9,0));var mat=ShaderMaterial.new();mat.shader=preload('res://assets/shaders/water.gdshader');mat.set_shader_parameter('tint',Color('#163746') if index==2 else Color('#152B43'));node.material_override=mat
@@ -68,6 +71,11 @@ func _ready():
 	var speck=SphereMesh.new();speck.radius=.035 if index!=5 else .055;speck.height=speck.radius*2;speck.radial_segments=6;speck.rings=3;mm.mesh=speck;mm.instance_count=36;motes.multimesh=mm;motes.material_override=F.mat(accent,.3);motes.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF;add_child(motes)
 	for i in range(mm.instance_count):mm.set_instance_transform(i,Transform3D(Basis.IDENTITY,Vector3(rng.randf_range(-20,20),rng.randf_range(1,7),rng.randf_range(-14,14))));mm.set_instance_color(i,Color(warm))
 	movers.append({'node':motes,'type':'motes'})
+	add_child(landscape);landscape.build(index)
+	traces.brush=landscape.foliage
+	settings.fog_enabled=true;settings.fog_mode=Environment.FOG_MODE_DEPTH;settings.fog_depth_begin=12;settings.fog_depth_end=54;settings.fog_density=.88;settings.fog_light_color=Color(warm).lerp(Color('#99ACBC'),.65);settings.fog_light_energy=.39
+	settings.ambient_light_color=Color('#C2D3E5');settings.ambient_light_energy=.46;sun.light_energy=1.02;sun.rotation_degrees.x=-36
+	sun.shadow_normal_bias=1.25
 func prop(parts:Array,at:Vector3,slot:int,side:int,accent:String,dark:String,warm:String):
 	var steel='#697481';var rust='#85634A'
 	match index:
@@ -123,13 +131,19 @@ func fan(at:Vector3,accent:String):
 	p.append(F.tube(Vector3.ZERO,.23,.22,'#B3BAC1'));F.instance(F.compile_parts('fan-'+str(index),p),n);rotors.append(n)
 func background(parts:Array,accent:String,dark:String,warm:String):
 	# Layered silhouettes form an actual distant 3D skyline rather than a wallpaper.
+	if index not in [2,6]:
+		parts.append(F.box(Vector3(0,-1.16,0),Vector3(86,1.54,72),dark))
 	for i in range(22):
 		var a=i*TAU/22;var at=Vector3(sin(a)*rng.randf_range(34,48),-2,cos(a)*rng.randf_range(27,36));var h=rng.randf_range(5,15)
 		if index in [4,5,7,9]:
 			parts.append(F.tube(at+Vector3.UP*h*.5,rng.randf_range(3,5),h,Color(dark).lightened(.035).to_html(false),0,Vector3(0,0,rng.randf_range(-.15,.15))))
 		else:
 			parts.append(F.box(at+Vector3.UP*h*.5,Vector3(rng.randf_range(3,6),h,4),dark))
-			for j in range(2,8,2):parts.append(F.box(at+Vector3(0,j,-2.03),Vector3(2,.12,.03),Color(accent).darkened(.4).to_html(false),Vector3.ZERO,.1))
+			for face in [-1,1]:
+				for j in range(2,int(h),2):
+					parts.append(F.box(at+Vector3(0,j,face*2.03),Vector3(2.7,.28,.05),Color(accent).darkened(.36).to_html(false),Vector3.ZERO,.12))
+			parts.append(F.tube(at+Vector3.UP*(h+.9),.48,2.1,dark))
+			parts.append(F.tube(at+Vector3.UP*(h+2.),.49,.12,accent,-1,Vector3.ZERO,.3))
 	if index==2:
 		for x in [-28,28]:
 			parts.append(F.box(Vector3(x,7,-24),Vector3(1,14,1),warm));parts.append(F.box(Vector3(x*.5,14,-24),Vector3(absf(x)+4,.8,.8),warm))
@@ -142,8 +156,29 @@ func background(parts:Array,accent:String,dark:String,warm:String):
 		F.instance(F.compile_parts('ferris',p),wheel);movers.append({'node':wheel,'type':'wheel'})
 func animate(dt:float):
 	elapsed+=dt
+	traces.advance(dt)
+	landscape.animate(elapsed);floor_material.set_shader_parameter("clock",elapsed)
 	for rotor in rotors:rotor.rotate_y(dt*.9)
 	for mover in movers:
 		if mover.type=='wheel':mover.node.rotate_z(dt*.10)
 		elif mover.type=='float':mover.node.position.y=mover.base.y+sin(elapsed*.9+mover.phase)*.24;mover.node.rotate_y(dt*.22)
 		else:mover.node.position=Vector3(sin(elapsed*.2)*.5,-fmod(elapsed*.18,5),cos(elapsed*.16)*.5)
+func set_quality(level):
+	traces.quality=level
+	landscape.quality(level)
+	if level==surface_level:return
+	surface_level=level
+	if DisplayServer.get_name()=='headless':return
+	var surface='rusty_metal_04'
+	if index in [0,7]:surface='aerial_ground_rock'
+	if index==4:surface='forest_floor'
+	if index==5:surface='snow_02'
+	for ext in ['hq','norm']:
+		var path='res://assets/surfaces/'+surface+'.'+ext+('' if level==2 else '.lite')
+		var img=Image.new()
+		if img.load_jpg_from_buffer(FileAccess.get_file_as_bytes(path))!=OK:
+			push_error('Missing terrain texture '+path)
+			continue
+		if level==0:img.shrink_x2()
+		img.generate_mipmaps(ext=='norm')
+		floor_material.set_shader_parameter('diffuse_map' if ext=='hq' else 'relief',ImageTexture.create_from_image(img))

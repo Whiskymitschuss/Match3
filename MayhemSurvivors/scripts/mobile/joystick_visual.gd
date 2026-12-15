@@ -12,9 +12,21 @@ func _draw():
 		for i in range(mini(2,lines.size())):draw_string(preload('res://assets/ui/fonts/BarlowCondensed-Bold.ttf'),at+Vector2(14,29+i*29),lines[i],HORIZONTAL_ALIGNMENT_LEFT,-1,22,Color('#8FE5DC'))
 	var geom=game.touch_geometry();var radius=geom.visual_radius;var factor=geom.scale;var tint=Color(1,1,1,geom.opacity)
 	var p: Vector2 = game.stick_origin if game.stick_id>=0 else game.joystick_rest()
-	draw_texture_rect(preload('res://assets/ui/joystick_base.svg'),Rect2(p-Vector2.ONE*radius,Vector2.ONE*radius*2),false,tint)
-	draw_texture_rect(preload('res://assets/ui/joystick_thumb.svg'),Rect2(p+game.stick_pos-Vector2.ONE*56*factor,Vector2.ONE*112*factor),false,tint)
-	draw_string(preload('res://assets/ui/fonts/BarlowCondensed-Bold.ttf'),p+Vector2(-72,170)*factor,'BEWEGEN',HORIZONTAL_ALIGNMENT_LEFT,-1,24,Color.WHITE)
+	var gold=game.GOLD if game.stick_id>=0 else Color('#EFE5C5')
+	var ink=Color('#0D0C21')
+	draw_circle(p,radius,Color(ink,.52*geom.opacity))
+	for i in 4:
+		var a=i*PI/2
+		var dir=Vector2.from_angle(a);var side=dir.orthogonal()
+		draw_arc(p,radius-6*factor,a+.19,a+PI/2-.19,26,Color(gold,.57*geom.opacity),4*factor,true)
+		var point=p+dir*(radius-4*factor)
+		draw_colored_polygon(PackedVector2Array([point,point-dir*18*factor+side*15*factor,point-dir*18*factor-side*15*factor]),Color(gold,geom.opacity))
+	var thumb=p+game.stick_pos
+	draw_circle(thumb,53*factor,Color(ink,.89*geom.opacity))
+	draw_circle(thumb,46*factor,Color(gold,.87*geom.opacity))
+	draw_circle(thumb,36*factor,Color(ink,.87*geom.opacity))
+	draw_circle(thumb,9*factor,Color(gold,geom.opacity))
+	if game.run_mode=='tutorial':draw_string(game.UISkin.HEADING,p+Vector2(-54,170)*factor,'BEWEGEN',HORIZONTAL_ALIGNMENT_LEFT,-1,24,Color.WHITE)
 	if game.hit_feedback.hurt_flash>0:
 		var alpha=game.hit_feedback.hurt_flash/.22*.65
 		for x in [game.ui_bleed.position.x,game.ui_bleed.end.x-12]:draw_rect(Rect2(x,game.ui_bleed.position.y,12,game.ui_bleed.size.y),Color(1,.28,.35,alpha))

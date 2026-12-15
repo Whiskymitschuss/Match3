@@ -60,11 +60,11 @@
     "mode": "beam",
     "width": 90,
     "prompt": "AM MAST 1 s ANHALTEN",
-    "command": "GELBE BLITZBAHN VERLASSEN",
+    "command": "BLITZBAHN VERLASSEN",
     "boss_title": "Blitzkreuz",
     "headline": "LENKE DEN STURM AUF DEINE GEGNER",
     "description": "Blitzableiter richten eine feste Bahn auf Gegner: ausweichen, Verfolger hineinlocken.",
-    "instructions": "1 / BLITZ AUSRICHTEN\nAb Welle 3 nach 10 Sekunden am Mast 1 Sekunde anhalten. Die Richtung wird auf den nächsten Gegner festgelegt. Ohne Ziel zeigt sie nach rechts.\n\n2 / BAHN LESEN\nNach 2 Sekunden trifft der Blitz dich und Gegner in der gelben Bahn. Die Richtung verfolgt dich nicht. Normale Gegner werden kurz betäubt.\n\n3 / GEFAHR NUTZEN\nEin Kill: +{bonus} Run-Coins. Ein Versuch pro normaler Welle. Der Abschlussboss kündigt ein Blitzkreuz an."
+    "instructions": "1 / BLITZ AUSRICHTEN\nAb Welle 3 nach 10 Sekunden am Mast 1 Sekunde anhalten. Die Richtung wird auf den nächsten Gegner festgelegt. Ohne Ziel zeigt sie nach rechts.\n\n2 / BAHN LESEN\nNach 2 Sekunden trifft der Blitz dich und Gegner in der Blitzbahn. Die Richtung verfolgt dich nicht. Normale Gegner werden kurz betäubt.\n\n3 / GEFAHR NUTZEN\nEin Kill: +{bonus} Run-Coins. Ein Versuch pro normaler Welle. Der Abschlussboss kündigt ein Blitzkreuz an."
   },
   "crystal": {
     "appear_after": 10.0,
@@ -83,7 +83,7 @@
     "mode": "relay",
     "width": 85,
     "prompt": "DREI RUNEN DER REIHE NACH BERÜHREN",
-    "command": "GELBES STRAHLENKREUZ VERLASSEN",
+    "command": "STRAHLENKREUZ VERLASSEN",
     "boss_title": "Kristallkreuz",
     "headline": "BRING DIE MINE ZUM KLINGEN",
     "description": "Verbinde drei Runen und nutze das angekündigte Kristallkreuz gegen Verfolger.",

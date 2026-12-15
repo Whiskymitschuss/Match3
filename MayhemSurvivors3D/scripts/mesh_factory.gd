@@ -31,7 +31,16 @@ static func compile_parts(key:String,parts:Array) -> ArrayMesh:
 			if not materials.has(material_key):
 				var material=StandardMaterial3D.new();material.albedo_color=Color.WHITE;material.vertex_color_use_as_albedo=true;material.vertex_color_is_srgb=true;material.roughness=.65;material.metallic=.12
 				if glow>0:material.emission_enabled=true;material.emission=Color(part.color);material.emission_energy_multiplier=glow
-				materials[material_key]=material
+				if glow==0 and DisplayServer.get_name()!='headless':
+					var patina=ShaderMaterial.new()
+					patina.shader=preload('res://assets/shaders/patina.gdshader')
+					var grain=Image.new()
+					grain.load_jpg_from_buffer(FileAccess.get_file_as_bytes('res://assets/surfaces/rusty_metal_04.hq.lite'))
+					grain.resize(512,512,Image.INTERPOLATE_LANCZOS)
+					grain.generate_mipmaps()
+					patina.set_shader_parameter('grain_map',ImageTexture.create_from_image(grain))
+					materials[material_key]=patina
+				else:materials[material_key]=material
 			grouped[id]={'tool':SurfaceTool.new(),'material':materials[material_key]};grouped[id].tool.begin(Mesh.PRIMITIVE_TRIANGLES)
 		var transform=Transform3D(Basis.from_euler(part.rotation).scaled(part.get('scale',Vector3.ONE)),part.at)
 		var normals=transform.basis.inverse().transposed();var array=part.mesh.surface_get_arrays(0);var vertices=array[Mesh.ARRAY_VERTEX];var ns=array[Mesh.ARRAY_NORMAL];var uv=array[Mesh.ARRAY_TEX_UV];var indices=array[Mesh.ARRAY_INDEX]
@@ -49,6 +58,7 @@ static func instance(mesh:Mesh,parent:Node3D,at:Vector3=Vector3.ZERO) -> MeshIns
 static func part(parent:Node3D,description:Dictionary) -> MeshInstance3D:
 	return instance(compile_parts('prop-'+str(description.hash()),[description]),parent)
 static func limb_mesh(id:String,arm:bool) -> ArrayMesh:
+	if meshes.has(id+('-arm' if arm else '-leg')):return meshes[id+('-arm' if arm else '-leg')]
 	var skin=C.hero(id).skin if C.is_hero(id) else C.color(id)
 	var boot='#24242F';var cloth='#383642' if id=='sparky' else '#514448'
 	var p=[]
@@ -56,13 +66,21 @@ static func limb_mesh(id:String,arm:bool) -> ArrayMesh:
 		p=[tube(Vector3(0,-.17,0),.115,.35,skin),ball(Vector3(0,-.36,0),Vector3(.24,.23,.24),'#232431'),box(Vector3(0,-.37,-.08),Vector3(.20,.15,.13),'#4C4D5C')]
 	else:
 		p=[tube(Vector3(0,-.19,0),.13,.37,cloth),box(Vector3(0,-.12,-.11),Vector3(.21,.14,.08),'#5A5D6A'),ball(Vector3(0,-.43,-.09),Vector3(.30,.26,.48),boot),box(Vector3(0,-.51,-.09),Vector3(.28,.055,.40),'#62606A')]
+	if not arm:
+		p.append(tube(Vector3(0,-.055,0),.146,.23,cloth,.158))
+		p.append(tube(Vector3(0,-.28,0),.148,.082,'#252630'))
+		for k in range(3):
+			p.append(box(Vector3(0,-.335-k*.042,-.205),Vector3(.188,.018,.036),'#847965',Vector3(0,0,.13 if k%2 else -.13)))
+	else:
+		p.append(tube(Vector3(0,-.27,0),.144,.13,'#494953'))
 	return compile_parts(id+('-arm' if arm else '-leg'),p)
 static func body_mesh(id:String) -> ArrayMesh:
+	if meshes.has(id+'-body'):return meshes[id+'-body']
 	if C.is_hero(id) and id!='sparky':return hero_body(id)
 	if not C.is_hero(id) and id!='boss':return creature_body(id)
 	var p=[]
 	if id=='sparky':
-		p=[ball(Vector3(0,1.05,0),Vector3(.68,.75,.43),'#252633'),box(Vector3(0,1.18,-.21),Vector3(.55,.28,.10),'#363B49'),box(Vector3(0,.77,0),Vector3(.64,.13,.47),'#8F6848'),box(Vector3(0,.77,-.27),Vector3(.15,.14,.05),'#DCC08A'),ball(Vector3(0,1.62,-.02),Vector3(.64,.68,.59),'#DDA279'),ball(Vector3(0,1.82,.05),Vector3(.70,.40,.65),'#A51B44'),ball(Vector3(-.25,1.75,-.24),Vector3(.23,.41,.30),'#D63258',Vector3(0,0,-.35)),ball(Vector3(.23,1.72,-.26),Vector3(.24,.38,.28),'#DE3458',Vector3(0,0,.4)),ball(Vector3(.1,1.65,.43),Vector3(.40,.42,.80),'#C52551',Vector3(.45,0,-.2)),ball(Vector3(.13,1.45,.70),Vector3(.30,.57,.45),'#B32349',Vector3(-.35,0,.2)),box(Vector3(-.13,1.65,-.31),Vector3(.14,.07,.07),'#F3EEE3'),box(Vector3(.13,1.65,-.31),Vector3(.14,.07,.07),'#F3EEE3'),ball(Vector3(-.12,1.64,-.355),Vector3(.06,.08,.04),'#172531'),ball(Vector3(.12,1.64,-.355),Vector3(.06,.08,.04),'#172531'),box(Vector3(0,1.49,-.32),Vector3(.17,.035,.04),'#944A40'),box(Vector3(0,1.62,-.36),Vector3(.07,.08,.09),'#E3AD85'),box(Vector3(0,1.24,-.28),Vector3(.045,.38,.04),'#48DEDB',Vector3.ZERO,.3)]
+		p=[ball(Vector3(0,1.05,0),Vector3(.68,.75,.43),'#252633'),box(Vector3(0,1.18,-.21),Vector3(.55,.28,.10),'#363B49'),box(Vector3(0,.77,0),Vector3(.64,.13,.47),'#8F6848'),box(Vector3(0,.77,-.27),Vector3(.15,.14,.05),'#DCC08A'),ball(Vector3(0,1.62,-.02),Vector3(.64,.68,.59),'#DDA279'),ball(Vector3(0,1.82,.05),Vector3(.70,.40,.65),'#A51B44'),ball(Vector3(-.25,1.792,-.187),Vector3(.23,.41,.30),'#D63258',Vector3(0,0,-.35)),ball(Vector3(.23,1.765,-.185),Vector3(.24,.38,.28),'#DE3458',Vector3(0,0,.4)),ball(Vector3(.1,1.65,.43),Vector3(.40,.42,.80),'#C52551',Vector3(.45,0,-.2)),ball(Vector3(.13,1.45,.70),Vector3(.30,.57,.45),'#B32349',Vector3(-.35,0,.2)),ball(Vector3(-.13,1.65,-.297),Vector3(.143,.086,.062),'#F3EEE3'),ball(Vector3(.13,1.65,-.297),Vector3(.143,.086,.062),'#F3EEE3'),ball(Vector3(-.12,1.646,-.323),Vector3(.057,.069,.023),'#172531'),ball(Vector3(.12,1.646,-.323),Vector3(.057,.069,.023),'#172531'),ball(Vector3(0,1.506,-.319),Vector3(.124,.021,.015),'#944A40'),ball(Vector3(0,1.597,-.316),Vector3(.074,.085,.067),'#E3AD85'),box(Vector3(0,1.24,-.28),Vector3(.045,.38,.04),'#48DEDB',Vector3.ZERO,.3)]
 		for side in [-1,1]:
 			p.append(ball(Vector3(side*.17,1.91,-.20),Vector3(.25,.19,.15),'#242C3B'))
 			p.append(ball(Vector3(side*.17,1.91,-.28),Vector3(.16,.12,.04),'#54DDDE',Vector3.ZERO,.35))
@@ -82,7 +100,7 @@ static func body_mesh(id:String) -> ArrayMesh:
 			for x in [-.28,0,.28]:p.append(tube(Vector3(x,1.93,0),.10,.22,'#B9B2BD',0))
 		elif id=='runner':
 			p.append(tube(Vector3(0,1.97,.02),.14,.42,'#F68B9D',0))
-	return compile_parts(id+'-body',p)
+	return finish_body(id,p)
 static func gun_mesh(boss:bool=false) -> ArrayMesh:
 	if boss:return compile_parts('jackhammer',[box(Vector3(0,0,0),Vector3(.48,.57,.34),'#E3AA38'),tube(Vector3(0,-.48,0),.10,.50,'#797E87',.07),tube(Vector3(0,-.84,0),.10,.32,'#DDD9CA',0),box(Vector3(0,.04,-.20),Vector3(.47,.13,.08),'#242B34'),tube(Vector3(0,.39,0),.15,.25,'#4A4E54'),tube(Vector3(.36,.09,0),.07,.42,'#353742',-1,Vector3(0,0,PI/2)),tube(Vector3(-.36,.09,0),.07,.42,'#353742',-1,Vector3(0,0,PI/2))])
 	return compile_parts('blaster',[box(Vector3(0,0,0),Vector3(.43,.30,.63),'#373B4B'),box(Vector3(0,.12,-.04),Vector3(.46,.13,.47),'#3EE0D4',Vector3.ZERO,.2),tube(Vector3(0,.01,-.44),.15,.48,'#252E3D',-1,Vector3(PI/2,0,0)),tube(Vector3(0,.01,-.70),.12,.08,'#67F8EA',-1,Vector3(PI/2,0,0),1.4),box(Vector3(0,-.19,.10),Vector3(.13,.25,.16),'#6E485E'),box(Vector3(0,.17,.22),Vector3(.12,.10,.10),'#EA6EAB')])
@@ -90,10 +108,14 @@ static func segment(a:Vector3,b:Vector3,radius:float,color:String) -> Dictionary
 	var rotation=Basis(Quaternion(Vector3.UP,a.direction_to(b))).get_euler()
 	return tube((a+b)*.5,radius,a.distance_to(b),color,-1,rotation)
 static func held_arm(id:String,side:int) -> ArrayMesh:
+	if meshes.has(id+'-held-arm-'+str(side)):return meshes[id+'-held-arm-'+str(side)]
 	var skin=C.hero(id).skin if C.is_hero(id) else C.color(id)
 	var elbow=Vector3(side*.08,-.22,-.25)
 	var hand=Vector3(-side*.07,-.14,-.61) if id=='boss' else (Vector3(.48,-.23,-.65) if side==-1 else Vector3(-.04,-.22,-.48))
 	var parts=[ball(Vector3.ZERO,Vector3(.26,.26,.26),'#343B49'),segment(Vector3.ZERO,elbow,.10,skin),ball(elbow,Vector3(.20,.20,.20),skin),segment(elbow,hand,.085,skin),ball(hand,Vector3(.23,.20,.23),'#232B38'),box(hand+Vector3(0,.04,-.04),Vector3(.17,.09,.16),'#6B6A77')]
+	parts.append(segment(elbow.lerp(hand,.25),elbow.lerp(hand,.74),.108,'#373A47'))
+	for f in [.22,.77]:parts.append(segment(elbow.lerp(hand,f),elbow.lerp(hand,f+.06),.114,'#967456'))
+	parts.append(ball(Vector3.ZERO,Vector3(.31,.28,.33),'#3A4350'))
 	return compile_parts(id+'-held-arm-'+str(side),parts)
 static func hero_body(id:String) -> ArrayMesh:
 	var h=C.hero(id);var skin:String=h.skin;var accent:String=h.color;var hair:String=h.hair
@@ -173,7 +195,7 @@ static func hero_body(id:String) -> ArrayMesh:
 			p.append(ball(Vector3(0,1.92,.03),Vector3(.70,.27,.62),'#D7A74B'))
 			p.append(box(Vector3(0,1.88,-.34),Vector3(.61,.07,.27),'#D7A74B'))
 			p.append(box(Vector3(0,1.23,.33),Vector3(.47,.53,.26),'#4C686B'))
-	return compile_parts(id+'-body',p)
+	return finish_body(id,p)
 static func creature_body(id:String) -> ArrayMesh:
 	var boss=C.is_boss(id);var role=C.role(id);var skin=C.color(id);var dark='#27303B';var metal='#687887'
 	var p=[];var wide=1.05 if boss else (.94 if id in ['brute','shieldbug','roller'] else .72)
@@ -244,7 +266,7 @@ static func creature_body(id:String) -> ArrayMesh:
 			'void':
 				p.append(tube(Vector3(0,2.2,0),.50,.06,skin,-1,Vector3(PI/2,0,0),.4))
 				p.append(ball(Vector3(0,1.1,-.38),Vector3(.44,.44,.12),dark))
-	return compile_parts(id+'-body',p)
+	return finish_body(id,p)
 static func weapon_mesh(id:String) -> ArrayMesh:
 	var role=C.role(id);var accent=C.color(id);var dark='#2B3442';var metal='#9DA9B3';var p=[]
 	if role=='blaster' or id=='boss':return gun_mesh(id=='boss')
@@ -310,3 +332,45 @@ static func poly(tool:SurfaceTool,points:Array,normal:Vector3):
 static func ring(at:Vector3,inner:float,outer:float,color:String,rotation:Vector3=Vector3.ZERO,glow:float=0.0) -> Dictionary:
 	var m=TorusMesh.new();m.inner_radius=inner;m.outer_radius=outer;m.rings=20;m.ring_segments=10
 	return {'mesh':m,'at':at,'rotation':rotation,'color':color,'glow':glow}
+
+static func finish_body(id:String,p:Array):
+	var hero=C.is_hero(id)
+	var accent=C.color(id)
+	# Join hip and thigh pivots continuously through the stride.
+	p.append(ball(Vector3(0,.676,0),Vector3(.61,.32,.41),'#34323B'))
+	for side in [-1,1]:
+		var x=side*.23
+		p.append(box(Vector3(x,.745,.213),Vector3(.172,.205,.117),'#533E36'))
+		p.append(box(Vector3(x,.793,.28),Vector3(.177,.083,.045),'#826049'))
+		p.append(tube(Vector3(x,.777,.31),.019,.022,'#B29465',-1,Vector3(PI/2,0,0)))
+		if hero:
+			p.append(segment(Vector3(x,.86,.166),Vector3(x*.79,1.31,.164),.048,'#584738'))
+			p.append(box(Vector3(x*.82,1.19,.208),Vector3(.117,.09,.04),'#AC956D'))
+			p.append(ball(Vector3(side*.342,1.22,0),Vector3(.22,.235,.28),'#252C34'))
+			if id=='sparky':
+				p.append(ball(Vector3(side*.12+.009,1.663,-.337),Vector3(.017,.017,.009),"#FFF9E5"))
+				p.append(ball(Vector3(side*.312,1.645,.014),Vector3(.132,.223,.181),'#232633'))
+				p.append(ball(Vector3(side*.37,1.65,.014),Vector3(.036,.122,.115),'#55C7B6'))
+				p.append(box(Vector3(side*.127,1.708,-.299),Vector3(.147,.028,.032),'#682D32',Vector3(0,0,side*.18)))
+		else:
+			p.append(segment(Vector3(side*.345,.89,-.12),Vector3(side*.21,1.36,-.246),.054,'#513C34'))
+			p.append(box(Vector3(side*.23,1.26,-.252),Vector3(.13,.092,.06),'#A39277'))
+			p.append(ball(Vector3(side*.166,1.734,-.379),Vector3(.045,.074,.018),'#392019'))
+			p.append(ball(Vector3(side*.067,1.484,-.415),Vector3(.05,.037,.03),'#39262E'))
+	if hero:
+		p.append(box(Vector3(0,1.048,.23),Vector3(.345,.34,.15),'#29313D'))
+		for k in range(3):
+			p.append(box(Vector3(0,.967+.068*k,.31),Vector3(.215,.024,.016),accent))
+	if id=='sparky':
+		for k in range(8):
+			var a=k*TAU/8
+			p.append(segment(Vector3(.08+cos(a)*.12,1.79+sin(a)*.12,.29),Vector3(.1+cos(a)*.166,1.64+sin(a)*.166,.612),.035,'#C62B45' if k%2 else '#881536'))
+		p.append(tube(Vector3(.096,1.763,.337),.175,.105,'#322836',-1,Vector3(1.91,0,0)))
+		p.append(ball(Vector3(0,1.536,-.247),Vector3(.365,.198,.146),'#DDA279'))
+	# Reduce the chibi head proportion while retaining each headpiece.
+	if hero:
+		for part in p:
+			if part.at.y>=1.46:
+				part.at=Vector3.UP*1.41+(part.at-Vector3.UP*1.41)*.84
+				part.scale=part.get('scale',Vector3.ONE)*.84
+	return compile_parts(id+'-body',p)

@@ -1,4 +1,5 @@
 extends RefCounted
+const Fx=preload('res://scripts/combat/attack_fx.gd')
 # Arena-specific enemy behaviors. No independent RNG; each spawn uses the existing roll.
 var game:Node2D
 var data:Dictionary
@@ -79,17 +80,9 @@ func velocity(e:Dictionary,normal:Vector2,dt:float) -> Vector2:
 	return normal
 func draw_floor():
 	if not game.is_reactor():return
-	for d in drones:
-		if d.hp<=0:continue
-		var color=Color('#00D9D0')
-		var radius:float=data.drone.shield_radius
-		# A cool dashed aura is distinct from warm solid damage warnings.
-		for i in range(12):game.draw_arc(d.pos,radius,i*TAU/12,i*TAU/12+.25,5,Color(color,.26),2,true)
 	for e in game.enemies:
 		var provider=shield_source(e)
-		if provider==null:continue
-		game.draw_line(provider.pos,e.pos,Color(0,.85,.82,.27),2,true)
-		game.draw_arc(e.pos,e.radius+9,0,TAU,24,Color(0,.85,.82,.65),2,true)
+		if provider!=null:Fx.wake(game,provider.pos,e.pos,6.,Fx.SURF,.55,Fx.time(game))
 func draw_telegraphs():
 	for e in game.enemies:
 		if e.kind!='spitter' or float(e.get('windup',0))<=0:continue
@@ -97,7 +90,4 @@ func draw_telegraphs():
 		var dir:Vector2=(e.aim-origin).normalized()
 		var end:Vector2=origin+dir*float(data.spitter.shot_speed)*float(data.spitter.shot_life)
 		var progress=1-e.windup/float(data.spitter.windup)
-		preload('res://scripts/combat/attack_art.gd').trajectory(game,origin,end,game.run_time,Color('#FFAE64'))
-		game.draw_arc(e.aim,27,0,TAU,24,Color('#FFD166'),3,true)
-		game.draw_arc(e.pos,e.radius+12,-PI*.5,-PI*.5+TAU*progress,32,Color('#FF7040'),4,true)
-		game.draw_colored_polygon(PackedVector2Array([e.pos+Vector2(-9,-e.radius-32),e.pos+Vector2(9,-e.radius-32),e.pos+Vector2(0,-e.radius-47)]),Color('#FFD166'))
+		Fx.dash(game,origin,end,13.,Fx.TOXIN,progress)

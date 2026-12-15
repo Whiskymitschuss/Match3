@@ -29,7 +29,7 @@ func update(dt:float):
 		held=minf(HOLD,held+dt) if game.player.position.distance_to(position)<=RADIUS and game.move_input.length_squared()<.04 else 0.0
 		if held>=HOLD:
 			phase='active';age=0;pulses=0;game.arena_events.active=true
-			game.encounters.warn('BERGUNG LÄUFT / GELBE EINSCHLÄGE VERLASSEN / +%d RUN-COINS' % reward());game.sound('salvage_start');pulse()
+			game.encounters.warn('BERGUNG LÄUFT / EINSCHLÄGEN AUSWEICHEN / +%d RUN-COINS' % reward());game.sound('salvage_start');pulse()
 	elif phase=='active':
 		age+=dt
 		if age>=3 and pulses==1:pulse()

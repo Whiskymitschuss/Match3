@@ -1,0 +1,11 @@
+<de-DE>
+Neu in Mayhem Survivors
+
+• Kämpferkarten ersetzen Cases. Für 100 Studio-Coins ziehst du einen neuen Kämpfer mit Startwaffe. Keine Duplikate!
+• Wische über den oberen Rand des Päckchens oder tippe auf Öffnen.
+• Neue Porträts, Bossauftritte und Wellenvorschauen.
+• 10er-Kombos verkürzen die laufende Spezial-Abklingzeit um 1 Sekunde.
+• Alte Tickets werden in Studio-Coins umgetauscht.
+
+Teste bitte das Aufreißen, die Steuerung und die Lesbarkeit im Kampf.
+</de-DE>

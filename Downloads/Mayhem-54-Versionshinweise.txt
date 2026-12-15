@@ -1,0 +1,8 @@
+<de-DE>
+• Kicksys Tutorial ist direkt im Hauptmenü. Beim Verlassen fragt das Spiel nach.
+• Sparkys Granate per Ziehen und Loslassen zielen. Antippen bevorzugt Bosse und Gruppen.
+• Neue Waffentipps und Hinweise zum Freischalten der Crew.
+• Nach Zwischenbossen wählst du eine Belohnung.
+• Im Shop siehst du deine HP und die tatsächliche Heilung. Im Kampf wird erlittener Schaden hervorgehoben.
+• Ab Welle 3 drohen bei längerem Stillstand angekündigte Einschläge.
+</de-DE>

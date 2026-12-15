@@ -6,14 +6,29 @@ func _draw():
 	if not is_instance_valid(tutorial) or not tutorial.active or tutorial.done:return
 	var g=tutorial.game
 	var rect=Rect2()
-	match tutorial.step:
-		1:
-			var r=g.touch_geometry().visual_radius+10;rect=Rect2(g.joystick_rest()-Vector2.ONE*r,Vector2.ONE*r*2)
-		5:rect=g.ability_rect()
-		7:rect=Rect2(120,640,360,85)
-		8:rect=Rect2(1300,770,480,90)
-		9:rect=Rect2(100,880,235,135) if g.ui_root.get_children().any(func(n):return n is Button and n.text.begins_with('WERTE')) else Rect2(610,840,570,105)
-		10:rect=Rect2(Vector2(1690,40)+g.hud_top_right(),Vector2(140,100)) if g.state==g.State.COMBAT else Rect2(120,320,620,110)
-	if rect.size!=Vector2.ZERO:
-		var style=g.UISkin.box(Color(0,0,0,0),Color('#FFD166'));style.bg_color=Color(0,0,0,0);style.shadow_size=0
-		draw_style_box(style,rect.grow(7))
+	if tutorial.step==1:
+		var r=g.touch_geometry().visual_radius+10
+		rect=Rect2(g.joystick_rest()-Vector2.ONE*r,Vector2.ONE*r*2)
+	elif tutorial.step==5:rect=g.ability_rect()
+	elif tutorial.step==10 and g.state==g.State.COMBAT:rect=Rect2(Vector2(1690,40)+g.hud_top_right(),Vector2(140,100))
+	else:
+		# Follow the live control, including its reveal animation and handedness.
+		for child in g.ui_root.get_children():
+			if not child is Button or child.disabled or not child.visible:continue
+			match tutorial.step:
+				7:if not child.text.contains('KAUFEN'):continue
+				8:if not child.text.begins_with('REROLL'):continue
+				9:if child.text!='' and not child.text.begins_with('AUFRÜSTEN'):continue
+				10:if not (child.text.begins_with('NÄCHSTE WELLE') or child.text.begins_with('LOS GEHT') or child.text=='FORTSETZEN'):continue
+				_:continue
+			rect=child.get_rect()
+			break
+	if rect.size==Vector2.ZERO:return
+	var tip=Vector2(rect.position.x-8,rect.get_center().y)
+	var dir=Vector2.LEFT
+	if tip.x<35:
+		tip.x=rect.end.x+8
+		dir=Vector2.RIGHT
+	var wing=Vector2(0,17)
+	if not g.saved.settings.get('reduced_motion',false):tip+=dir*(4+4*sin(Time.get_ticks_msec()*.008))
+	draw_colored_polygon(PackedVector2Array([tip,tip+dir*24-wing,tip+dir*24+wing]),Color('#54F1D2'))

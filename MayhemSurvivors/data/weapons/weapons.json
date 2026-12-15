@@ -3,32 +3,37 @@
     "name": "BLASTER",
     "damage": 12,
     "cooldown": 0.65,
-    "reach": 420
+    "reach": 420,
+    "tip": "Feuert automatisch auf ein nahes Ziel. Halte Abstand und kreise um die Gruppe."
   },
   "hammer": {
     "name": "HAMMER",
     "damage": 24,
     "cooldown": 1.0,
-    "reach": 190
+    "reach": 190,
+    "tip": "Trifft mehrere Gegner vor dir. Geh zum Schlag heran und weiche danach seitlich aus."
   },
   "splitgun": {
     "name": "SPLITGUN",
     "damage": 7,
     "cooldown": 1.2,
-    "reach": 340
+    "reach": 340,
+    "tip": "Verschießt einen Fächer. Auf kurze Distanz liegen die Treffer enger zusammen."
   },
   "arc": {
     "name": "ARC CANNON",
     "damage": 18,
     "cooldown": 1.5,
-    "reach": 360
+    "reach": 360,
+    "tip": "Gut gegen eng stehende Gruppen. Locke mehrere Gegner zusammen."
   },
   "orbit": {
     "name": "ORBIT BLADE",
     "damage": 10,
     "cooldown": 0.5,
     "reach": 135,
-    "boss_power": 2.0
+    "boss_power": 2.0,
+    "tip": "Kreist um dich. Halte Gegner auf der Bahn der umlaufenden Waffe."
   },
   "mop": {
     "name": "WISCHMOPP",
@@ -39,7 +44,8 @@
     "puddle_duration": 3,
     "puddle_radius": 85,
     "stun": 1,
-    "stun_resistance": 3
+    "stun_resistance": 3,
+    "tip": "Räumt Gegner in deiner Nähe ab. Bewege dich am Rand der Gruppe."
   },
   "bomb": {
     "name": "MAYHEM-BOMBE",
@@ -47,43 +53,50 @@
     "cooldown": 1.1,
     "reach": 380,
     "radius": 110,
-    "flight": 0.65
+    "flight": 0.65,
+    "tip": "Der Einschlag trifft eine Fläche. Bündle Gegner vor der Explosion."
   },
   "tools": {
     "name": "WERKZEUGDUO",
     "damage": 25,
     "cooldown": 1.25,
-    "reach": 130
+    "reach": 130,
+    "tip": "Jeder vierte Schlag trifft besonders hart und stößt Gegner zurück."
   },
   "flamer": {
     "name": "FLAMMENWERFER",
     "damage": 6,
     "cooldown": 0.28,
-    "reach": 205
+    "reach": 205,
+    "tip": "Trifft Gegner vor dir. Bleib in Bewegung und führe die Gruppe durch die Flammen."
   },
   "cryo": {
     "name": "KRYOGEWEHR",
     "damage": 14,
     "cooldown": 0.8,
-    "reach": 440
+    "reach": 440,
+    "tip": "Bremst Gegner. Nutze das Zeitfenster, um wieder Abstand zu gewinnen."
   },
   "tesla": {
     "name": "TESLASPULE",
     "damage": 18,
     "cooldown": 1.15,
     "reach": 380,
-    "boss_power": 1.25
+    "boss_power": 1.25,
+    "tip": "Elektrische Treffer sind besonders nützlich gegen dicht stehende Gegner."
   },
   "lance": {
     "name": "SCHILDLANZE",
     "damage": 26,
     "cooldown": 1,
-    "reach": 170
+    "reach": 170,
+    "tip": "Halte die Gegner in einer Linie vor dir, um deine Reichweite zu nutzen."
   },
   "chakram": {
     "name": "MONDCHAKRAM",
     "damage": 10,
     "cooldown": 1.1,
-    "reach": 400
+    "reach": 400,
+    "tip": "Trifft auf dem Rückweg erneut. Bewege dich so, dass Gegner in der Flugbahn bleiben."
   }
 }

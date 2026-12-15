@@ -15,11 +15,10 @@ static func draw(game:Node,entry:Dictionary):
 	var value=int(entry.get('coin',0))
 	if value<=0:return
 	var rank=tier(value);var color:Color=COLORS[rank];var at:Vector2=entry.pos+Vector2(13,2) if entry.xp>0 else entry.pos
-	var r=8.0+rank*2;var spin=.45+.55*absf(cos(game.animation_clock*4+at.x*.03))
-	game.draw_circle(at,r+7,Color(color,.09))
-	if rank>=2:game.draw_arc(at,r+5,game.animation_clock,game.animation_clock+PI*1.4,16,Color(color,.6),2,true)
-	game.draw_set_transform(at,0,Vector2(spin,1))
-	game.draw_circle(Vector2.ZERO,r+2,Color('#14213D'));game.draw_circle(Vector2.ZERO,r,color)
-	game.draw_arc(Vector2.ZERO,r-3,0,TAU,16,color.darkened(.35),2,true)
-	game.draw_line(Vector2(-2,-r*.4),Vector2(-2,r*.35),Color.WHITE,2,true)
-	game.draw_set_transform(Vector2.ZERO)
+	var r=11.0+rank*2
+	var motion=not game.saved.settings.get('reduced_motion',false)
+	var spin=.42+.58*absf(cos(game.animation_clock*4+at.x*.03)) if motion else 1.
+	if rank>=2 and motion:
+		var axis=Vector2.from_angle(game.animation_clock*3.)
+		preload('res://scripts/combat/attack_fx.gd').shard(game,at+axis*(r+3),Vector2.UP*6,Vector2.RIGHT*3,1 if rank==3 else 3,1.)
+	game.draw_texture_rect(preload('res://scripts/combat/comic_hit.gd').CREDIT,Rect2(at-Vector2(r*spin,r),Vector2(2*r*spin,2*r)),false,color)

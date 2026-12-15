@@ -1,4 +1,5 @@
 extends RefCounted
+const Fx=preload('res://scripts/combat/attack_fx.gd')
 # Two optional directional bursts per wave; pressure and hit resolution are snapshots.
 const ART=preload('res://assets/environments/steam_valve.svg')
 var game:Node2D
@@ -78,14 +79,10 @@ func draw():
 		game.draw_string(game.UISkin.HEADING,v.pos+Vector2(-82,102),text,HORIZONTAL_ALIGNMENT_CENTER,164,23,color)
 func draw_hazard(h:Dictionary):
 	var color=Color('#FF4757') if h.resolved else Color('#FFD166')
-	game.draw_rect(h.rect,Color(color,.22 if h.resolved else .10));game.draw_rect(h.rect,color,false,4,true)
+	var length:float=absf(h.rect.size.dot(h.direction))*.5
+	var half_width:float=absf(h.rect.size.dot(h.direction.orthogonal()))*.5
 	var center:Vector2=h.rect.get_center()
-	for i in range(4):
-		var at=center+h.direction*(i-1.5)*70
-		game.draw_line(at-h.direction*16,at+h.direction*16,color,3,true)
-		game.draw_line(at+h.direction*16,at+h.direction*3+h.direction.orthogonal()*12,color,3,true)
-		if h.resolved:
-			game.draw_circle(at,28,Color(.9,.96,1,.65));game.draw_circle(at+h.direction.orthogonal()*18,21,Color(.8,.89,1,.5))
+	Fx.dash(game,center-h.direction*length,center+h.direction*length,half_width,Fx.SURF,clampf(h.age/h.warm,0.,1.),h.resolved)
 	var text='DAMPFSTOSS' if h.resolved else 'DAMPF %.1f s' % maxf(0,float(h.warm)-float(h.age))
 	var at:Vector2=h.rect.position-Vector2(0,13)
 	game.draw_rect(Rect2(at-Vector2(4,25),Vector2(185,34)),Color('#111324'));game.draw_string(game.UISkin.HEADING,at,text,HORIZONTAL_ALIGNMENT_LEFT,-1,23,color)

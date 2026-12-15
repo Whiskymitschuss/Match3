@@ -1,4 +1,5 @@
 extends RefCounted
+const Fx=preload('res://scripts/combat/attack_fx.gd')
 # Deterministic attack geometry shared by damage and animation. State lives in the
 # existing owner-linked hazard array, so checkpoints also preserve in-flight moves.
 const IDS={'scrapyard':'scrap_compactor','reactor':'reactor_rotor','docks':'dock_surge','foundry':'forge_stomp','gardens':'garden_roots','frost':'frost_avalanche','storm':'storm_circuit','crystal':'crystal_orbit','carnival':'carnival_fuse','void':'void_horizon'}
@@ -84,174 +85,98 @@ static func contains(h:Dictionary,at:Vector2) -> bool:
  if h.signature=='dock_surge':return absf(offset.length()-lerpf(140,540,t))<=28+27 and absf(wrapf(offset.angle()-h.angle,-PI,PI))<=1.05
  if h.signature=='void_horizon':return absf(offset.length()-lerpf(460,145,t))<=28+27 and absf(wrapf(offset.angle()-h.angle,-PI,PI))>=.65
  return false
-static func beam(g:Node,a:Vector2,b:Vector2,width:float,c:Color,hot:bool):
- var waves=preload('res://scripts/combat/high_attack_waves.gd')
- if waves.enabled(g):
-  waves.corridor(g,a,b,width,g.run_time,0 if hot else g.run_time+1,c);return
- if a.distance_squared_to(b)<.01:
-  g.draw_circle(a,width,Color(c,.2));g.draw_arc(a,width,0,TAU,16,c,2,true);return
- var side=a.direction_to(b).orthogonal()*width
- g.draw_colored_polygon(PackedVector2Array([a+side,b+side,b-side,a-side]),Color(c,.13 if not hot else .26))
- g.draw_line(a+side,b+side,c,2,true);g.draw_line(a-side,b-side,c,2,true)
- if hot:g.draw_line(a,b,Color(c,.7),4,true)
- var distance=a.distance_to(b)
- var clock=preload('res://scripts/combat/attack_art.gd').phase(g,g.run_time)
- for i in range(3):
-  var progress=fmod(clock*.8+i/3.0,1.0)
-  var at=a.lerp(b,progress)
-  g.draw_line(at,at+a.direction_to(b)*minf(12,distance*(1-progress)),Color(1,1,1,.65 if hot else .3),2,true)
-static func marker(g:Node,at:Vector2,radius:float,c:Color,fill:float):
- var waves=preload('res://scripts/combat/high_attack_waves.gd')
- if waves.enabled(g):
-  waves.radial(g,at,radius,.65,1,c);return
- g.draw_circle(at,radius,Color(c,fill));g.draw_arc(at,radius,0,TAU,32,c,3,true)
+# The telegraph and the strike use the same moving points as contains().
 static func draw(g:Node,h:Dictionary):
- var warm=h.age<h.warm;var t=progress(h);var c:Color=Color('#FFD166') if warm else h.color
- var charge=clampf(h.age/h.warm,0,1);var quality=g.saved.settings.quality;var reduced=bool(g.saved.settings.get('reduced_motion',false))
- var clock:float=h.age if not reduced else 0.0
- var high=preload('res://scripts/combat/high_attack_waves.gd')
- if high.enabled(g):
-  c=h.color
-  if h.signature in ['dock_surge','void_horizon']:
-   var radius=(540.0 if warm else lerpf(140,540,t)) if h.signature=='dock_surge' else (460.0 if warm else lerpf(460,145,t))
-   var start=h.angle-1.05 if h.signature=='dock_surge' else h.angle+.65
-   var end=h.angle+1.05 if h.signature=='dock_surge' else h.angle+TAU-.65
-   high.ring(g,h.at,radius,28,start,end,c);return
-  if h.signature=='reactor_rotor':
-   if warm:
-    for i in range(3):high.ring(g,h.at,320,120,h.angle+i*TAU/3,h.angle+i*TAU/3+.95,Color(c,.35))
-   for s in segments(h,0 if warm else t):high.corridor(g,s.a,s.b,s.width,h.age,h.warm,c)
-   return
- match h.signature:
+ var t=progress(h)
+ var warm:bool=h.age<h.warm
+ var p=clampf(h.age/h.warm,0.,1.)
+ var id:String=h.signature
+ var k=Fx.material_for(id)
+ var now=Fx.time(g)
+ var glow=.38+.38*p if warm else 1.
+ match id:
   'scrap_compactor':
-   var waves=preload('res://scripts/combat/high_attack_waves.gd')
-   if waves.enabled(g):
+   var closed=segments(h,1.)
+   var walls=segments(h,t)
+   for i in 2:
+    var wall=walls[i]
+    var step:Vector2=wall.a.direction_to(wall.b)
     if warm:
-     for sign in [-1,1]:
-      var side:Vector2=h.aim.orthogonal()*sign
-      waves.corridor(g,h.at+side*287,h.at+side*73,160,h.age,h.warm,c)
-    else:
-     for s in segments(h,t):waves.corridor(g,s.a,s.b,s.width,h.age,0,h.color)
-    return
-   if warm:
-    for sign in [-1,1]:
-     var side:Vector2=h.aim.orthogonal()*sign
-     var points=PackedVector2Array([h.at+side*73-h.aim*160,h.at+side*287-h.aim*160,h.at+side*287+h.aim*160,h.at+side*73+h.aim*160])
-     # Show the swept envelope quietly; inward particles explain the clamp motion.
-     g.draw_colored_polygon(points,Color(c,.045));g.draw_polyline(points+PackedVector2Array([points[0]]),Color(c,.35),1.5,true)
-     for i in range(5):
-      var distance=lerpf(275,85,fmod(clock*.55+i*.2,1.0))
-      var particle:Vector2=h.at+side*distance+h.aim*(i-2)*52
-      g.draw_line(particle+side*12,particle,Color(c,.65),3,true)
-   for s in segments(h,0 if warm else t):
-    beam(g,s.a,s.b,s.width,c,not warm)
-    for i in range(5):
-     var at:Vector2=s.a.lerp(s.b,(i+.5)/5.0);var inward=at.direction_to(h.at)
-     g.draw_colored_polygon(PackedVector2Array([at-inward*10,at+inward*24+inward.orthogonal()*12,at+inward*24-inward.orthogonal()*12]),Color('#607F92') if warm else c)
-   for sign in [-1,1]:
-    var gate:Vector2=h.at+h.aim*sign*125
-    g.draw_polyline(PackedVector2Array([gate-h.aim*sign*14-h.aim.orthogonal()*12,gate,gate-h.aim*sign*14+h.aim.orthogonal()*12]),Color('#58E9BD'),3,true)
+     for tooth in 3:
+      var u=(tooth+.5)/3.
+      Fx.wake(g,wall.a.lerp(wall.b,u),closed[i].a.lerp(closed[i].b,u),32,k,.31,now)
+    Fx.wake(g,wall.a,wall.b,42,k,glow,now)
+    for tooth in 6:
+     var at=wall.a.lerp(wall.b,(tooth+.5)/6.)
+     Fx.metal(g,at,25.,k,(1 if i else -1)*now*(3.+p*4),'scrap_magnets')
+     if not warm and Fx.high(g):Fx.lance(g,at-step*16,step.angle()+PI,k,.6)
   'reactor_rotor':
-   if warm:
-    for i in range(3):
-     var angle:float=h.angle+i*TAU/3
-     g.draw_arc(h.at,440,angle,angle+.95,24,c,3,true);g.draw_arc(h.at,200,angle,angle+.95,16,c,2,true)
-     for edge in [0.0,.95]:beam(g,h.at+Vector2.from_angle(angle+edge)*200,h.at+Vector2.from_angle(angle+edge)*440,22,Color(c,.5),false)
-   for s in segments(h,0 if warm else t):beam(g,s.a,s.b,s.width,c,not warm)
-   g.draw_arc(h.at,160,0,TAU,40,Color('#2ED573'),3,true)
-  'dock_surge':
-   var radius=540.0 if warm else lerpf(140,540,t)
-   if not warm:
-    var ribbon=PackedVector2Array()
-    for i in range(33):ribbon.append(h.at+Vector2.from_angle(h.angle-1.05+i*2.1/32)*(radius+28))
-    for i in range(32,-1,-1):ribbon.append(h.at+Vector2.from_angle(h.angle-1.05+i*2.1/32)*(radius-28))
-    g.draw_colored_polygon(ribbon,Color('#208FD8',.52))
-    g.draw_arc(h.at,radius-17,h.angle-1.05,h.angle+1.05,40,Color('#62EDFF'),5,true)
-   g.draw_arc(h.at,radius,h.angle-1.05,h.angle+1.05,40,c,5,true)
-   for delta in [-28.0,28.0]:g.draw_arc(h.at,radius+delta,h.angle-1.05,h.angle+1.05,40,Color(c,.55),2,true)
-   if warm:
-    for side in [-1,1]:g.draw_line(h.at+Vector2.from_angle(h.angle+side*1.05)*140,h.at+Vector2.from_angle(h.angle+side*1.05)*540,c,2,true)
-   else:
-    for i in range(14):
-     var a:float=h.angle-1.05+i*2.1/13
-     var at:Vector2=h.at+Vector2.from_angle(a)*radius
-     g.draw_circle(at,5+sin(clock*18+i)*2,Color.WHITE)
-  'forge_stomp','carnival_fuse':
-   for circle in circles(h,t,true):
-    var delay=circle.index*(.18 if h.signature=='forge_stomp' else .2)
-    var elapsed:float=h.age-h.warm-delay;var live=elapsed>=0 and elapsed<.5
-    marker(g,circle.at,circle.radius,c if warm or live else Color(c,.3),.12 if not live else .3)
-    if h.signature=='forge_stomp':
-     var height=140*(1-clampf(elapsed/.4,0,1)) if live else 90*(1-charge)
-     g.draw_line(circle.at,circle.at-Vector2(0,70 if live else 10),Color(c,.7),18 if live else 6,true)
-     var head=PackedVector2Array([circle.at+Vector2(-28,-height-25),circle.at+Vector2(28,-height-25),circle.at+Vector2(35,-height),circle.at+Vector2(-35,-height)])
-     g.draw_colored_polygon(head,Color('#6E8797') if warm else c);g.draw_polyline(head+PackedVector2Array([head[0]]),Color('#253344'),3,true)
-     g.draw_line(circle.at+Vector2(-25,-height-20),circle.at+Vector2(25,-height-20),Color.WHITE,3,true)
-     for bolt in [-1,1]:g.draw_circle(circle.at+Vector2(bolt*19,-height-10),3,Color('#FFD166'))
-    else:
-     var scale=1.0+(.2*sin(clock*13+circle.index) if not reduced else 0.0)
-     g.draw_circle(circle.at,25*scale,Color('#273247'));g.draw_arc(circle.at+Vector2(0,-24),16,PI,TAU,12,c,4,true)
-     if live and high.enabled(g):high.radial(g,circle.at,circle.radius,maxf(0,elapsed),0,c)
-     if live and not high.enabled(g):
-      for ray in range(8):
-       var dir=Vector2.from_angle(ray*TAU/8)
-       g.draw_line(circle.at+dir*25,circle.at+dir*(50+elapsed*60),c,5,true)
+   for s in segments(h,t):
+    var aim:Vector2=s.a.direction_to(s.b)
+    Fx.wake(g,s.a,s.b,32,k,glow,now)
+    Fx.lance(g,s.b,aim.angle()+PI*.5,k,1.3,glow)
+    Fx.metal(g,s.a,19,k,now*4,'rotor')
+    if warm:Fx.crescent(g,h.at,438,13,aim.angle(),aim.angle()+.95,k,.52,now)
+    elif Fx.high(g):
+     for i in 3:
+      var spoke=aim.rotated(-i*.065)
+      Fx.wake(g,h.at+spoke*200,h.at+spoke*440,20,k,.45/(i+1),now)
   'garden_roots':
-   if warm:
-    for path in h.points:
-     for i in range(4):beam(g,path[i],path[i+1],18,Color(c,.6),false)
-   for s in segments(h,charge*.18 if warm else t):
-    if warm:beam(g,s.a,s.b,s.width,c,false)
-    elif high.enabled(g):high.corridor(g,s.a,s.b,s.width,h.age,0,Color('#8AD748'))
-    else:
-     g.draw_line(s.a,s.b,Color('#193B2D'),34,true);g.draw_line(s.a,s.b,Color('#8AD748'),24,true);g.draw_line(s.a,s.b,Color('#D6F68C'),5,true)
+   for s in segments(h,1. if warm else t):
+    var axis:Vector2=s.a.direction_to(s.b)
+    if axis==Vector2.ZERO:continue
+    Fx.wake(g,s.a,s.b,23,k,glow,now)
     for sign in [-1,1]:
-     var at:Vector2=s.a.lerp(s.b,.6);var side:Vector2=s.a.direction_to(s.b).orthogonal()*sign
-     g.draw_colored_polygon(PackedVector2Array([at-side*4,at+side*18,at+side*5+s.a.direction_to(s.b)*18]),c)
-   marker(g,h.at,62,Color('#2ED573'),.04)
+     var thorn=axis.rotated(sign*1.1)
+     Fx.shard(g,s.a.lerp(s.b,.56+.2*sign),thorn*(10+12*p),thorn.orthogonal()*7,k,glow)
   'frost_avalanche':
-   if warm:
-    for lane in [-2,-1,1,2]:
-     var at:Vector2=h.at+h.aim.orthogonal()*lane*125
-     beam(g,at+h.aim*105,at+h.aim*685,20,c,false)
-    beam(g,h.at+h.aim*100,h.at+h.aim*650,52,Color('#2ED573'),false)
-   for s in segments(h,0 if warm else t):
-    var center:Vector2=(s.a+s.b)*.5;var dir:Vector2=h.aim;var side=dir.orthogonal()
-    var points=PackedVector2Array([center+dir*35,center+side*20,center-dir*35,center-side*20])
-    g.draw_colored_polygon(points,Color('#315371') if warm else c);g.draw_polyline(points+PackedVector2Array([points[0]]),c,3,true)
-    if not warm and high.enabled(g):high.corridor(g,center-dir*85,center,20,h.age,0,c)
-    elif not warm:g.draw_line(center-dir*70,center-dir*25,Color(c,.6),7,true)
+   var finish=segments(h,1.)
+   var heads=segments(h,t)
+   var start=segments(h,0.)
+   for i in 4:
+    var s=heads[i]
+    if warm:Fx.dash(g,start[i].a,finish[i].b,22,k,p)
+    else:Fx.wake(g,start[i].a,s.b,26,k,.44,now)
+    Fx.lance(g,s.b,h.angle,k,1.5,glow)
+    for side in [-1,1]:
+     var ice:Vector2=h.aim.rotated(side*.22)
+     Fx.shard(g,s.a.lerp(s.b,.55)+ice.orthogonal()*side*9,ice*35,ice.orthogonal()*11,k,glow)
   'storm_circuit':
-   for i in range(3):beam(g,h.points[i],h.points[i+1],24,Color(c,.45),false)
-   for s in segments(h,0 if warm else t):
-    beam(g,s.a,s.b,s.width,c,not warm)
-    if not warm and not high.enabled(g):
-     var points=PackedVector2Array()
-     for i in range(9):points.append(s.a.lerp(s.b,i/8.0)+s.a.direction_to(s.b).orthogonal()*sin(i*2.3+clock*35)*8)
-     g.draw_polyline(points,Color.WHITE,4,true)
-   for point in h.points:marker(g,point,28,c,.12)
+   for i in 3:
+    var a:Vector2=h.points[i]
+    var b:Vector2=h.points[i+1]
+    var live=not warm and mini(2,int(t*3))==i
+    if live or warm or i>t*3:Fx.wake(g,a,b,34 if live else 15,k,1. if live else .6,now)
+    if live:
+     Fx.wake(g,a,b,18,k,1.,now+.2)
+     Fx.lance(g,a.lerp(b,fmod(t*3,1)),a.angle_to_point(b),k,1.7)
+     Fx.shatter(g,a,71,k,fmod(t*3,1))
+   for at in h.points:Fx.lance(g,at,PI*.5,k,1.1,glow)
+  'forge_stomp','carnival_fuse':
+   for c in circles(h,t,true):
+    var strike=h.warm+c.index*(.18 if id=='forge_stomp' else .2)
+    if h.age<strike+.5:Fx.field(g,c.at,c.radius,h.age,strike,k,id)
   'crystal_orbit':
-   for i in range(3):
-    if high.enabled(g):high.corridor(g,h.points[i],h.points[(i+1)%3],12,h.age,h.warm,c)
-    else:g.draw_line(h.points[i],h.points[(i+1)%3],Color(c,.5),3,true)
-    var point:Vector2=h.points[i]
-    g.draw_colored_polygon(PackedVector2Array([point+Vector2(0,-25),point+Vector2(16,0),point+Vector2(0,25),point+Vector2(-16,0)]),c)
-   for circle in circles(h,0 if warm else t):
-    marker(g,circle.at,34,c,.22)
-    var shard=PackedVector2Array()
-    for i in range(8):shard.append(circle.at+Vector2.from_angle(i*TAU/8+clock*3)*(30 if i%2==0 else 18))
-    g.draw_colored_polygon(shard,c);g.draw_polyline(shard+PackedVector2Array([shard[0]]),Color('#24517C'),3,true)
-    g.draw_colored_polygon(PackedVector2Array([circle.at+Vector2(0,-17),circle.at+Vector2(10,0),circle.at+Vector2(0,17),circle.at-Vector2(10,0)]),Color.WHITE)
-  'void_horizon':
-   var radius=460.0 if warm else lerpf(460,145,t)
-   g.draw_arc(h.at,radius,h.angle+.65,h.angle+TAU-.65,56,c,6,true)
-   for delta in [-28.0,28.0]:g.draw_arc(h.at,radius+delta,h.angle+.65,h.angle+TAU-.65,48,Color(c,.55),2,true)
-   g.draw_arc(h.at,radius,h.angle-.65,h.angle+.65,16,Color('#2ED573'),4,true)
-   marker(g,h.at,92,Color('#2ED573'),.025)
-   if not warm and quality!='LOW':
-    for i in range(9):
-     var angle:float=h.angle+.7+i*(TAU-1.4)/8;var dir=Vector2.from_angle(angle)
-     g.draw_line(h.at+dir*(radius+75),h.at+dir*(radius+32),Color(c,.4),3,true)
- # Finite countdown pips at the locked centre: no giant text boxes.
- if warm:
-  for i in range(4):g.draw_circle(h.at+Vector2((i-1.5)*12,-18),3,c if charge>i*.25 else Color(c,.2))
+   for i in 3:
+    Fx.wake(g,h.points[i],h.points[(i+1)%3],15,k,.48,now)
+    Fx.shard(g,h.points[i],Vector2.UP*29,Vector2.RIGHT*13,k,.85)
+   for c in circles(h,t):
+    var dir:Vector2=h.points[c.index].direction_to(h.points[(c.index+1)%3])
+    Fx.lance(g,c.at,dir.angle(),k,2.)
+    Fx.shard(g,c.at,dir*40,dir.orthogonal()*22,k,1.)
+  'dock_surge','void_horizon':
+   var tide=id=='dock_surge'
+   var radius=lerpf(140,540,t) if tide else lerpf(460,145,t)
+   var a=h.angle+(-1.05 if tide else .65)
+   var b=h.angle+(1.05 if tide else TAU-.65)
+   Fx.crescent(g,h.at,radius,38,a,b,k,glow,now)
+   if warm:
+    var guide=lerpf(140,540,p) if tide else lerpf(460,145,p)
+    Fx.crescent(g,h.at,guide,15,a,b,k,.34,now)
+   for i in range(7 if tide else 12):
+    var dir=Vector2.from_angle(lerpf(a,b,i/(6. if tide else 11.)))
+    Fx.lance(g,h.at+dir*radius,dir.angle()+(0. if tide else PI),k,.97,glow)
+   if not tide:
+    for edge in [a,b]:
+     var dir=Vector2.from_angle(edge)
+     Fx.shard(g,h.at+dir*radius,dir*34,dir.orthogonal()*11,Fx.SURF,1.)

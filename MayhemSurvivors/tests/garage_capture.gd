@@ -9,9 +9,9 @@ func capture(name:String):
 func run():
 	g=load('res://scenes/boot/main.tscn').instantiate();g.test_mode=true;root.add_child(g);preload('res://tests/legacy_release.gd').apply(g);g.set_physics_process(false);root.size=Vector2i(1280,720);await process_frame;await process_frame;g.update_safe_area();g.saved=g.default_save();g.garage.save_path='user://garage_capture.json'
 	g.character_select(5);await capture('locked')
-	g.garage.cases();await capture('cases')
-	g.garage.chances('crew');await capture('chances')
-	g.saved.collection.tickets.crew=1;g.garage.open_case('crew');await capture('reveal');g.garage.transact('ack','',g.saved.collection.pending.serial)
+	g.garage.cards();await capture('cards')
+	g.garage.odds();await capture('chances')
+	g.saved.meta.coins=100;g.saved.collection.heroes=['bruiser','sparky'];g.saved.settings.reduced_motion=true;g.garage.cards();g.garage.open_pack();await capture('reveal');g.garage.transact('ack','',g.saved.collection.pending.serial)
 	preload('res://tests/legacy_collection.gd').unlock_all(g.saved)
 	for id in g.Collection.catalog().items:g.saved.collection.levels[id]=3 if g.Collection.catalog().items[id].ranked else 1
 	for id in ['comet','mini_bot']:g.saved.meta.owned.append(id)
@@ -26,7 +26,7 @@ func run():
 	for i in range(6):
 		g.spawn_enemy('tank' if i%2==0 else 'grunt');var e=g.enemies.back();e.pos=g.player.position+Vector2.from_angle(i*TAU/6)*170;e.hp=1000;e.max_hp=1000
 	g.equipped_spell.activate();await capture('combat')
-	g.finish(false);g.main_menu();g.garage.cases();g.test_mode=false;g.garage.open_case('style');await capture('opening')
+	g.finish(false);g.main_menu();g.garage.cards();g.test_mode=false;g.garage.open_pack();await capture('opening')
 	for i in range(90):await process_frame
 	g.test_mode=true;g.audio_director.stop()
 	for voice in g.sfx_players:voice.stop();voice.stream=null

@@ -1,0 +1,19 @@
+Betreff: Mayhem Survivors – könnt ihr die Schrottwalze in Welle 4 nochmal testen?
+
+Hey zusammen,
+
+danke fürs erste ausführliche Feedback! Besonders die Sache mit dem Boss in Welle 4 würde ich gern nochmal mit euch prüfen. Bei einem Tester ist die Schrottwalze mit etwa halber Lebensleiste verschwunden und der Shop ging auf. Bei mir lief der Kampf bis zum Ende. Ich habe eine zusätzliche Sperre eingebaut, damit der Shop bei einem lebenden Boss zu bleibt.
+
+In Version 0.41.0-beta18 findet ihr Kicksys Tutorial direkt im Hauptmenü. Die Granate könnt ihr jetzt selbst zielen. Zieht dazu vom Spezialknopf in die gewünschte Richtung und lasst los. Beim Antippen sucht Sparky zuerst einen Boss in Reichweite, dann die größte Gruppe.
+
+Wenn ihr fünf Minuten habt, schreibt mir bitte kurz zurück.
+
+• Blieb die Schrottwalze bis zum letzten Treffer da? Konntet ihr anschließend eure Beute auswählen?
+• Landet die Granate da, wo ihr sie haben wollt?
+• Könnt ihr im Kampf erkennen, wie viel Schaden ihr bekommt? Seht ihr im Shop sofort, ob sich ein Heilpaket lohnt?
+• Ist die erste Welt noch zu leicht, wenn ihr euch kaum bewegt?
+
+Falls etwas schiefläuft, helfen mir Handymodell, Version und ein kurzes Video mit der Bossleiste und dem Timer.
+
+Danke euch!
+Robin

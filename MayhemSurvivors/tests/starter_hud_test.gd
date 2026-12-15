@@ -15,7 +15,7 @@ func run():
  check(g.selected==1 and g.characters[g.selected].id=='sparky','Real boot selects Sparky')
  check(g.saved.meta.coins==0 and g.saved.games==0 and g.saved.collection.opened==0,'Starting hero change grants no progression or currency')
  check(g.saved.collection.heroes==['bruiser','sparky'] and g.saved.collection.levels=={'hammer':1,'blaster':1},'Both free starters and exact starter blueprints')
- check(not g.Collection.candidates(g.saved,'crew').any(func(e):return e.id=='sparky'),'Free Sparky excluded from paid draws')
+ check(not g.Collection.odds(g.saved).NORMAL.ids.has('sparky'),'Free Sparky excluded from paid draws')
  var legacy=Save.defaults();legacy.collection.heroes=['bruiser'];legacy.collection.levels={'hammer':4};legacy.selection.character='bruiser';legacy.meta.coins=175;legacy.games=5;legacy.kills=80
  legacy.collection.pending={'id':'sparky','case':'crew','hero':true,'duplicate':false,'parts':0,'serial':1}
  check(Save.save_local(legacy,path+'/legacy.json')==OK,'Actual legacy fixture written')
@@ -32,7 +32,7 @@ func run():
  check(g.boss_hud.text=='BREAKER AXEL' and not g.boss_hud.text.contains('PHASE'),'Boss name no longer contains the long status paragraph')
  for dimensions in [Vector2i(1280,720),Vector2i(2400,1080),Vector2i(1440,1080)]:
   root.size=dimensions;await process_frame;g.update_safe_area()
-  check(g.boss_hud.position.is_equal_approx(Vector2(580,145)+Vector2(0,g.safe_logical.position.y)) and g.hud.position.is_equal_approx(Vector2(83,30)+g.hud_top_left()),'HUD reflows without boss label overlap '+str(dimensions))
+  check(g.boss_hud.position.is_equal_approx(Vector2(580,145)+Vector2(0,g.safe_logical.position.y)) and g.hud.position.is_equal_approx(Vector2(193,30)+g.hud_top_left()),'HUD reflows without boss label overlap '+str(dimensions))
  var phase=g.breaker.stage;g.breaker.begin_attack('charge',g.enemies[0]);var clock=g.breaker.clock;g.refresh_hud();g.pause_game();g._physics_process(2)
  check(g.breaker.clock==clock,'New boss presentation preserves paused attack timing');g.resume()
  check(g.ui_root.get_node('HudChrome').mouse_filter==Control.MOUSE_FILTER_IGNORE and g.hud.mouse_filter==Control.MOUSE_FILTER_IGNORE,'Decorative HUD leaves touch input available')

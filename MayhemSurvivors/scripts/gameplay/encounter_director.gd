@@ -1,4 +1,5 @@
 extends RefCounted
+const Fx=preload('res://scripts/combat/attack_fx.gd')
 # All encounter simulation is COMBAT-gated. No random draws or extra normal spawn nodes.
 var game:Node2D
 var data:Dictionary
@@ -107,7 +108,21 @@ func claim(id:String,choice:String) -> bool:
 func reward_screen():
 	if rewards.is_empty():return
 	var reward=rewards[0]
-	game.backdrop('ELITE-BEUTE','Du hast '+str(data[reward.kind].name)+' besiegt. Wähle eine Belohnung.')
+	if reward.kind=='boss':
+		game.backdrop('BOSS-BEUTE','%s besiegt  ·  0 HP  ·  Wähle einen Bonus' % reward.name)
+		if reward.has('last_hit'):
+			game.label_at('Letzter Treffer   %d → 0 HP' % reward.last_hit,Vector2(120,870),34,game.GOLD)
+			game.label_at('Eingesammelt    +%d Run-Coins    +%d XP' % [reward.coins,reward.xp],Vector2(690,870),34,game.TEAL)
+			game.label_at('Welle %d' % reward.wave,Vector2(1590,870),32)
+			if not game.saved.settings.get('reduced_motion',false):
+				var fx=Control.new()
+				fx.set_script(preload('res://scripts/ui/axel_defeat_fx.gd'))
+				fx.art_index=reward.art
+				fx.title=reward.name+' BESIEGT!'
+				game.ui_root.add_child(fx)
+		else:game.label_at('+%d Run-Coins eingesammelt' % reward.coins,Vector2(120,870),32,game.GOLD)
+		game.label_at('HP %d / %d' % [ceili(game.hp),ceili(game.max_hp)],Vector2(1420,86),36,game.TEAL)
+	else:game.backdrop('ELITE-BEUTE','Du hast '+str(data[reward.kind].name)+' besiegt. Wähle eine Belohnung.')
 	var choices=[['damage','KAMPFTRAINING','+5 % Basis-Schaden für diesen Run'],['vital','PANZERRESERVE','+10 maximale HP und +10 aktuelle HP'],['coins','SCHROTTDEPOT','+%d Coins für deinen nächsten Einkauf' % (int(data.reward_coins)+int(reward.wave)*2)]]
 	for i in range(3):
 		var x=100+i*580;var c=choices[i]
@@ -204,42 +219,28 @@ func draw_floor():
 		elif h.shape=='circle':ink.disc(game,h.origin,h.radius,h.age,h.warm)
 		else:draw_ring(h.origin,h.radius,h.width,h.angle,h.gap,color,.34 if active else .13)
 func draw_ring(origin:Vector2,radius:float,width:float,angle:float,gap:float,color:Color,alpha:float):
-	var start=angle+gap*.5;var end=angle+TAU-gap*.5
-	var waves=preload('res://scripts/combat/high_attack_waves.gd')
-	if waves.enabled(game):
-		waves.ring(game,origin,radius,width,start,end,color)
-		for side in [-1,1]:waves.radial(game,origin+Vector2.from_angle(angle+gap*.5*side)*radius,13,0,1,Color('#41F4DE'))
-		return
-	game.draw_arc(origin,radius,start,end,64,Color(color,alpha),width*2,true)
-	game.draw_arc(origin,radius-width,start,end,64,color,3,true);game.draw_arc(origin,radius+width,start,end,64,color,3,true)
-	for side in [-1,1]:
-		var edge=origin+Vector2.from_angle(angle+gap*.5*side)*radius
-		game.draw_circle(edge,9,Color('#41F4DE'))
-	# Traveling sparks are clipped to the dangerous arc, never across its safe opening.
-	var motion=preload('res://scripts/combat/attack_art.gd').phase(game,game.run_time)
-	for i in range(8):
-		var a=start+fmod(i*(end-start)/8+motion*.35,end-start)
-		game.draw_arc(origin,radius,a,minf(end,a+.07),5,Color(color,.8),4,true)
-	var center=origin+Vector2.from_angle(angle)*radius
-	game.draw_arc(center,18,0,TAU,24,Color('#41F4DE'),3,true)
+	var start=angle+gap*.5
+	var stop=angle+TAU-gap*.5
+	var k=Fx.hue(color)
+	Fx.crescent(game,origin,radius,width,start,stop,k,1. if alpha>.25 else .66,Fx.time(game))
+	for edge in [start,stop]:
+		var d=Vector2.from_angle(edge)
+		Fx.shard(game,origin+d*radius,d*19,d.orthogonal()*7,Fx.SURF,.95)
 func draw_elite(e:Dictionary):
-	if e.kind=='boss' and boss_tier>1:
-		var tint=Color('#41F4DE') if game.is_reactor() else Color('#FFAD42')
-		game.draw_arc(e.pos,e.radius+18,0,TAU,48,Color(tint,.65),3,true)
-		for i in range(boss_tier):game.draw_circle(e.pos+Vector2((i-(boss_tier-1)*.5)*18,-e.radius*2.2),5,tint)
 	if not e.has('elite'):return
 	var color=Color(data[e.elite].color)
-	game.draw_arc(e.pos,e.radius+10,0,TAU,40,Color(color,.8),3,true)
 	var at:Vector2=e.pos+Vector2(0,-e.radius*2.6)
 	game.draw_colored_polygon(PackedVector2Array([at+Vector2(-13,0),at+Vector2(-15,-19),at+Vector2(-5,-12),at+Vector2(0,-25),at+Vector2(5,-12),at+Vector2(15,-19),at+Vector2(13,0)]),color)
 	if e.elite_stage!='windup':return
-	var progress=1-clampf(e.elite_clock/float(data[e.elite].windup),0,1)
-	game.draw_arc(e.pos,e.radius+17,-PI*.5,-PI*.5+TAU*progress,36,Color('#FFD166'),5,true)
 	if e.elite=='pulse':draw_ring(e.elite_origin,data.pulse.radius,data.pulse.width,e.elite_gap,data.pulse.gap,Color('#FFD166'),.12)
 	else:
 		preload('res://scripts/combat/attack_art.gd').corridor(game,e.elite_origin,e.elite_target,e.radius+20,float(data[e.elite].windup)-e.elite_clock,float(data[e.elite].windup))
 func draw_notice(canvas:Control):
 	if notice_time<=0:return
 	var font=game.UISkin.HEADING
-	canvas.draw_style_box(game.style(Color('#271B3F')),Rect2(630,920+game.safe_logical.end.y-1080,660,60))
-	canvas.draw_string(font,Vector2(645,961+game.safe_logical.end.y-1080),notice,HORIZONTAL_ALIGNMENT_CENTER,630,26,game.GOLD)
+	var center=Vector2(960,game.safe_logical.end.y-122)
+	var width=clampf(font.get_string_size(notice,HORIZONTAL_ALIGNMENT_LEFT,-1,26).x+160,408,888)
+	var ink=preload('res://scripts/combat/comic_hit.gd')
+	ink.brush(canvas,center,Vector2(width,80),.94)
+	canvas.draw_string_outline(font,center+Vector2(-width*.5,7),notice,HORIZONTAL_ALIGNMENT_CENTER,width,26,5,Color('#151025'))
+	canvas.draw_string(font,center+Vector2(-width*.5,7),notice,HORIZONTAL_ALIGNMENT_CENTER,width,26,game.GOLD)

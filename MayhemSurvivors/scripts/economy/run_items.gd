@@ -62,6 +62,7 @@ func icon(id:String) -> Texture2D:
 	return textures[id]
 func upgrade_price(w:Dictionary) -> int:return int((18+game.wave_number*5)*(1+int(w.level)*.3))
 func upgrade(id:String) -> bool:
+	if game.tutorial.active and (game.tutorial.exiting or game.tutorial.step!=9 or id!=game.tutorial.training_weapon or game.weapon_level(id)>game.tutorial.start_value):return false
 	if game.state!=game.State.SHOP or not game.encounters.rewards.is_empty() or not game.pending_specialization().is_empty():return false
 	for w in game.weapons:
 		if w.id!=id or w.level>=5:continue

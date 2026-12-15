@@ -35,6 +35,7 @@ func show():
 		for kind in ['normal','hover','pressed','disabled','focus']:b.add_theme_stylebox_override(kind,StyleBoxEmpty.new())
 	game.UISkin.panel(game,Rect2(100,530,740,365),color)
 	var art=Control.new();art.set_script(preload('res://scripts/ui/arena_preview.gd'));art.game=game;art.texture=game.Arenas.texture(id);art.position=Vector2(112,542);art.size=Vector2(716,340);art.clip_contents=true;art.mouse_filter=Control.MOUSE_FILTER_IGNORE;art.modulate=Color.WHITE if W.available(game.saved,id) else Color(.5,.45,.6);game.ui_root.add_child(art)
+	game.UISkin.Face.mount(game,game.ui_root,Rect2(676,555,132,132),2,int(d.get('boss_art',4)),color)
 	game.UISkin.panel(game,Rect2(900,530,920,365),color)
 	text(d.name,Vector2(925,543),865,47,color)
 	text('BOSSE 2 / 4 / 6 / 8 / 10 / FINALE: '+d.boss_name,Vector2(925,609),865,25)
@@ -58,7 +59,7 @@ func show():
 	if id!='scrapyard':text(d.description,Vector2(120,690),695,23,game.GOLD)
 	text(record_text,Vector2(120,758),695,23)
 	game.button('WÄHRUNGEN',Vector2(100,910),Vector2(350,45),wallet_help)
-	game.button('CASES & GARAGE',Vector2(490,910),Vector2(350,45),func():game.garage.cases())
+	game.button('KÄMPFERKARTEN',Vector2(490,910),Vector2(350,45),func():game.garage.cards())
 	var enter=game.button('ARENA BETRETEN' if available else 'VORHERIGE WELT ABSCHLIESSEN',Vector2(925,925),Vector2(870,100),func():game.choose_arena(id),color.darkened(.65))
 	enter.name='EnterWorld';enter.disabled=not available
 	game.button('ZURÜCK',Vector2(100,975),Vector2(260,75),game.character_select)
@@ -73,7 +74,7 @@ func show():
 func wallet_help():
 	if not can_enter():return
 	game.backdrop('DEINE WÄHRUNGEN','Drei klare Zwecke / Alles erspielbar / Vollständig lokal')
-	var rows=[['RUN-COINS','Für Waffen, Items und Heilung im Wellenshop.\nGehören zum laufenden Run. Ein neuer Run startet bei 0.','coins'],['STUDIO-COINS','Dauerhaft für Cases und den kosmetischen Shop.\nDurch Runs, Aufgaben und Erstabschlüsse verdienen.','coins'],['WERKSTATTTEILE','Dauerhaft für Waffen- und Ausrüstungsränge1–5.\nAus Duplikaten und Erstabschlussbelohnungen.','parts']]
+	var rows=[['RUN-COINS','Für Waffen, Items und Heilung im Wellenshop.\nGehören zum laufenden Run. Ein neuer Run startet bei 0.','coins'],['STUDIO-COINS','Dauerhaft für Kämpferkarten und den kosmetischen Shop.\nDurch Runs, Aufgaben und Erstabschlüsse verdienen.','coins'],['WERKSTATTTEILE','Dauerhaft für Waffen- und Ausrüstungsränge 1–5.\nAus der Garage und Erstabschlüssen.','parts']]
 	for i in range(3):
 		var x=100+i*585
 		game.UISkin.panel(game,Rect2(x,275,550,565),[Color('#FFAA43'),Color('#38D5D2'),Color('#A96BE7')][i])
@@ -81,4 +82,4 @@ func wallet_help():
 		text(rows[i][0],Vector2(x+30,495),490,38,game.GOLD)
 		text(rows[i][1],Vector2(x+30,575),490,29)
 	game.button('ZUR WELTKARTE',Vector2(100,925),Vector2(700,105),show)
-	game.button('CASES & GARAGE',Vector2(1100,925),Vector2(700,105),func():game.garage.cases())
+	game.button('KÄMPFERKARTEN',Vector2(1100,925),Vector2(700,105),func():game.garage.cards())

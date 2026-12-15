@@ -38,31 +38,41 @@ func run():
 	g=load('res://scenes/boot/main.tscn').instantiate();g.test_mode=true;root.add_child(g);g.set_physics_process(false);var original=g.saved.duplicate(true)
 	g.saved=g.default_save();g.saved.settings.master=0;g.saved.settings.reduced_motion=true;g.garage.save_path=PATH;g.saved.settings.shop_help_seen=true
 	root.size=Vector2i(1280,720);await process_frame;await process_frame;g.update_safe_area()
-	for id in ['crew','arsenal','style']:
-		g.saved.meta.coins=0
-		var d=C.catalog().cases[id];var progress=C.case_progress(g.saved,id);var price=int(d.price)
-		check(progress.ticket==0 and not progress.ready and progress.missing>0,'Fresh account must earn its first case '+id)
-		g.saved.collection.tickets[id]=0
-		for coins in [0,price-1,price,price+25]:
-			g.saved.meta.coins=coins;var before=g.saved.duplicate(true);progress=C.case_progress(g.saved,id)
-			check(progress.needed==maxi(0,price-coins) and progress.ready==(coins>=price),'Exact affordable case threshold '+id+' '+str(coins))
-			check(g.saved==before,'Progress display does not mutate currency, seed or tickets')
-	check(C.case_progress(g.saved,'invalid').is_empty(),'Unknown case cannot produce a misleading offer')
-	g.saved=g.default_save();g.saved.collection.heroes=C.HEROES.duplicate();g.saved.collection.tickets={'crew':0,'arsenal':0,'style':0};g.saved.meta.coins=100000
-	check(not C.case_progress(g.saved,'crew').ready and C.case_progress(g.saved,'crew').guarantee==0 and C.next_case(g.saved).id=='arsenal','Complete crew has no paid duplicate recommendation')
-	g.saved.collection.tickets.crew=1;check(C.next_case(g.saved).id=='crew' and 'GRATISTICKET' in C.next_case(g.saved).label,'Complete crew can still use its existing free ticket')
-	# Every independently seeded account honors the stated at-most-three guarantee.
+	for coins in [0,99,100,125]:
+		g.saved.meta.coins=coins;var before=g.saved.duplicate(true);var offer=C.card_goal(g.saved)
+		check(offer.needed==maxi(0,100-coins) and offer.ready==(coins>=100),'Exact affordable card threshold')
+		check(g.saved==before,'Price display does not mutate wallet')
 	for seed in range(1,41):
-		var profile=g.default_save();profile.collection.seed=seed;profile.collection.tickets.crew=60;var streak=0;var previous=0
-		for i in range(60):
-			var progress=C.case_progress(profile,'crew');var before=profile.collection.heroes.size();var receipt=C.open_case(profile,'crew');check(not receipt.is_empty(),'Real seeded case transaction '+str(seed)+' '+str(i))
-			streak=streak+1 if receipt.duplicate else 0
-			check(streak<=2 or before==15,'Published crew guarantee bound is honored')
-			if progress.guarantee==1:check(not receipt.duplicate or before==15,'Guaranteed next case is actually new')
-			check(profile.collection.heroes.size()>=before and profile.collection.parts>=previous,'No lost heroes or duplicate value');previous=profile.collection.parts
+		var profile=g.default_save();profile.collection.seed=seed;profile.meta.coins=1300
+		for i in range(13):
+			var before=profile.collection.heroes.size();var receipt=C.draw_card(profile)
+			check(not receipt.is_empty() and profile.collection.heroes.size()==before+1,'No duplicates')
 			C.acknowledge(profile,receipt.serial)
-			if profile.collection.heroes.size()==15:break
-		check(profile.collection.heroes.size()==15,'Bounded collection completion for seeded account '+str(seed))
+		check(profile.collection.heroes.size()==15 and not C.card_goal(profile).ready,'Full album after thirteen draws')
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 	g.saved=g.default_save();g.saved.settings.master=0;preload('res://tests/legacy_collection.gd').unlock_all(g.saved);preload('res://tests/legacy_worlds.gd').unlock_all(g.saved)
 	var a=actual_run(0);var b=actual_run(5);var c=actual_run(11);var foreign=actual_run(0,'reactor');var endless=actual_run(0,'scrapyard','endless');var harder=actual_run(0,'scrapyard','campaign','veteran')
 	var options=Compare.candidates(g.saved.recent_runs,c)
@@ -82,10 +92,13 @@ func run():
 	g.main_menu();g.recap_view.show(a,g.main_menu);g.recap_view.select('compare');g.saved.recent_runs=[a,foreign];g.recap_view.render();check(contains('ZWEITEN RUN'),'Empty comparison explains exact matching requirements')
 	# Third statistics page must expose the four fighters added in 0.26.
 	g.main_menu();g.statistics();g.test_mode=false;await tap(control('WEITERE HELDEN'));await tap(control('WEITERE HELDEN'));check(control('VIPER')!=null and control('RIVET')!=null,'Native statistics navigation reaches all fifteen fighters');await tap(control('WEITERE HELDEN'));check(control('ÜBERSICHT')!=null,'Statistics pages wrap back to overview');g.test_mode=true
-	g.saved=g.default_save();g.saved.collection.tickets={'crew':0,'arsenal':0,'style':0};g.saved.collection.pity=2;g.saved.meta.coins=10;g.garage.cases()
-	check(contains('NEUER FIGHTER IN MAX. 1 CASE') and contains('NOCH'),'Case shop exposes current guarantee and real coin shortfall')
-	var before=g.saved.duplicate(true);var progress=C.next_case(g.saved);check(progress.needed==int(C.catalog().cases.crew.price)-10 and 'MAX. 1' in progress.label and g.saved==before,'Result goal matches the actual affordable case and guarantee')
-	Save.save_local(g.saved,PATH);var loaded=Save.load_local(PATH);check(C.next_case(loaded)==progress,'Case goals survive actual versioned save/load without a new schema')
+	g.saved=g.default_save();g.saved.meta.coins=10;g.garage.cards()
+	check(control('NOCH 90 COINS')!=null,'Actual shortfall')
+	var progress=C.card_goal(g.saved);check(progress.needed==90 and '90' in progress.label,'Result goal matches shortfall')
+	Save.save_local(g.saved,PATH);var loaded=Save.load_local(PATH);check(C.card_goal(loaded)==progress,'Goal survives reload')
+
+
+
 	g.saved=original;g.save_game();g.free();DirAccess.remove_absolute(PATH);call_deferred('finish_test')
 func finish_test():
 	await process_frame;await process_frame;await process_frame

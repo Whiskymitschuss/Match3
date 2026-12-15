@@ -1,58 +1,47 @@
 extends RefCounted
-const Ink=preload('res://scripts/combat/attack_art.gd')
-# Activation accents follow each power's material and motion, never an enlarged icon.
+const Fx=preload('res://scripts/combat/attack_fx.gd')
+
+# One-shot accents only. Persistent effects are drawn by the hero's controller.
 static func draw(g:Node,e:Dictionary,t:float,alpha:float):
-	var c=Color(e.color,alpha);var at:Vector2=e.pos;var r:float=e.radius
-	var motion=Ink.phase(g,t)
+	var at:Vector2=e.pos
+	var r:float=e.radius
+	var clock=Fx.time(g)
+	if not Fx.moving(g):
+		Fx.stamp(g,at,r*.68,Fx.hue(e.color),11,.56*alpha)
+		return
 	match e.hero:
 		'bruiser':
-			for i in range(7):
-				var d=Vector2.from_angle(i*TAU/7+.13);var reach=r*(.25+.9*t)
-				var points=PackedVector2Array([at+d*20,at+d*reach*.55+d.orthogonal()*11,at+d*reach,at+d*reach*1.2+d.orthogonal()*8])
-				g.draw_polyline(points,Color(c,alpha*.25),7,true);g.draw_polyline(points,c,2,true)
+			for i in 5:
+				var d=Vector2.from_angle(1.2566*i+.25)
+				Fx.wake(g,at+d*20,at+d*r*(.4+t),18,Fx.MAGMA,alpha,clock)
 		'sparky','volt':
-			for i in range(3 if e.hero=='sparky' else 5):
-				var a=i*TAU/(3 if e.hero=='sparky' else 5)+motion*2
-				var points=PackedVector2Array()
-				for j in range(9):points.append(at+Vector2.from_angle(a+j*.16)*(22+j*8+t*35))
-				g.draw_polyline(points,Color(c,alpha*.2),8,true);g.draw_polyline(points,c,2,true)
+			var arms=3 if e.hero=='sparky' else 5
+			for i in arms:
+				var a=i*TAU/arms+t*3
+				var k=Fx.SURF if e.hero=='sparky' else Fx.VOLT
+				Fx.crescent(g,at,r*(.24+.54*t),13,a,a+1.6,k,alpha,clock)
+				Fx.lance(g,at+Vector2.from_angle(a+1.6)*r*(.24+.54*t),a+3.17,k,.86,alpha)
 		'kicksy','cinder':
-			for i in range(6):
-				var d=Vector2.from_angle(i*TAU/6+.4)
-				var pos=at+d*r*(.2+.65*t)-Vector2(0,sin(t*PI)*32)
-				g.draw_circle(pos,9*(1-t)+2,Color(c,alpha*.2))
-				g.draw_line(pos-d*18*(1-t),pos,c,4,true)
+			for i in 6:
+				var a=i*TAU/6.+.4
+				var pos=at+Vector2.from_angle(a)*r*(.23+.72*t)-Vector2(0,sin(t*PI)*32)
+				Fx.lance(g,pos,a,Fx.MAGMA,1.3,alpha)
 		'shade','nyx':
-			for i in range(3):
-				var start=at+Vector2(-r*.7,-26+i*26)
-				g.draw_line(start+Vector2(t*r*.8,0),start+Vector2(r*(.8+t),-20),Color(c,alpha*.4),5-i,true)
+			for i in 3:
+				var start=at+Vector2(-r*.76,-27+i*27)
+				Fx.wake(g,start+Vector2(t*r*.8,0),start+Vector2(r*(.8+t),-48),14,Fx.RIFT,alpha,clock)
 		'twinkle':
-			for i in range(7):
-				var pos=at+Vector2.from_angle(i*TAU/7+motion*3)*r*(.2+.65*t)-Vector2(0,t*35)
-				var size=5+i%3*3
-				g.draw_arc(pos,size,0,TAU,16,Color(c,alpha*.45),2,true)
-				g.draw_arc(pos-Vector2(1,1),size*.65,PI,PI*1.5,8,Color(1,1,1,alpha*.7),2,true)
+			Fx.crescent(g,at,r*(.3+t*.68),18,t*4.,t*4.+4.8,Fx.RIFT,alpha,clock)
 		'steelfist','rivet':
-			for side in [-1,1]:
-				for i in range(3):
-					var pos=at+Vector2(side*(35+i*17),-12-t*85-i*10)
-					g.draw_circle(pos,8+t*16,Color(c,alpha*.12))
-					g.draw_arc(pos,8+t*16,PI,TAU,12,Color(c,alpha*.4),2,true)
-		'frosty':
-			for i in range(6):
-				var d=Vector2.from_angle(i*TAU/6);var tip=at+d*r*(.2+.8*t)
-				g.draw_colored_polygon(PackedVector2Array([tip+d*18,tip+d.orthogonal()*6,tip-d*20,tip-d.orthogonal()*6]),Color(c,alpha*.6))
+			for sign in [-1,1]:
+				var base=at+Vector2(sign*48,0)
+				Fx.wake(g,base,base+Vector2(sign*38,-56-90*t),20,Fx.SURF if e.hero=='steelfist' else Fx.MAGMA,alpha,clock)
+		'frosty':Fx.plume(g,at,r,Fx.CRYO,t)
 		'rook':
-			for i in range(6):
-				var angle=i*TAU/6
-				g.draw_arc(at,r*(.5+.2*t),angle+.06,angle+TAU/6-.06,8,Color(c,alpha*.65),4,true)
-		'viper':
-			for i in range(5):
-				var pos=at+Vector2.from_angle(i*TAU/5+motion)*r*(.25+.55*t)
-				g.draw_circle(pos,15+t*16,Color(c,alpha*.09));g.draw_arc(pos,10+t*12,PI*.8,PI*1.7,12,Color(c,alpha*.4),2,true)
+			for i in 4:
+				var a=i*PI*.5+t*.56
+				Fx.crescent(g,at,r*.64,14,a,a+1.32,Fx.CRYO,alpha,clock)
+		'viper':Fx.eruption(g,at,r,Fx.TOXIN,t)
 		'echo':
-			for i in range(3):g.draw_arc(at,r*(.25+.65*fmod(t+i*.22,1.0)),-.8,.8,24,Color(c,alpha*.65),4-i,true)
-		'nova':
-			for i in range(8):
-				var d=Vector2.from_angle(i*TAU/8)
-				g.draw_line(at+d*r*(.2+t*.4),at+d*r*(.4+t*.6),Color(c,alpha*.65),2,true)
+			for i in 3:Fx.crescent(g,at,r*(.26+.54*fmod(t+i*.22,1.)),10,-.83,.83,Fx.SURF,alpha,clock)
+		'nova':Fx.shatter(g,at,r,Fx.VOLT,t)

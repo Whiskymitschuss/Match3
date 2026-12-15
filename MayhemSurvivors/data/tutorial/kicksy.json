@@ -4,55 +4,55 @@
   "steps": [
     {
       "title": "WILLKOMMEN BEI MAYHEM",
-      "text": "Ich bin Kicksy! Wir üben mit Sparky, deiner Startfigur. Blaster, Impulsgranate und echte Shop-Tasten: Alles funktioniert wie im Run. Dein Trainingsfortschritt zählt separat."
+      "text": "Hey, ich bin Kicksy! Wir probieren zusammen Sparky aus. Du bewegst sie, der Blaster schießt von selbst.\n\nHier kannst du in Ruhe üben. Dein laufendes Spiel bleibt gespeichert."
     },
     {
       "title": "BEWEGEN",
-      "text": "{move_side} den Joystick ziehen. Rennen zuerst, heldenhaft aussehen danach! Bewege dich ein Stück; zielen übernimmt deine Waffe."
+      "text": "{move_side} den Joystick ziehen. Beweg dich ein Stück und wechsle dann die Richtung."
     },
     {
       "title": "AUTOMATISCH ANGREIFEN",
-      "text": "Dein {weapon} greift automatisch an. Bruiser kämpft im Nahbereich: Geh an den Übungsgegner heran. Bewege dich nach einem Schlag wieder aus der Gefahrenzone."
+      "text": "Dein {weapon} feuert auf nahe Gegner. Geh in Reichweite und halte Abstand."
     },
     {
       "title": "XP EINSAMMELN",
-      "text": "Sammle den leuchtenden XP-Kristall ein. In deiner Nähe zieht ihn das Magnetfeld an. Coins werden bei besiegten Gegnern direkt gutgeschrieben."
+      "text": "Sammle den Kristall ein. Er gibt dir Erfahrung. Münzen kannst du im Shop ausgeben."
     },
     {
       "title": "LEVEL-UP & UPGRADES",
-      "text": "Die XP-Leiste ist voll. Der Kampf hält an. Wähle eine der drei echten Verbesserungen. Schaden, Tempo, Rüstung und Heilung verändern deinen Build."
+      "text": "Wähle unten eine Verbesserung. Die anderen beiden verfallen."
     },
     {
       "title": "DEINE SPEZIALFÄHIGKEIT",
-      "text": "Tippe {ability_side} unten auf {ability}. Bruisers Schockwelle trifft im Umkreis und stößt normale Gegner weg. Nutze sie, wenn du Platz brauchst. Der Balken zeigt die Abklingzeit."
+      "text": "Tippe {ability_side} unten auf {ability}. Sie sucht zuerst den Boss, dann eine Gruppe. Zieh zum Zielen und lass zum Werfen los."
     },
     {
       "title": "WARNBAHN AUSWEICHEN",
-      "text": "Ravox ist sauer. Soll er doch! Verlasse seine orange Sturmbahn seitlich. Er steuert nicht nach. Diese sichere Übung verursacht keinen Schaden."
+      "text": "Verlasse Ravox’ Angriffsbahn seitlich. Im Training bleibst du unverletzt."
     },
     {
       "title": "IM SHOP KAUFEN",
-      "text": "Der Kampf pausiert. Kaufe ein Angebot: Coins weg, Wirkung sofort da! Fremde Klassenwaffen bleiben gesperrt."
+      "text": "Kaufe die erste Karte. Sie verbessert deinen Blaster für diesen Lauf."
     },
     {
       "title": "ANGEBOTE NEU WÜRFELN",
-      "text": "Frische Ware? Tippe REROLL. Der erste pro Shop ist gratis, weitere kosten Coins. Bereits Gekauftes zahlst du nie doppelt."
+      "text": "Tippe auf REROLL. Einmal pro Shop ist das kostenlos."
     },
     {
       "title": "WAFFEN AUFRÜSTEN",
-      "text": "Tippe unten auf deine Waffenkarte, danach AUFRÜSTEN. Auf Stufe 5 wählst du einen von zwei Pfaden. Bruiser hat ERDBEBEN gegen Gruppen oder DONNERFAUST gegen Einzelziele."
+      "text": "Tippe unten links auf den Blaster. Wähle dann AUFRÜSTEN."
     },
     {
       "title": "PAUSE & WEITERSPIELEN",
-      "text": "Starte die nächste Welle. Öffne oben rechts die Pause und setze danach fort. Bei Android-Unterbrechung pausiert das Spiel ebenfalls."
+      "text": "Starte die nächste Welle und übe das Pausieren."
     },
     {
       "title": "FORTSCHRITT & BELOHNUNGEN",
-      "text": "Mit Run-Coins kaufst du im Wellenshop ein. Studio-Coins bleiben für Cases und Deko. Auf dem Schrottplatz gibt es freiwillige Bergungen: 1,2 Sekunden im türkisen Kreis anhalten, Einschlägen ausweichen und zusätzliche Run-Coins sichern."
+      "text": "Run-Coins gelten für eine Runde. Im Shop verbesserst du damit deine Waffen. Auf Stufe 5 wählst du eine Entwicklung.\n\nStudio-Coins behältst du. Öffne unter Karten für 100 Studio-Coins ein Päckchen. Jede Karte bringt einen neuen Kämpfer."
     },
     {
       "title": "BEREIT FÜR MAYHEM",
-      "text": "Bosse in Welle 2, 4, 6, 8 und 10. Warnungen lesen und seitlich ausweichen! Der Arenasieg öffnet die nächste Welt. Auf der Weltkarte holst du deine Erstbelohnung ab. Für den echten Run sind Sparky und ihr Blaster bereit."
+      "text": "Jede zweite Welle wartet ein Boss. Weiche seinen Angriffen aus und wähle nach dem Sieg deine Beute.\n\nBesiege den Boss in Welle 10. Die nächste Welt öffnet sich und auf der Weltkarte wartet deine Belohnung."
     }
   ]
 }

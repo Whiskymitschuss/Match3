@@ -27,7 +27,7 @@ password=args.password_file.read_text().strip()
 if not key.is_file() or not password:raise SystemExit('Upload key or password missing.')
 if key.is_relative_to(root) or args.password_file.resolve().is_relative_to(root):
     raise SystemExit('Keep private signing files outside the source project.')
-out=root/'builds/android/MayhemSurvivors-v0.40.1-beta17-store.aab'
+out=root/'builds/android/MayhemSurvivors-v0.43.1-beta21-store.aab'
 final_out=out
 if args.staging_dir:out=args.staging_dir.resolve()/out.name
 out.parent.mkdir(parents=True,exist_ok=True)
@@ -76,7 +76,7 @@ command+=['--export-release','Google Play',str(out)]
 result=subprocess.run(command,env=env,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True)
 log=result.stdout.replace(password,'[REDACTED]')
 logs=root/'tests/results';logs.mkdir(exist_ok=True)
-(logs/'v0.40.1-beta17-store-build.log').write_text(log)
+(logs/'v0.43.1-beta21-store-build.log').write_text(log)
 print(log)
 if result.returncode or re.search(r'SCRIPT ERROR|\bERROR:',log) or not out.is_file():
     raise SystemExit(result.returncode or 1)

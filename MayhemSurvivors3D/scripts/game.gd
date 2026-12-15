@@ -29,6 +29,10 @@ var hp=110.0
 var max_hp=110.0
 var damage=13.0
 var fire_interval=.34
+const RELOAD_TIME=1.02
+var capacity=12
+var ammo=12
+var reload_left=0.
 var fire_clock=.2
 var spawn_clock=.7
 var skill_cooldown=0.0
@@ -114,7 +118,7 @@ func bind_keys():
 			var event=InputEventKey.new();event.physical_keycode=code
 			if not InputMap.action_has_event(action,event):InputMap.action_add_event(action,event)
 func make_audio():
-	for id in ['sparky_blaster_fire','ability_impulse','ability_explosion','fx_boom','core_warning','coin']:
+	for id in ['sparky_blaster_fire','ability_impulse','ability_explosion','fx_boom','core_warning','coin','cell_lock']:
 		var player=AudioStreamPlayer.new();player.stream=load('res://assets/audio/'+id+'.wav');player.max_polyphony=4;player.volume_db=-13 if id=='sparky_blaster_fire' else -10;add_child(player);sounds[id]=player
 	var music=AudioStreamPlayer.new();music.stream=load('res://assets/audio/combat_theme.ogg');music.stream.loop=true;music.volume_db=-20;add_child(music);sounds.music=music
 func sound(id:String):
@@ -176,7 +180,7 @@ func select_world(index:int):
 	selected_world=clampi(index,0,9)
 	if is_instance_valid(arena):remove_child(arena);arena.queue_free()
 	arena=Arena.new(selected_world);add_child(arena);arena.sun.shadow_enabled=shadows_enabled
-	event_clock=18;reset_camera()
+	apply_quality();event_clock=18;reset_camera()
 	if selected_world<=unlocked_world:save_settings()
 func buy_hero() -> bool:
 	var price=int(C.hero(selected_hero).cost)
@@ -203,6 +207,7 @@ func buy_skin(index:int) -> bool:
 		wallet-=180;owned_skins.append(index)
 	equipped_skin=index;hero.model.apply_skin(index);save_settings();return true
 func apply_quality():
+	arena.set_quality(quality)
 	arena.sun.shadow_enabled=shadows_enabled and quality>0
 	get_viewport().msaa_3d=[Viewport.MSAA_DISABLED,Viewport.MSAA_2X,Viewport.MSAA_4X][quality]
 	get_viewport().scaling_3d_scale=[.65,.85,1.0][quality] if OS.has_feature('android') else 1.0
@@ -227,6 +232,11 @@ func start_run(seed:int=0):
 	if seed==0:rng.randomize()
 	else:rng.seed=seed
 	var h=C.hero(selected_hero);var w=C.role(selected_hero)
+	arena.traces.reset()
+	hero.locomotion=Vector3.ZERO
+	hero.model.rig.phase=0.;hero.model.rig.gait=0.;hero.model.rig.reload_phase=0.
+	capacity=24 if w=='flamer' else 12
+	ammo=capacity;reload_left=0.
 	clock=0;run_time=0;wave=1;kills=0;coins=0;reward=0;max_hp=float(h.hp)+20+armor_level*6;hp=max_hp
 	damage=13.0*(1+weapon_level*.07);fire_interval=.34;crit_chance=.12+float(h.get('crit_bonus',0))
 	if w in ['hammer','tools','lance','mop']:damage*=2.0;fire_interval=.70
@@ -283,10 +293,26 @@ func world_movement(input:Vector2) -> Vector3:
 	var right=camera.global_basis.x;right.y=0;right=right.normalized()
 	var back=camera.global_basis.z;back.y=0;back=back.normalized()
 	return (right*input.x+back*input.y).limit_length()
+func discharge():
+	hero.model.fire()
+	if not hero.model.rig.ranged:return
+	ammo-=1
+	if ammo==0:reload_left=RELOAD_TIME
+
+func cycle_cell(dt):
+	if reload_left<=0:return
+	reload_left=maxf(0.,reload_left-dt)
+	hero.model.rig.reload_phase=1.-reload_left/RELOAD_TIME
+	if reload_left==0:
+		hero.model.rig.reload_phase=0.
+		ammo=capacity
+		sound('cell_lock')
+
 func fire(e:Node3D):
+	if reload_left>0:return
 	if weapon_attack(e):return
 	if shots.size()>=24:return
-	hero.model.fire();var origin:Vector3=hero.model.muzzle()
+	discharge();var origin:Vector3=hero.model.muzzle()
 	var lead:Vector3=e.velocity;lead.y=0
 	var target:Vector3=e.aim_point()+lead*minf(.4,origin.distance_to(e.aim_point())/32)
 	var direction=origin.direction_to(target);var crit=rng.randf()<crit_chance
@@ -303,6 +329,7 @@ func step_shots(dt:float):
 		var hit=get_world_3d().direct_space_state.intersect_ray(query)
 		shot.life-=dt;shot.age+=dt;shot.node.position=next
 		if not hit.is_empty():
+			arena.traces.hit(hit.position,3.8 if shot.role=='bomb' else (1.39 if shot.crit else .83))
 			if shot.role=='bomb':area_hit(hit.position,2.7,shot.power,Color(C.color(selected_hero)))
 			elif hit.collider.has_method('receive'):
 				hit.collider.receive(shot.power,shot.crit)
@@ -314,7 +341,8 @@ func step_shots(dt:float):
 		if state!=State.RUN:return
 func special() -> bool:
 	if state!=State.RUN or skill_cooldown>0:return false
-	skill_cooldown=9.0;skill_uses+=1;hero.model.fire();var tint=Color(C.color(selected_hero))
+	arena.traces.hit(hero.position,4.6)
+	skill_cooldown=9.0;skill_uses+=1;hero.model.fire(true);var tint=Color(C.color(selected_hero))
 	var radius=skill_radius
 	if selected_hero in ['bruiser','steelfist','rook']:radius=5.5
 	fx.pulse(hero.global_position,radius,tint,.6);fx.burst(hero.aim_point(),tint,18,4);sound('ability_impulse');sound('ability_explosion');camera_kick=.15
@@ -417,9 +445,10 @@ func _physics_process(dt:float):
 	regeneration_clock-=dt
 	if selected_hero=='steelfist' and regeneration_clock<=0:regeneration_clock=5.0;hp=minf(max_hp,hp+max_hp*.02)
 	invulnerability=maxf(0,invulnerability-dt);skill_cooldown=maxf(0,skill_cooldown-dt);fire_clock-=dt;spawn_clock-=dt
+	cycle_cell(dt)
 	var closest=nearest_enemy();var aim=closest.global_position-hero.global_position if is_instance_valid(closest) else Vector3.ZERO;aim.y=0
 	hero.hero_step(dt,world_movement(movement_input()),aim)
-	if fire_clock<=0 and is_instance_valid(closest):fire_clock=fire_interval;fire(closest)
+	if reload_left<=0 and fire_clock<=0 and is_instance_valid(closest):fire_clock=fire_interval;fire(closest)
 	if spawned<quota and spawn_clock<=0 and enemies.size()<30:
 		var pool=C.enemies.filter(func(e):return int(e.first)<=wave)
 		var kind:String=pool[rng.randi_range(0,pool.size()-1)].id
@@ -464,7 +493,8 @@ func weapon_attack(e:Node3D) -> bool:
 	if melee:
 		var radius=5.3 if role=='lance' else (5.0 if role in ['orbit','chakram','flamer'] else melee_range)
 		if at.distance_to(target)>radius:return true
-		hero.model.fire();var direction=at.direction_to(target);fx.strike(at,radius,tint,direction,1.15 if role not in ['orbit','chakram'] else 0)
+		discharge();var direction=at.direction_to(target);fx.strike(at,radius,tint,direction,1.15 if role not in ['orbit','chakram'] else 0)
+		arena.traces.hit(at+direction*minf(1.7,at.distance_to(target)),2.35 if role!='flamer' else 1.06)
 		for enemy in enemies.duplicate():
 			if enemy.dead or at.distance_to(enemy.global_position)>radius+enemy.radius:continue
 			if role not in ['orbit','chakram'] and direction.dot(at.direction_to(enemy.global_position))<cos(1.15):continue
@@ -475,18 +505,19 @@ func weapon_attack(e:Node3D) -> bool:
 		sound('ability_impulse');return true
 	if role=='bomb':
 		var from=hero.model.muzzle();var direction=from.direction_to(e.aim_point());var time=from.distance_to(e.aim_point())/14.0
-		make_shot(from,direction,damage,tint,role);shots.back().velocity=direction*14.0+Vector3.UP*(4.5*time);shots.back().life=2.0;hero.model.fire();sound('sparky_blaster_fire');return true
+		make_shot(from,direction,damage,tint,role);shots.back().velocity=direction*14.0+Vector3.UP*(4.5*time);shots.back().life=2.0;discharge();sound('sparky_blaster_fire');return true
 	if role=='tesla':
 		var prev=hero.aim_point();var remaining=enemies.duplicate();var current=e
 		for i in range(3):
 			if not is_instance_valid(current) or current.dead:break
+			arena.traces.hit(current.position,1.25)
 			fx.beam(prev,current.aim_point(),tint);current.receive(damage*pow(.78,i));remaining.erase(current);prev=current.aim_point();current=null
 			for other in remaining:
 				if not other.dead and other.aim_point().distance_to(prev)<4:current=other;break
-		hero.model.fire();sound('sparky_blaster_fire');return true
+		discharge();sound('sparky_blaster_fire');return true
 	if role=='splitgun':
 		for a in [-.15,0,.15]:make_shot(hero.model.muzzle(),hero.model.muzzle().direction_to(e.aim_point()).rotated(Vector3.UP,a),damage,tint,role)
-		hero.model.fire();sound('sparky_blaster_fire');return true
+		discharge();sound('sparky_blaster_fire');return true
 	return false
 func make_shot(at:Vector3,direction:Vector3,power:float,color:Color,role:String):
 	if shots.size()>=24:return
@@ -509,6 +540,7 @@ func step_hostile_shots(dt:float):
 		var hit=get_world_3d().direct_space_state.intersect_ray(PhysicsRayQueryParameters3D.create(old,next,3))
 		s.node.position=next
 		if not hit.is_empty():
+			arena.traces.hit(hit.position,1.47)
 			if hit.collider==hero:hurt(s.power)
 			s.life=0
 		if s.life<=0:s.node.queue_free();hostile_shots.remove_at(i)
@@ -533,6 +565,7 @@ func step_event(dt:float):
 				'lane':hazards.lane(event_at-Vector3.RIGHT*10,event_at+Vector3.RIGHT*10,1.1,10+selected_world,color);fx.beam(event_at+Vector3.UP*8,event_at,color)
 				'ring':hazards.ring(event_at,4.0,10+selected_world,color)
 				_:hazards.disc(event_at,2.8,10+selected_world,color,.7)
+			arena.traces.hit(event_at,4.2)
 			fx.burst(event_at+Vector3.UP*.4,color,15,3.5)
 			# Arena events also hurt monsters, so positioning can be used deliberately.
 			for e in enemies.duplicate():

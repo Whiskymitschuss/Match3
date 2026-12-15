@@ -5,6 +5,7 @@ static var definitions:Dictionary={}
 const Roster=preload('res://scripts/core/roster.gd')
 const CORE=['spawn_serial','run_mode','run_difficulty','selected','arena_id','run_gear','run_loadout','hp','max_hp','speed','damage_mult','attack_mult','crit','armor','magnet','projectile_speed','multishot','level','xp','coins','earned','kills','dealt','run_time','wave_number','remaining','spawn_cycle','spawn_clock','hurt_clock','orbit_angle','animation_clock','facing','axel_shop_pending','boss_clock','boss_phase','boss_charging','boss_target','boss_warning','rerolls','offers','upgrade_counts','run_waves','run_abilities','run_events','studio_reward','enemies','loot','weapons','level_choices']
 const MODULES={
+ 'hit_feedback':['chain','chain_left','bonus'],
  'build_resonance':['charges','cooldowns','fields'],
  'supply_drop':['stage','position','age','held','choice'],
  'rules':['progressive'],
@@ -71,6 +72,11 @@ static func unpack(data) -> Dictionary:
 	if data.version==1:
 		if not d.modules.has('build_resonance'):d.modules.build_resonance={'charges':{},'cooldowns':{},'fields':[]}
 		if not d.modules.has('supply_drop'):d.modules.supply_drop={'stage':'idle','position':Vector2.ZERO,'age':0.0,'held':0.0,'choice':-1}
+	if not d.modules.has('hit_feedback'):d.modules.hit_feedback={'chain':0,'chain_left':0.,'bonus':0.}
+	var chain=d.modules.hit_feedback
+	if not chain is Dictionary or not chain.get('chain') is int or chain.chain<0 or chain.chain>1000000000:return {}
+	for key in ['chain_left','bonus']:
+		if not chain.get(key) is float or not is_finite(chain[key]) or chain[key]<0 or chain[key]>2.61:return {}
 	var c=d.core
 	if c.size()!=CORE.size() or d.modules.size()!=MODULES.size():return {}
 	for key in CORE:

@@ -18,5 +18,5 @@ func run():
 		g.play();await frame('welcome_'+str(size.x))
 		g.character_select(1);await frame('locked_'+str(size.x))
 		g.arena_select(1);await frame('world_'+str(size.x))
-		g.garage.cases();await frame('cases_'+str(size.x))
+		g.garage.cards();await frame('cards_'+str(size.x))
 	g.free();await process_frame;await create_timer(.25).timeout;Files.clear(ROOT);print('NEW PLAYER CAPTURE RESULT PASS');quit()

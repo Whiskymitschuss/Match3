@@ -40,18 +40,18 @@ func run():
 		check(W.claim(saved,id) and saved.collection.seed==seed,'Exact claim without consuming case RNG '+id)
 		var before=saved.duplicate(true);check(not W.claim(saved,id) and saved==before,'Repeated claim cannot duplicate '+id)
 	S.save_local(saved,PATH);loaded=S.load_local(PATH)
-	check(loaded.world_progress.claimed.size()==4 and loaded.meta.coins==280 and loaded.meta.earned==280 and loaded.collection.parts==175,'All once-only rewards survive reload exactly')
-	check(loaded.collection.tickets=={'crew':2,'arsenal':2,'style':1},'Only five actually earned world tickets survive reload')
+	check(loaded.world_progress.claimed.size()==4 and loaded.meta.coins==640 and loaded.meta.earned==640 and loaded.collection.parts==175,'All once-only rewards survive reload exactly')
+	check(not loaded.collection.has('tickets'),'No tickets issued')
 	var workshop=S.defaults();workshop.collection.parts=loaded.collection.parts
 	for i in range(3):check(generic_upgrade(workshop),'Earned first-clear parts fund permanent hammer upgrade '+str(i+1))
 	check(workshop.collection.levels.hammer==4 and workshop.collection.parts==65 and not generic_upgrade(workshop),'Rewards fund rank four without skipping final workshop cost')
 	var first_reward=S.defaults();preload('res://scripts/progression/collection.gd').run_reward(first_reward,'campaign',10,0,true);W.complete(first_reward,'scrapyard','campaign',true,10);W.claim(first_reward,'scrapyard')
-	check(first_reward.meta.coins>=preload('res://scripts/progression/collection.gd').catalog().cases.crew.price and first_reward.collection.parts==20,'First victory affords a crew case and first weapon rank even without kill bonus')
-	for field in ['coins','earned','parts','ticket']:
+	check(first_reward.meta.coins>=preload('res://scripts/progression/collection.gd').PRICE and first_reward.collection.parts==20,'First victory affords a crew case and first weapon rank even without kill bonus')
+	for field in ['coins','earned','parts']:
 
 		var capped=S.defaults();W.complete(capped,'scrapyard','campaign',true,10)
 		if field=='parts':capped.collection.parts=1000000000
-		elif field=='ticket':capped.collection.tickets.crew=1000000000
+
 		else:capped.meta[field]=1000000000
 		var before=capped.duplicate(true);check(not W.claim(capped,'scrapyard') and capped==before,'Full reward is never truncated at '+field+' cap')
 	var malformed=W.migrate(S.defaults(),{'version':1,'unlocked':['nope','reactor','reactor',4],'cleared':['reactor','reactor','nope'],'claimed':['foundry','reactor','reactor']})
@@ -63,7 +63,7 @@ func run():
 	check(loaded.meta.coins==133 and loaded.collection.parts==77 and loaded.collection.levels.blaster==4 and loaded.collection.heroes.has('sparky'),'Migration preserves wallet, parts, hero and ranks without auto-awarding gifts')
 	check(FileAccess.file_exists(S.sidecar(PATH,'pre_world_map')) and FileAccess.get_file_as_string(S.sidecar(PATH,'pre_world_map'))==raw,'Exact pre-map profile backup created')
 	check(W.eligible(loaded,'reactor') and W.claim(loaded,'reactor'),'Past arena winners may claim first-clear reward once')
-	S.save_local(loaded,PATH);loaded=S.load_local(PATH);check(not W.eligible(loaded,'reactor') and loaded.meta.coins==193,'Migrated claim does not return after reboot')
+	S.save_local(loaded,PATH);loaded=S.load_local(PATH);check(not W.eligible(loaded,'reactor') and loaded.meta.coins==253,'Migrated claim does not return after reboot')
 	var empty_old=S.defaults();empty_old.erase('world_progress');var migrated=W.migrate(empty_old,null)
 	check(migrated.unlocked==['scrapyard'] and migrated.cleared.is_empty(),'Unused legacy arenas follow new route without invented progress')
 	var endless_only=S.defaults();endless_only.endless_records.docks.runs=3;endless_only.endless_records.docks.highest_wave=40
@@ -93,12 +93,12 @@ func run():
 	map_cta[0].pressed.emit();check(g.state==g.State.ARENA_SELECT and g.arena_cursor==0,'Result opens the earned reward directly through production state machine')
 	g.test_mode=true;g.arena_select(0);check(not button_named('ClaimWorldReward').disabled,'Completed world advertises unclaimed reward')
 	var coins:int=g.saved.meta.coins;button_named('ClaimWorldReward').pressed.emit()
-	check(g.saved.meta.coins==coins+40 and g.saved.collection.parts==20 and g.saved.collection.tickets.crew==1,'Real claim button grants all currencies exactly')
+	check(g.saved.meta.coins==coins+140 and g.saved.collection.parts==20,'First clear grants full value in coins and parts')
 	check(button_named('ClaimWorldReward').disabled and S.load_local(PATH).world_progress.claimed==['scrapyard'],'Claim flag and currencies committed together')
 	check(not g.world_map.claim('scrapyard'),'Second live claim rejected')
 	g.saved=S.load_local(PATH);g.arena_select(0);check(button_named('ClaimWorldReward').disabled,'Reloaded claim remains disabled')
-	var seed=g.saved.collection.seed;g.garage.open_case('crew');var receipt=g.saved.collection.pending.duplicate(true)
-	check(not receipt.is_empty() and g.saved.collection.heroes.size()==3 and g.saved.collection.tickets.crew==0,'Reward ticket opens a real permanent fighter')
+	var seed=g.saved.collection.seed;g.garage.transact('draw');var receipt=g.saved.collection.pending.duplicate(true)
+	check(not receipt.is_empty() and g.saved.collection.heroes.size()==3 and g.saved.meta.coins==coins+40,'First clear funds a permanent fighter')
 	check(S.load_local(PATH).collection.pending==receipt and not W.eligible(S.load_local(PATH),'scrapyard'),'Case opening preserves earned world claim and restart receipt')
 	g.garage.transact('ack','',receipt.serial)
 	g.main_menu();g.character_select();final_boss_victory('reactor','veteran')
@@ -113,6 +113,8 @@ func run():
 		g.state=blocked;state=g.saved.duplicate(true);check(not g.world_map.claim('docks') and g.saved==state,'World transaction blocked during gameplay state '+str(blocked))
 	g.state=g.State.MAIN_MENU;g.arena_select(2);g.run_mode='endless';check(g.choose_arena('docks'),'Unlocked arena playable in endless')
 	g.wave_number=10;g.begin_wave();g.damage_enemy(g.enemies[0],1000000000)
+	check(g.state==g.State.LEVEL_UP and g.level>1,'Boss XP is awarded before shopping')
+	while g.state==g.State.LEVEL_UP:g.apply_upgrade(g.level_choices[0][0]);g.if_more_levels()
 	check(g.state==g.State.SHOP and not W.available(g.saved,'foundry') and not g.saved.world_progress.cleared.has('docks'),'Endless boss does not clear campaign world')
 	g.finish(false);g.main_menu();g.character_select();final_boss_victory('docks','mayhem');check(W.available(g.saved,'foundry'),'Any campaign difficulty may open next world')
 	g.main_menu();g.character_select();final_boss_victory('foundry');check(g.saved.world_progress.cleared.size()==4 and not W.eligible(g.saved,'unknown'),'All four actual worlds connected')

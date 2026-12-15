@@ -1,3 +1,23 @@
+# Mayhem Survivors · RF Worlds
+
+**Sicherung für Android, Version 0.43.1-beta21 · Versionscode 57**
+
+- [2D-Spiel](MayhemSurvivors/) · [AAB für die Play Console](Downloads/MayhemSurvivors-v0.43.1-beta21-store.aab) · [Prüfbericht](Downloads/Mayhem-57-Pruefbericht.txt) · [Gameplay](Downloads/Mayhem-57-Krit.mp4)
+- [Eigenständiger 3D-Prototyp 0.6.0](MayhemSurvivors3D/) · [Android-Testversion](Downloads/MayhemSurvivors-3D-Beta-v0.6.0.apk)
+- [RF Worlds V7](RFWorlds-V7/) · [Cloudflare-Paket](Downloads/RFWorlds-V7-Cloudflare.zip) · [Originalgrafiken](Artwork/)
+- [Dateiprüfsummen für die neuen Downloads und Projekte](BACKUP-SHA256.txt)
+
+## Wiederherstellen
+
+1. Projektordner vollständig herunterladen. In Godot 4.6 die jeweilige Datei `project.godot` importieren. 2D und 3D sind zwei getrennte Projekte. Godot baut seinen Importcache beim ersten Start auf.
+2. Für Android die passenden Exportvorlagen, JDK und Android SDK einrichten. Für ein neues signiertes Bundle in `MayhemSurvivors` die Optionen mit `python tools/build_store.py --help` abrufen. Den Upload-Schlüssel und das Passwort separat aus dem geschützten Backup beziehen. Sie gehören niemals in dieses Repository.
+3. Für die Homepage das fertige V7-ZIP verwenden. Der ältere Stand liegt unter `website/`. Die Vorversion V6 ist unter `Archive/` abgelegt.
+4. Zum Prüfen unter Linux im Wurzelverzeichnis `sha256sum -c BACKUP-SHA256.txt` ausführen. Die Prüfliste deckt die aktuellen Projektdateien und die hinzugefügten Downloads ab. Historische Downloads aus dem früheren Repository sind nicht Teil der Prüfliste.
+
+Der Sicherungsstand enthält keine Geräte-Spielstände. Der folgende Text stammt aus der früheren Beta 14 und dient als Versionshistorie.
+
+---
+
 # Mayhem Survivors — 0.38.0 Beta 14
 
 Offline-Survivor für Android mit 15 Kämpfern, zehn Arenen, Kampagne und Endlosmodus.

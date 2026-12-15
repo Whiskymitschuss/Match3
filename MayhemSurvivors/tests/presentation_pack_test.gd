@@ -74,9 +74,9 @@ func run():
 	g.main_menu();g.saved.meta.coins=1000
 	for id in ['cyan_core','ember_edge','void_steel','arctic_chrome','toxic_stripe']:
 		g.saved.collection.levels.erase(id);g.garage.hero=11;var cost=int(g.Collection.catalog().items[id].price);var balance=g.saved.meta.coins;g.saved.meta.coins=cost-1
-		check(not g.garage.transact('skin_buy',id),'Skin cannot spend unavailable coins '+id);g.saved.meta.coins=cost
-		check(g.garage.transact('skin_buy',id) and g.saved.meta.coins==0 and g.saved.collection.levels[id]==1,'Exact cosmetic purchase '+id)
-		check(not g.garage.transact('skin_buy',id),'Owned skin cannot be charged twice '+id)
+		check(not g.garage.transact('buy',id),'Skin cannot spend unavailable coins '+id);g.saved.meta.coins=cost
+		check(g.garage.transact('buy',id) and g.saved.meta.coins==0 and g.saved.collection.levels[id]==1,'Exact cosmetic purchase '+id)
+		check(not g.garage.transact('buy',id),'Owned skin cannot be charged twice '+id)
 		check(g.Collection.equip(g.saved,'viper',id) and g.saved.collection.loadouts.viper.skin==id,'Real compatible finish equip '+id);g.saved.meta.coins=balance
 	var baseline=[]
 	for id in ['', 'cyan_core','ember_edge','void_steel','arctic_chrome','toxic_stripe']:
@@ -91,8 +91,8 @@ func run():
 	g.main_menu();g.test_mode=false;await tap(control('EINSTELLUNGEN'));check(control('AUDIO')!=null and control('GRAFIK')!=null and control('STEUERUNG')!=null,'Home touch opens coherent settings tabs')
 	var sliders=g.ui_root.get_children().filter(func(n):return n is HSlider);check(sliders.size()==3,'Three independent audio sliders');sliders[1].value=.65;check(near(g.saved.settings.music,.65),'Music slider applies immediately and saves')
 	await tap(control('GRAFIK'));await tap(control('CARTOON-SPLATTER: AN'));check(not g.saved.settings.splatter,'Native graphics toggle updates saved setting')
-	await tap(control('STEUERUNG'));await tap(control('NEIGUNG: AN'));check(not g.saved.settings.tilt,'Native controls toggle changes only menu movement');await tap(control('HANDBUCH'));await tap(control('ZURÜCK'));check(control('STEUERUNG')!=null and control('TUTORIAL')!=null,'Native handbook returns to the active settings category');await tap(control('ZURÜCK'));check(control('SPIELEN')!=null and control('SAMMLUNG')!=null,'Settings returns to clean usable home')
-	await tap(control('SAMMLUNG'));await tap(control('WAFFEN-SKINS'));check(g.garage.slot=='skin' and g.state==g.State.CHARACTER_SELECT,'Native collection exposes actual weapon skin inventory')
+	await tap(control('STEUERUNG'));await tap(control('NEIGUNG: AN'));check(not g.saved.settings.tilt,'Native controls toggle changes only menu movement');await tap(control('HANDBUCH'));await tap(control('ZURÜCK'));check(control('STEUERUNG')!=null and control('TUTORIAL')!=null,'Native handbook returns to the active settings category');await tap(control('ZURÜCK'));check(control('SPIELEN')!=null and control('KARTEN')!=null,'Settings returns to clean usable home')
+	await tap(control('KARTEN'));await tap(control('GARAGE'));await tap(control('WAFFEN-SKINS'));check(g.garage.slot=='skin' and g.state==g.State.CHARACTER_SELECT,'Native collection exposes actual weapon skin inventory')
 	g.saved.collection.levels.erase('arctic_chrome');g.saved.meta.coins=300;g.garage.show(11,'skin',1);await tap(control('KAUFEN / 300 COINS'));check(g.saved.meta.coins==0 and g.saved.collection.levels.has('arctic_chrome'),'Native cosmetic purchase consumes exactly displayed price');await tap(control('AUSRÜSTEN'));check(g.saved.collection.loadouts.viper.skin=='arctic_chrome','Native skin equip updates actual per-fighter loadout')
 	g.test_mode=true;start(14);g.pause_game();g.settings(g.pause_menu);g.test_mode=false;await tap(control('STEUERUNG'));check(control('TUTORIAL').disabled and g.state==g.State.PAUSED,'Tutorial cannot interrupt a paused run');await tap(control('ZURÜCK'));await tap(control('FORTSETZEN'));check(g.state==g.State.COMBAT,'Settings back path preserves paused gameplay and resumes safely');g.test_mode=true
 	g.saved=original;g.save_game();var refs=[weakref(g.crew),weakref(g.settings_view)];g.free();DirAccess.remove_absolute(PATH);call_deferred('verify_lifetime',refs)

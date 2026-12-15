@@ -80,7 +80,9 @@ func run():
   check(g.united.enemies.hazards.is_empty() and g.hp==before,'Offscreen owner cancels pending geometry '+id)
   begin(id);g.damage_enemy(g.enemies[0],100000000)
   check(g.state==g.State.VICTORY and g.united.enemies.hazards.is_empty(),'Boss death clears animation hazards and wins '+id)
-  check(g.audio_director.cache.has('boss_'+id) and g.audio_director.cache['boss_'+id].get_length()>.3,'Distinct original sound exists '+id)
+  # Exported packs expose imported audio on demand through the same path used by play().
+  var boss_sound=g.audio_director.stream('boss_'+id)
+  check(boss_sound is AudioStream and boss_sound.get_length()>.3 and g.audio_director.cache['boss_'+id]==boss_sound,'Distinct playable sound exists '+id)
  # Reduced motion disables body bobbing, never changes collision semantics.
  begin('reactor');var actor=g.enemies[0];g.united.bosses.clock=1;g.saved.settings.reduced_motion=true
  var p=Rig.pose(g,actor);check(p.offset==Vector2.ZERO and p.rotation==0 and p.scale==Vector2.ONE,'Reduced-motion body remains steady')

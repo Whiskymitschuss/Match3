@@ -35,11 +35,21 @@ func tick(dt:float):
   c.offset=Vector2.ZERO;trauma=0;return
  phase+=dt;impulse_cooldown=maxf(0,impulse_cooldown-dt);trauma=maxf(0,trauma-dt*2.4)
  var lead=game.move_input.limit_length()*80.0
- c.position=c.position.lerp(lead,1-exp(-4.5*dt))
  var boss=false
+ var focus=0.
  for e in game.enemies:
-  if preload('res://scripts/core/roster.gd').BOSS_KINDS.has(e.kind) and e.hp>0:boss=true;break
- var zoom_target=base_zoom*(.89 if boss else lerpf(1.0,.97,game.move_input.length()))
+  if not preload('res://scripts/core/roster.gd').BOSS_KINDS.has(e.kind) or e.hp<=0:continue
+  boss=true
+  var director=game.breaker if e.kind=='breaker_axel' else game.united.bosses
+  if director.stage=='phase' or director.stage=='windup':
+   # Keep both actors in frame during the anticipation. Ease back out on release.
+   var relative:Vector2=e.pos-game.player.position
+   var weight=1.-smoothstep(360.,670.,relative.length())
+   focus=weight*(1. if director.stage=='phase' else .52*smoothstep(.15,.95,director.clock))
+   lead=lead.lerp(relative.limit_length(75.),.69*focus)
+  break
+ c.position=c.position.lerp(lead,1-exp(-4.5*dt))
+ var zoom_target=base_zoom*(.89+.065*focus if boss else lerpf(1.0,.97,game.move_input.length()))
  # View must fit the complete painted rectangle, even on extreme aspect ratios.
  var viewport=game.get_viewport_rect().size
  zoom_target=maxf(zoom_target,maxf(viewport.x/(ART_BOUNDS.size.x-24),viewport.y/(ART_BOUNDS.size.y-24)))

@@ -1,4 +1,5 @@
 extends RefCounted
+const Fx=preload('res://scripts/combat/attack_fx.gd')
 const Art=preload('res://scripts/expansion/comic_art.gd')
 const R=preload('res://scripts/core/roster.gd')
 var game:Node2D
@@ -22,10 +23,7 @@ func draw_shot(s:Dictionary) -> bool:
 	if s.weapon=='chakram':
 		game.draw_set_transform(s.pos,float(s.get('united_age',0))*12);game.draw_texture_rect_region(Art.WEAPONS,Rect2(-17,-17,34,34),Art.weapon('chakram'));game.draw_set_transform(Vector2.ZERO)
 	else:
-		var dir:Vector2=s.vel.normalized()
-		if s.hostile and preload('res://scripts/combat/high_attack_waves.gd').enabled(game):preload('res://scripts/combat/high_attack_waves.gd').corridor(game,s.pos-dir*40,s.pos,10,game.run_time,0,color)
-		else:game.draw_line(s.pos-dir*25,s.pos,Color(color,.4),7,true)
-		game.draw_circle(s.pos,9,Color('#111324'));game.draw_circle(s.pos,6,color);game.draw_circle(s.pos,2,Color.WHITE)
+		Fx.lance(game,s.pos,s.vel.angle(),Fx.CRYO if s.weapon=='cryo' else Fx.MAGMA,.85)
 	return true
 func event_update(event,dt:float):
 	if not event.triggered:

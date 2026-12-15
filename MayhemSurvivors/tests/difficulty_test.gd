@@ -26,6 +26,8 @@ func run():
 			start(id,arena,'campaign',10);check(near(g.enemies[0].max_hp,baseline*d.boss_hp),'Boss factor '+id+arena)
 			g.damage_enemy(g.enemies[0],1000000000);check(g.saved.difficulty_records[id].campaign[arena].wins==1,'Distinct campaign victory '+id+arena)
 			start(id,arena,'endless',20);g.damage_enemy(g.enemies[0],1000000000)
+			check(g.state==g.State.LEVEL_UP and g.level>1,'Boss XP is awarded before shopping')
+			while g.state==g.State.LEVEL_UP:g.apply_upgrade(g.level_choices[0][0]);g.if_more_levels()
 			check(g.state==g.State.SHOP and not g.result_recorded,'Endless boss continues '+id+arena)
 			g.next_shop_wave();g.begin_wave();check(g.wave_number==21,'Endless crosses twenty '+id+arena)
 	start('normal','scrapyard','campaign',4);g.remaining=40;g.spawn_enemy('grunt');var elite_hp=g.enemies[0].max_hp

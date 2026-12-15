@@ -1,0 +1,34 @@
+Mayhem Survivors · Android 56 · 0.43.0-beta20
+MayhemSurvivors-v0.43.0-beta20-store.aab
+91041152 Bytes
+SHA-256 b60a6386dc27aadf2a3dcc4cb2d2a09be07da684cf51d3d901f2ef7628c31976
+
+Google Play App Bundle · com.rfworlds.mayhemsurvivors
+Bundletool 1.18.3, ZIP-Prüfsummen und Signatur geprüft.
+Upload-Zertifikat wie bei 0.40.1-beta17, selbst signiert, ohne Zeitstempel.
+Keine Internetberechtigung. Kein Upload. Kein Test auf einem Android-Gerät.
+
+65 Godot-Testreihen im Verlauf der Entwicklung bestanden.
+30 Angriffsmuster der zehn Arenabosse im Godot-Fenster geprüft.
+270 gerenderte Stichproben auf HIGH, MEDIUM und LOW mit reduzierter Bewegung auf LOW.
+Der Videoclip zeigt gezielt angesteuerte Kampfszenen im Spiel mit beschleunigtem Ablauf und zugemischter Bossmusik. Er entstand vor der letzten Kamera- und Textkorrektur.
+
+Automatischer Durchlauf auf dem Schrottplatz, Normal
+Sparky, frisches Profil, 90 HP, Blaster Stufe 1, keine Startmünzen.
+Sieg · 531 Kills · Level 19 · 7 min 4 s
+Die Zeiten umfassen jeweils die gesamte Bosswelle. Sie hängen vom Spielverlauf und den gewählten Upgrades ab.
+
+Welle 2 · Säurepanzer · 38,35 s
+Welle 4 · Schrottwalze · 18,37 s
+Welle 6 · Breaker Axel · 21,60 s
+Welle 8 · Sturmadmiral · 18,07 s
+Welle 10 · The Overlord · 28,45 s
+
+Prüfungen mit direkt aus dem App Bundle entpackten Spieldaten
+impact56_test 0 ['IMPACT56 RESULT 58 passed, 0 failed']
+boss_animation_test 0 ['BOSS ANIMATION RESULT 224 passed, 0 failed']
+issue55_test 0 ['ISSUE55 RESULT 89 checks, 0 failed']
+card_navigation_test 0 ['CARD NAVIGATION RESULT 30 passed, 0 failed']
+feedback54_test 0 ['FEEDBACK RESULT 16 checks, 0 failed']
+abilities_test 0 ['ABILITIES RESULT 76 passed, 0 failed']
+first_arena_test 0 ['FIRST ARENA RESULT 168 passed, 0 failed; native_touch=false']

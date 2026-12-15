@@ -18,6 +18,11 @@ func dummy(id:String='grunt',offset:Vector2=Vector2(100,0)) -> Dictionary:
 func settle():
 	var guard=0
 	while g.state==g.State.LEVEL_UP and guard<100:g.apply_upgrade('damage');g.if_more_levels();guard+=1
+	if g.state==g.State.SHOP and g.united.enabled and g.wave_number%2==0 and g.wave_number%10!=0:
+		check(not g.encounters.rewards.is_empty() and g.encounters.rewards[0].kind=='boss','Boss loot must precede market')
+		if not g.encounters.rewards.is_empty():
+			var token=g.encounters.rewards[0].id
+			check(g.encounters.claim(token,'vital') and not g.encounters.claim(token,'vital'),'Exactly one bonus per boss')
 func run():
 	g=load('res://scenes/boot/main.tscn').instantiate();g.test_mode=true;root.add_child(g);g.set_physics_process(false)
 	var original=g.saved.duplicate(true);g.saved=S.defaults();preload('res://tests/legacy_collection.gd').unlock_all(g.saved);g.garage.save_path='user://united_test.json';g.world_map.save_path='user://united_test.json'
@@ -31,8 +36,8 @@ func run():
 		for spec in g.Specs.choices(weapon):check(g.Specs.icon(spec)!=null,'Unique development icon '+spec)
 	check(C.catalog().items.flame.slot=='deco' and C.catalog().items.flamer.slot=='weapon','Existing flame decoration and new flamethrower have separate persistent ids')
 	var fresh=S.defaults();check(fresh.collection.heroes==['bruiser','sparky'] and fresh.world_progress.unlocked==['scrapyard'],'Fresh start preserves intended hero/world locks')
-	fresh.collection.tickets.crew=100
-	for i in range(40):C.open_case(fresh,'crew');C.acknowledge(fresh,int(fresh.collection.pending.serial))
+	fresh.meta.coins=1300
+	for i in range(13):C.draw_card(fresh);C.acknowledge(fresh,int(fresh.collection.pending.serial))
 	check(R.HEROES.all(func(id):return fresh.collection.heroes.has(id)),'All fifteen heroes obtainable from earned crew cases')
 	# All ten maps through all ten actual waves, without legacy boss fixture.
 	g.saved=S.defaults();preload('res://tests/legacy_collection.gd').unlock_all(g.saved)

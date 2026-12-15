@@ -1,4 +1,5 @@
 extends Node2D
+const Fx=preload('res://scripts/combat/attack_fx.gd')
 # All simulation advances exclusively in COMBAT. UI stays active in every state.
 const GameStateMachine = preload('res://scripts/core/game_state_machine.gd')
 const State = GameStateMachine.State
@@ -61,9 +62,9 @@ var ability_button:Button
 var ability_touch_ids:Array[int]=[]
 const ABILITY_RECT=Rect2(1510,770,300,210)
 var facing = 1.0
-const INK = Color('#14213D')
+const INK = Color('#090916')
 const TEAL = Color('#00D9D0')
-const GOLD = Color('#FFD166')
+const GOLD = Color('#FFDB19')
 var state = State.BOOT
 var characters = read_data('characters/characters')
 var weapon_data = read_data('weapons/weapons')
@@ -142,6 +143,11 @@ var hurt_clock = 0.0
 var orbit_angle = 0.0
 var animation_clock = 0.0
 var breaker
+var last_damage=0
+var damage_notice=0.
+var still_time=0.
+var still_count=0
+var still_anchor=Vector2.ZERO
 var axel_shop_pending=false
 var boss_clock = 0.0
 var boss_phase = 0
@@ -300,7 +306,7 @@ func update_safe_area():
 	var chrome=ui_root.get_node_or_null('HudChrome')
 	if chrome:chrome.queue_redraw()
 	if is_instance_valid(synergy_button):synergy_button.position=Vector2(65,310)+hud_top_left()
-	if is_instance_valid(hud):hud.position=Vector2(83,30)+hud_top_left()
+	if is_instance_valid(hud):hud.position=Vector2(193,30)+hud_top_left()
 	if is_instance_valid(boss_hud):boss_hud.position=Vector2(580,145)+Vector2(0,safe_logical.position.y)
 	if is_instance_valid(pause_button):pause_button.position=Vector2(1690,40)+hud_top_right()
 	if is_instance_valid(ability_button):ability_button.position=ability_rect().position;ability_button.size=ability_rect().size;ability_button.modulate.a=touch_geometry().opacity
@@ -308,6 +314,7 @@ func update_safe_area():
 	if equipped_spell:equipped_spell.touch_ids.clear()
 	stick_id=-1
 	ability_touch_ids.clear()
+	if hero_ability:hero_ability.aim_finger=-1
 	stick_pos=Vector2.ZERO
 	move_input=Vector2.ZERO
 	if camera_director:camera_director.reframe()
@@ -388,6 +395,7 @@ func clear_ui():
 	synergy_button=null
 	ability_button=null
 	ability_touch_ids.clear()
+	if hero_ability:hero_ability.aim_finger=-1
 	hud = null
 	boss_hud = null
 	stick_id = -1
@@ -410,7 +418,7 @@ func label_at(text: String, pos: Vector2, size: int = 32, color: Color = Color.W
 
 func style(color: Color) -> StyleBoxFlat:
 	if style_cache.has(color): return style_cache[color]
-	var s=UISkin.box(color,Color('#FFAE35') if color.r>color.b*1.3 else Color('#795396'))
+	var s=UISkin.box(color,Color('#FFAE35') if color.r>color.b*1.3 else Color('#655A80'))
 	style_cache[color] = s
 	return s
 
@@ -435,7 +443,9 @@ func button(text: String, pos: Vector2, size: Vector2, action: Callable, color: 
 	b.add_theme_stylebox_override('focus',focus)
 	b.add_theme_stylebox_override('normal',style(color))
 	b.add_theme_stylebox_override('hover',style(color.lightened(.15)))
-	b.add_theme_stylebox_override('pressed',style(Color('#78246B')))
+	b.add_theme_stylebox_override('pressed',style(Color('#362953')))
+	if b.text in ['MIT KICKSY ÜBEN','KAMPF STARTEN','LOS GEHT’S','WEITER ZUR ARENA','NÄCHSTE WELLE','WÄHLEN','BEUTE SICHERN','FORTSETZEN','NOCHMAL SPIELEN','VERSTANDEN','RUN STARTEN','BELOHNUNG ABHOLEN']:
+		UISkin.primary(b)
 	b.pressed.connect(func(): sound('click'); action.call())
 	var priority=3 if b.text=='ZURÜCK' else (2 if b.text in ['FORTSETZEN','WEITERSPIELEN'] else (1 if b.text in ['HAUPTMENÜ','ZUM ERGEBNIS'] else 0))
 	if priority>ui_back_priority:ui_back_priority=priority;ui_back_action=action
@@ -446,10 +456,9 @@ func backdrop(title: String, subtitle: String = ''):
 	clear_ui()
 	UISkin.background(self)
 	UISkin.decorate_screen(self,title)
-	UISkin.brand(self)
 	schedule_menu_reveal()
-	label_at(title,Vector2(100,75),64,GOLD)
-	label_at(subtitle,Vector2(105,162),27,TEAL)
+	UISkin.heading(self,title,Vector2(100,66),66,GOLD)
+	label_at(subtitle,Vector2(105,154),27,Color('#EEE8FD'))
 	if save_error!='':label_at(save_error,Vector2(105,211),21,Color('#FF6370'))
 
 func schedule_menu_reveal():call_deferred('_reveal_menu',ui_revision)
@@ -473,10 +482,10 @@ func main_menu():
 func play():
 	if saved.games>0 or saved.settings.get('onboarding_seen',false) or saved.settings.tutorial_complete:character_select();return
 	backdrop('WILLKOMMEN, FIGHTER!','Kicksy zeigt dir Bewegung, Kampf und Werkstatt mit deiner Startheldin Sparky.')
-	UISkin.panel(self,Rect2(100,265,720,670),TEAL)
-	portrait(Vector2(190,280),4,1.5)
+	UISkin.Face.mount(self,ui_root,Rect2(110,270,650,650),0,UISkin.Face.FACES.find('kicksy'))
+	portrait(Vector2(552,540),1,1.07)
 	label_at('DEIN ERSTER RUN',Vector2(925,315),56,GOLD)
-	var help=label_at('Du startest mit Sparky, Blaster und Welt 1. Bruiser bleibt ebenfalls frei. Coins, Teile und Tickets: 0. Weitere Inhalte erspielst du dir.\n\nKicksy zeigt dir Bewegung, automatische Angriffe und die Impulsgranate. Das Training kannst du jederzeit wiederholen.',Vector2(925,420),32)
+	var help=label_at('Sparky und Bruiser sind frei. Für deine erste Runde empfehle ich Sparky. Ihr Blaster zielt automatisch.\n\nIm Training übst du mit Kicksy das Ausweichen, den Granatenwurf und das Aufrüsten im Shop.',Vector2(925,420),32)
 	help.text=UISkin.wrap_text(help.text,UISkin.BODY,32,820)
 	button('MIT KICKSY ÜBEN',Vector2(925,725),Vector2(850,105),func():queue_ui_action(func():saved.settings.onboarding_seen=true;save_game();tutorial.start()),Color('#147F81'))
 	button('DIREKT ZUR CREW',Vector2(925,865),Vector2(850,95),func():queue_ui_action(func():saved.settings.onboarding_seen=true;save_game();character_select()))
@@ -505,12 +514,15 @@ func character_select(index:int=-1):
 	change_state(State.CHARACTER_SELECT)
 	backdrop('DEINE MAYHEM CREW','1 / KÄMPFER WÄHLEN · Wischen zum Wechseln · %d von %d' % [hero_cursor+1,characters.size()])
 	selection_swipe.set_context('hero')
-	button('CASES',Vector2(1420,75),Vector2(400,85),garage.cases)
+	button('WAFFEN & TIPPS',Vector2(975,75),Vector2(405,85),func():queue_ui_action(func():game_guide.show('heroes',hero_cursor,character_select)))
+	button('KÄMPFERKARTEN',Vector2(1420,75),Vector2(400,85),garage.cards)
 	var c=characters[hero_cursor]
-	UISkin.panel(self,Rect2(100,245,740,675),Color(c.color))
-	portrait(Vector2(170,245),hero_cursor,1.65)
-	label_at(c.name,Vector2(920,270),64,Color(c.color))
-	if c.id=='steelfist':label_at(c.title,Vector2(925,337),23,GOLD)
+	UISkin.Face.mount(self,ui_root,Rect2(112,258,648,638),0,UISkin.Face.FACES.find(c.id),Color(c.color))
+	portrait(Vector2(485,510),hero_cursor,1.11)
+	UISkin.heading(self,c.name,Vector2(925,252),72,Color(c.color))
+	var tier=Collection.rarity(c.id)
+	UISkin.heading(self,tier,Vector2(1470,274),37,Collection.TINT[tier])
+	if c.id=='steelfist':label_at(c.title,Vector2(925,336),22,GOLD)
 	label_at(c.description,Vector2(925,365),31)
 	label_at('BASIS: %d HP / %d Tempo / %s' % [roundi(c.hp*(1+float(c.get('hp_bonus',0)))),c.speed,weapon_data[Collection.starter(saved,c.id)].name],Vector2(925,425),29)
 	var info=label_at(hero_ability.data[c.id].name+'\n'+hero_ability.data[c.id].description+'\n\nKlassenwaffen: '+(' / '.join(c.allowed_weapons.map(func(id):return weapon_data[id].name))),Vector2(925,505),27)
@@ -519,12 +531,16 @@ func character_select(index:int=-1):
 	if c.id=='steelfist':
 		var traits=label_at('160 Basis-HP +30 % / 10 % Schadensreduktion\n2 % Heilung je 5 s / jeder 4. Schlag: 150 % Schaden',Vector2(925,725),23,TEAL)
 		traits.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART;traits.set_deferred('size',Vector2(830,75))
-		var quote=label_at('„'+c.quote+'“',Vector2(120,848),22,GOLD)
+		var quote=label_at('„'+c.quote+'“',Vector2(125,905),21,GOLD)
 		quote.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART;quote.set_deferred('size',Vector2(695,65))
 	var available=Unlocks.available(saved,c.id)
-	if not available:label_at('Freischalten: CREW-CASE / Chancen im Case-Menü',Vector2(925,750),25,GOLD)
-	var enter=button('WEITER ZUR ARENA' if available else 'NOCH GESPERRT',Vector2(925,810),Vector2(850,105),func():selected=hero_cursor;arena_select(),Color(c.color).darkened(.65))
-	enter.disabled=not available
+	if available:
+		button('WEITER ZUR ARENA',Vector2(925,810),Vector2(850,105),func():selected=hero_cursor;arena_select(),Color(c.color).darkened(.65))
+	else:
+		button('ZUM KARTENPÄCKCHEN',Vector2(925,810),Vector2(850,105),func():
+			garage.hero=hero_cursor
+			garage.return_to_home=false
+			garage.cards(),Color('#573671'))
 	button('ZURÜCK',Vector2(100,965),Vector2(350,85),main_menu)
 	button('VORHERIGER',Vector2(500,965),Vector2(300,85),func():selection_shift('hero',-1))
 	button('NÄCHSTER',Vector2(840,965),Vector2(300,85),func():selection_shift('hero',1))
@@ -708,32 +724,14 @@ func prepare_wave():
 	if arena_coach.offer():return
 	if united.enabled and rules.boss_wave():united.bosses.intro();return
 	if breaker.scheduled():breaker.intro();return
-	backdrop(('WELLE %d / ENDLOS' if run_mode=='endless' else 'WELLE %d / 10') % wave_number,arena_definition.boss_name+' ERWACHT' if rules.boss_wave() else arena_definition.name+(' / Verstärkte Gegnergruppen ab Welle 4' if wave_number>=4 else ' / Bewege dich, sammle Kristalle und überlebe!'))
-	label_at('Automatische Waffen • '+('Rechts' if TouchLayout.clean(saved.settings.get('touch_layout')).left_handed else 'Links')+' bewegen: antippen und ziehen\nXP sammeln → Upgrades wählen\nZwischen den Wellen: Ausrüstung kaufen',Vector2(120,350),36)
-	var ability=hero_ability.definition()
-	label_at(('LINKS UNTEN: ' if TouchLayout.clean(saved.settings.get('touch_layout')).left_handed else 'RECHTS UNTEN: ')+ability.name+' / %.0f s Abklingzeit' % ability.cooldown,Vector2(120,525),30,Color(ability.color))
-	var help=label_at(ability.description,Vector2(120,575),26)
-	help.custom_minimum_size.x=1550
-	help.size.x=1550
-	help.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
-	if is_reactor():
-		var tips=label_at('NEUE GEGNER\nAb Welle 2: Spucker – rote Linie, dann Schuss.\nAb Welle 4: Drohne – 30 % Schutz im Umfeld.\nDrohne zuerst: ihr Schutz stapelt sich nicht.\nBosse und Drohnen bleiben ungeschützt.',Vector2(1030,310),25,TEAL)
-		tips.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
-		tips.set_deferred('size',Vector2(730,200))
-	if ((wave_number-1)%10)+1 in ([3,5,7,9] if united.enabled else [4,6,8,9]):
-		label_at('ELITE: '+('IMPULSWÄCHTER / Ring meiden oder grüne Öffnung nutzen' if is_reactor() else 'SCHROTTBRECHER / Sturmrichtung verlassen / Schockwelle unterbricht'),Vector2(120,850),25,GOLD)
-		label_at('Elite besiegen: zusätzliche Beutewahl im nächsten Shop.',Vector2(120,900),24,TEAL)
-	if wave_number>=5 and not rules.boss_wave():label_at('RAVOX / Orange Sturmbahn verlassen / Seife und Schockwelle unterbrechen',Vector2(120,950),24,Color('#FFAA55'))
-	if rules.boss_wave():label_at('Bossphasen bei 65 % und 30 % HP / Neue Angriffe werden gold markiert',Vector2(120,850),25,GOLD)
-	if scrapyard_salvage.available():
-		label_at('OPTIONALE BERGUNG / Ab Sekunde 24 im türkisen Kreis 1,2 s anhalten.',Vector2(120,755),28,TEAL)
-		label_at('Zwei Einschlagsalven ausweichen: +%d Run-Coins. Ignorieren ist erlaubt.' % scrapyard_salvage.reward(),Vector2(120,800),25,GOLD)
-	if arena_mechanics.normal_wave():
-		label_at(arena_mechanics.briefing(),Vector2(120,755),25,TEAL)
-		label_at('Arena-Tipps kannst du in der Pause erneut öffnen.',Vector2(120,800),25,GOLD)
-	button('LOS GEHT’S',Vector2(120,680),Vector2(650,120),func():queue_ui_action(begin_wave),Color('#147f81'))
+	preload('res://scripts/ui/wave_brief.gd').show(self)
+
+func spawn_choice(w:Dictionary,roll:float) -> String:
+	var kind=enemy_roles.spawn_kind(w,roll) if is_reactor() else ('tank' if wave_number>=3 and roll<.18 else ('runner' if wave_number>=2 and roll<.55 else 'grunt'))
+	return united.enemies.choose(enemy_pack.choose(ravox.select_kind(kind,roll),roll),roll)
 
 func begin_wave():
+	damage_notice=0.;still_count=0;still_time=0.;still_anchor=player.position
 	cleanup()
 	remaining = float(rules.current_wave().duration)
 	spawn_cycle=0
@@ -748,12 +746,14 @@ func begin_wave():
 	recap.begin()
 	arena_mechanics.begin_wave()
 	if practice and practice.active:practice.began()
+	hit_feedback.start_banner()
+	arena_backdrop.refresh();queue_redraw()
 	make_hud()
 
 func make_hud():
 	clear_ui()
 	var chrome=Control.new();chrome.name='HudChrome';chrome.set_script(preload('res://scripts/ui/hud_chrome.gd'));chrome.game=self;ui_root.add_child(chrome)
-	hud = label_at('',Vector2(83,30)+hud_top_left(),29)
+	hud = label_at('',Vector2(193,30)+hud_top_left(),29)
 	hud.name='PlayerVitals'
 	boss_hud = label_at('',Vector2(580,145)+Vector2(0,safe_logical.position.y),28,GOLD)
 	boss_hud.name='BossIdentity'
@@ -807,17 +807,22 @@ func _input(event):
 	if video_studio and video_studio.input(event):get_viewport().set_input_as_handled();return
 	if touch_editor and touch_editor.input(event):get_viewport().set_input_as_handled();return
 	if selection_swipe.handle(event):get_viewport().set_input_as_handled();return
+	if tutorial and tutorial.active and tutorial.exiting:return
 	if equipped_spell and equipped_spell.input(event):get_viewport().set_input_as_handled();return
 	if event is InputEventScreenTouch:
 		var pos = ui_root.get_global_transform().affine_inverse() * event.position
 		if tutorial and tutorial.blocks_touch(pos) and event.index!=stick_id and not event.index in ability_touch_ids:return
 		if event.index in ability_touch_ids:
-			if not event.pressed:ability_touch_ids.erase(event.index)
+			if not event.pressed or event.canceled:
+				ability_touch_ids.erase(event.index)
+				if not event.canceled and event.index==hero_ability.aim_finger:
+					hero_ability.aim_delta=pos-hero_ability.aim_from
+				hero_ability.aim_end(event.index,event.canceled)
 			get_viewport().set_input_as_handled()
 			return
 		if state==State.COMBAT and event.pressed and event.index!=stick_id and ability_rect().has_point(pos):
 			ability_touch_ids.append(event.index)
-			hero_ability.activate()
+			hero_ability.aim_begin(event.index,pos)
 			get_viewport().set_input_as_handled()
 			return
 		var geom=touch_geometry()
@@ -832,6 +837,8 @@ func _input(event):
 			stick_pos = Vector2.ZERO
 			move_input = Vector2.ZERO
 	if event is InputEventScreenDrag and event.index in ability_touch_ids:
+		if event.index==hero_ability.aim_finger:
+			hero_ability.aim_delta=ui_root.get_global_transform().affine_inverse()*event.position-hero_ability.aim_from
 		get_viewport().set_input_as_handled()
 		return
 	if event is InputEventScreenDrag and event.index == stick_id:
@@ -854,6 +861,10 @@ func _notification(what):
 		get_tree().quit()
 
 func handle_back():
+	if tutorial and tutorial.active:
+		if state==State.PAUSED and not tutorial.exiting:resume()
+		else:tutorial.confirm_exit()
+		return
 	var focus=get_viewport().gui_get_focus_owner()
 	if focus is LineEdit and DisplayServer.virtual_keyboard_get_height()>0:DisplayServer.virtual_keyboard_hide();focus.release_focus();return
 	if state==State.COMBAT:pause_game();return
@@ -897,6 +908,9 @@ func pause_game():
 func pause_menu():
 	backdrop('DURCHATMEN','Deine Runde wartet auf dich.')
 	button('FORTSETZEN',Vector2(120,320),Vector2(620,110),func():queue_ui_action(resume))
+	if tutorial.active:
+		button('TRAINING VERLASSEN',Vector2(120,560),Vector2(620,100),tutorial.confirm_exit)
+		return
 	button('EINSTELLUNGEN',Vector2(120,460),Vector2(620,110),func():queue_ui_action(func():settings(pause_menu)))
 	button('HANDBUCH',Vector2(120,740),Vector2(620,110),func():queue_ui_action(func():game_guide.show('rules',0,pause_menu)))
 	button('SICHERN & HAUPTMENÜ',Vector2(120,600),Vector2(620,110),func():queue_ui_action(main_menu))
@@ -933,7 +947,9 @@ func _physics_process(delta):
 	specialized_combat.update(delta)
 	hit_feedback.update(delta)
 	hero_ability.update(delta)
+	if state!=State.COMBAT:return
 	equipped_spell.update(delta)
+	if state!=State.COMBAT:return
 	steelfist.update(delta)
 	if state != State.COMBAT:return
 	combat_visuals.update(delta)
@@ -944,6 +960,8 @@ func _physics_process(delta):
 	recap.tick(delta)
 	remaining = maxf(0,remaining-(0.0 if video_studio.active and video_studio.freeze_timer else delta))
 	hurt_clock -= delta
+	damage_notice=maxf(0.,damage_notice-delta)
+	check_position(delta)
 	if absf(move_input.x)>.08: facing = -1.0 if move_input.x<0 else 1.0
 	breaker.tick_player(delta)
 	if not hero_ability.move_dash(delta):player.move_analog(move_input*breaker.control_factor(),speed*(.6 if united.enemies.slow_time>0 and not arena_mechanics.worlds.protects_slow() else 1.0),breaker.push_velocity)
@@ -957,8 +975,7 @@ func _physics_process(delta):
 		for index in range(WaveBalance.spawn_count(current_wave,spawn_cycle)):
 			if enemies.size()>=100:break
 			var roll=rng.randf()
-			var kind=enemy_roles.spawn_kind(current_wave,roll) if is_reactor() else ('tank' if wave_number>=3 and roll<.18 else ('runner' if wave_number>=2 and roll<.55 else 'grunt'))
-			spawn_enemy(united.enemies.choose(enemy_pack.choose(ravox.select_kind(kind,roll),roll),roll))
+			spawn_enemy(spawn_choice(current_wave,roll))
 	encounters.update(delta)
 	if state!=State.COMBAT:return
 	arena_hazards.update(delta)
@@ -981,6 +998,7 @@ func _physics_process(delta):
 	update_weapons(delta)
 	if state != State.COMBAT: return
 	update_shots(delta)
+	if state!=State.COMBAT:return
 	update_loot(delta)
 	for i in range(effects.size()-1,-1,-1):
 		effects[i].life -= delta
@@ -988,7 +1006,7 @@ func _physics_process(delta):
 	if state != State.COMBAT: return
 	if level<999 and xp >= required_xp() and not (practice and practice.active) and not (video_studio.active and video_studio.hold_level): level_up(); return
 	if remaining <= 0:
-		if rules.boss_wave(): finish(false)
+		if rules.boss_wave() or living_boss(): finish(false)
 		else:
 			run_waves+=1
 			CoinPickups.bank(self)
@@ -1112,6 +1130,22 @@ func update_enemies(dt: float):
 		enemy_pack.resolve(actor)
 		if state!=State.COMBAT:return
 
+func check_position(dt:float):
+	if run_mode not in ['campaign','endless'] or not united.enabled or wave_number<3 or rules.boss_wave() or video_studio.active:return
+	if player.position.distance_to(still_anchor)>100 or scrapyard_salvage.phase=='active' or scrapyard_salvage.held>0:
+		still_anchor=player.position;still_time=0.;still_count=0;return
+	still_time+=dt
+	if still_time<5. or enemies.is_empty() or not arena_hazards.items.is_empty() or not encounters.hazards.is_empty():return
+	still_time=0.
+	arena_hazards.bomb(player.position,105,1.65)
+	# Consecutive warnings increase pressure even on high-armor builds.
+	# Movement resets it. Character mitigation, shields and dodges still work.
+	var pressure=minf(.28,.10+.06*still_count)
+	arena_hazards.items.back().damage=maxf(12.,ceilf(max_hp*pressure))+armor
+	still_count+=1
+	encounters.warn('EINSCHLAG · IN BEWEGUNG BLEIBEN')
+	sound('elite_warning')
+
 func hurt(amount: float):
 	if video_studio and video_studio.active and video_studio.invincible:return
 	if tutorial and tutorial.active:return
@@ -1120,6 +1154,10 @@ func hurt(amount: float):
 	received=crew.absorb(united.heroes.absorb(received))
 	recap.hurt(minf(maxf(0,hp),received))
 	if practice and practice.active and received>0:practice.hits+=1;practice.damage_taken+=minf(hp,received)
+	if received>0:
+		var loss=ceili(hp)-ceili(maxf(0,hp-received))
+		last_damage=(last_damage if damage_notice>0 else 0)+loss
+		damage_notice=1.15
 	hp -= received
 	hurt_clock = .65
 	if received<=0:sound('united_impact');return
@@ -1191,7 +1229,8 @@ func damage_enemy(e: Dictionary, power: float, source:String='weapon', weapon_id
 	e.hp -= amount
 	e.hit = .15
 	vfx.enemy_hit(e,critical)
-	hit_feedback.damage(e.pos,amount,critical)
+	var lift=Vector2(0,float(e.radius)*1.25) if critical else Vector2.ZERO
+	hit_feedback.damage(e.pos-lift,amount,critical)
 	if e.hp<=0:
 		var kind: String = e.kind
 		var pos: Vector2 = e.pos
@@ -1202,6 +1241,7 @@ func damage_enemy(e: Dictionary, power: float, source:String='weapon', weapon_id
 		encounters.removed(e)
 		enemies.erase(e)
 		kills += 1
+		hit_feedback.on_kill()
 		arena_mechanics.defeated(e,source)
 		twinkle.on_kill()
 		steelfist.on_kill()
@@ -1215,22 +1255,42 @@ func damage_enemy(e: Dictionary, power: float, source:String='weapon', weapon_id
 		if kind in ['breaker_axel','champion']:xp+=int(e.xp_reward)
 		sound('death')
 		if not united.enabled:sound('coin')
-		if kind in ['boss','breaker_axel','champion']:CoinPickups.bank(self);recap.close('cleared')
-		if practice and practice.active and kind in ['boss','breaker_axel','champion']:practice.finish(true);return
-		if kind in ['breaker_axel','champion']:
-			sound('axel_defeat');run_waves+=1;cleanup();axel_shop_pending=true
-			if level<999 and xp>=required_xp():level_up()
-			else:axel_shop_pending=false;open_shop()
-			var death_fx=Control.new();death_fx.set_script(preload('res://scripts/ui/axel_defeat_fx.gd'));death_fx.art_index=int(e.get('boss_art',0));death_fx.title=str(e.get('boss_name','AXEL'))+' BESIEGT!';ui_root.add_child(death_fx)
-		elif kind == 'boss':
-			run_waves+=1
-			if run_mode=='endless':cleanup();open_shop()
-			else:finish(true)
+		if kind in ['boss','breaker_axel','champion'] and not living_boss():
+			clear_boss(e,actual,reward)
+			return
 
 	if state==State.COMBAT and source=='weapon':
 		synergies.after_hit(e,weapon_id,power,combo)
 		crew.after_hit(e,weapon_id)
 		build_resonance.after_hit(e,weapon_id,power)
+
+func clear_boss(e:Dictionary,last_hit:float,reward:int):
+	if e.hp>0 or living_boss() or state!=State.COMBAT:return
+	# The boss and the remaining pickups are credited before any screen change.
+	var coins_before=coins
+	CoinPickups.bank(self)
+	var xp_loot=int(e.xp_reward) if e.kind!='boss' else 0
+	for drop in loot:
+		xp_loot+=int(drop.get('xp',0))
+		xp+=int(drop.get('xp',0))
+		drop.xp=0
+	recap.close('cleared')
+	if practice and practice.active:practice.finish(true);return
+	run_waves+=1
+	var receipt={'id':'boss-'+str(encounters.run_serial)+'-'+str(wave_number),'wave':wave_number,
+		'kind':'boss','name':e.get('boss_name','Breaker Axel' if e.kind=='breaker_axel' else arena_definition.boss_name),
+		'coins':coins-coins_before if united.enabled else reward,'xp':xp_loot,
+		'max_hp':ceili(e.max_hp),'last_hit':ceili(last_hit),'art':int(e.get('boss_art',0))}
+	if e.kind=='boss' and run_mode!='endless':
+		finish(true,receipt)
+		return
+	sound('axel_defeat')
+	cleanup()
+	axel_shop_pending=true
+	if united.enabled and run_mode in ['campaign','endless']:
+		encounters.rewards.push_front(receipt)
+	if level<999 and xp>=required_xp():level_up()
+	else:open_shop()
 
 func update_loot(dt: float):
 	for i in range(loot.size()-1,-1,-1):
@@ -1289,7 +1349,10 @@ func level_up():
 	show_level_choices()
 
 func show_level_choices():
-	backdrop('LEVEL %d • DEIN UPGRADE' % level,'Wähle eine Verbesserung. Der Kampf wartet auf dich.')
+	var hint='Wähle eine Verbesserung. Der Kampf wartet auf dich.'
+	if axel_shop_pending and not encounters.rewards.is_empty() and encounters.rewards[0].kind=='boss':
+		hint='%s besiegt · 0 HP · Nach der Auswahl wartet deine Boss-Beute.' % encounters.rewards[0].name
+	backdrop('LEVEL %d • DEIN UPGRADE' % level,hint)
 	var pool=level_choices
 	for i in range(mini(3,pool.size())):
 		var u = pool[i]
@@ -1302,7 +1365,7 @@ func show_level_choices():
 
 func if_more_levels():
 	if level<999 and xp>=required_xp(): level_up()
-	elif axel_shop_pending:axel_shop_pending=false;open_shop()
+	elif axel_shop_pending:open_shop()
 	else: resume()
 
 func apply_upgrade(id: String):
@@ -1361,7 +1424,14 @@ func weapon_level(id: String) -> int:
 		if w.id==id: return w.level
 	return 0
 
+func living_boss() -> bool:
+	for e in enemies:
+		if e.kind in ['champion','boss','breaker_axel'] and e.hp>0:return true
+	return false
+
 func open_shop():
+	if living_boss() or (rules.boss_wave() and not axel_shop_pending):return
+	axel_shop_pending=false
 	change_state(State.SHOP)
 	rerolls = 0
 	generate_offers()
@@ -1392,6 +1462,7 @@ func weapon_summary() -> String:
 	return text
 
 func buy_offer(index: int) -> bool:
+	if tutorial.active and (tutorial.step!=7 or index!=0 or tutorial.exiting):return false
 	if not encounters.rewards.is_empty():return false
 	if state!=State.SHOP or index<0 or index>=offers.size(): return false
 	var o = offers[index]
@@ -1417,6 +1488,7 @@ func buy_offer(index: int) -> bool:
 	return true
 
 func reroll_shop() -> bool:
+	if tutorial.active and (tutorial.step!=8 or rerolls>0 or tutorial.exiting):return false
 	if not encounters.rewards.is_empty():return false
 	if state!=State.SHOP: return false
 	var cost = 0 if rerolls==0 else 5+rerolls*3
@@ -1427,7 +1499,7 @@ func reroll_shop() -> bool:
 	show_shop()
 	return true
 
-func finish(victory: bool):
+func finish(victory: bool,boss_loot:Dictionary={}):
 	if practice and practice.active:practice.finish(victory);return
 	if tutorial and tutorial.active:tutorial.stop(false);return
 	if result_recorded: return
@@ -1456,7 +1528,7 @@ func finish(victory: bool):
 	for reward in Mastery.rewards(saved,characters[selected].id):
 		if not previous_rewards.has(reward):unlocked.append(reward)
 	world_map.persist()
-	result_details={'victory':victory,'improvements':improvements,'difficulty_best':difficulty_best,'world_first_clear':world_first_clear,'unlocked':unlocked}
+	result_details={'victory':victory,'boss_loot':boss_loot,'improvements':improvements,'difficulty_best':difficulty_best,'world_first_clear':world_first_clear,'unlocked':unlocked}
 	cleanup()
 	encounters.end_run()
 	sound('victory' if victory else 'defeat')
@@ -1470,13 +1542,18 @@ func show_result():
 	var world_first_clear:bool=result_details.world_first_clear
 	var unlocked:Array=result_details.unlocked
 	backdrop('ENDLOS BEENDET' if run_mode=='endless' else ('MAYHEM GEMEISTERT!' if victory else 'DAS WAR EIN MAYHEM!'),arena_definition.name+' / '+Difficulty.definition(run_difficulty).name+' • '+('SIEG' if victory else 'GAME OVER'))
+	if victory and not result_details.get('boss_loot',{}).is_empty():
+		var final_drop=result_details.boss_loot
+		label_at('%s · 0 HP · +%d Run-Coins eingesammelt' % [final_drop.name,final_drop.coins],Vector2(1030,169),23,GOLD)
 	if victory:
 		var celebration=Control.new()
 		celebration.set_script(preload('res://scripts/ui/victory_fx.gd'))
 		celebration.count=12 if saved.settings.quality=='LOW' else (24 if saved.settings.quality=='MEDIUM' else 40)
 		celebration.mouse_filter=Control.MOUSE_FILTER_IGNORE
 		ui_root.add_child(celebration)
-	portrait(Vector2(1380,250),selected,1.05,'victory' if victory else 'defeat')
+	var featured=characters[selected]
+	UISkin.Face.mount(self,ui_root,Rect2(1310,250,366,349),0,UISkin.Face.FACES.find(featured.id),Color(featured.color))
+	portrait(Vector2(1530,345),selected,.74,'victory' if victory else 'defeat')
 	var summary=label_at('Welle %d / 10     Zeit %02d:%02d\nKills %d (Eliten %d)     Level %d\nSchaden %d     Run-Coins %d\n\n%s' % [wave_number,int(run_time)/60,int(run_time)%60,kills,encounters.elite_kills,level,dealt,earned,weapon_summary()],Vector2(110,300),33)
 	if run_mode=='endless':summary.text=summary.text.replace(' / 10',' / ENDLOS')
 	summary.text=UISkin.wrap_text(summary.text,UISkin.BODY,33,1120)
@@ -1499,15 +1576,15 @@ func show_result():
 	button('HAUPTMENÜ',Vector2(1230,740),Vector2(500,110),main_menu)
 	button('+%d STUDIO-COINS / DETAILS' % studio_reward,Vector2(110,900),Vector2(540,95),func():queue_ui_action(reward_details))
 	button('WELTKARTE / BELOHNUNG',Vector2(690,900),Vector2(500,95),func():world_map.persist();arena_select(Arenas.IDS.find(arena_id)))
-	button('CASES & GARAGE',Vector2(1230,900),Vector2(500,95),func():main_menu();garage.cases())
-	label_at(Collection.next_case(saved).label,Vector2(110,858),23,TEAL)
+	button('KÄMPFERKARTEN',Vector2(1230,900),Vector2(500,95),func():main_menu();garage.cards())
+	label_at(Collection.card_goal(saved).label,Vector2(110,858),23,TEAL)
 
 func reward_details():
 	if result_details.is_empty() or state not in [State.VICTORY,State.GAME_OVER]:return
 	backdrop('DEIN FORTSCHRITT','Run-Coins und Studio-Coins haben getrennte Zwecke. Alle Belohnungen sind erspielbar.')
 	var parts=Collection.reward_breakdown(run_mode,run_waves,kills,result_details.victory)
 	var arena_receipt='Davon Bergung: %d\nBergungen geschafft: %d' % [scrapyard_salvage.total_coins,scrapyard_salvage.completed] if arena_id=='scrapyard' else 'Manöver-Bonus: %d\nDurch Arena besiegt: %d' % [arena_mechanics.total_coins,arena_mechanics.arena_kills]
-	var rows=[['STUDIO-COINS','+%d DAUERHAFT' % studio_reward,'%d überlebte Wellen: +%d\n%d Kills: +%d\nKampagnensieg: +%d\n\nBereits deinem Profil gutgeschrieben. Für Cases und den kosmetischen Shop.' % [run_waves,parts.waves,kills,parts.kills,parts.victory]],['RUN-COINS','%d IM RUN VERDIENT' % earned,arena_receipt+'\n\nFür Käufe im Wellenshop. Ein neuer Durchlauf startet bei null Run-Coins.'],['WELTABSCHLUSS','BELOHNUNG BEREIT' if WorldProgress.eligible(saved,arena_id) else ('BEREITS ABGEHOLT' if saved.world_progress.claimed.has(arena_id) else 'DEIN NÄCHSTES ZIEL'),WorldProgress.reward_text(arena_id)+'\n\n'+('Auf der Weltkarte einmalig abholen. Die nächste Welt ist bereits offen.' if WorldProgress.eligible(saved,arena_id) else ('Diese Erstbelohnung gehört bereits deinem Profil. Wähle auf der Weltkarte dein nächstes Ziel.' if saved.world_progress.claimed.has(arena_id) else 'Besiege den Arenaboss in Welle 10. Erstabschlüsse bringen zusätzliche dauerhafte Beute.'))]]
+	var rows=[['STUDIO-COINS','+%d DAUERHAFT' % studio_reward,'%d überlebte Wellen: +%d\n%d Kills: +%d\nKampagnensieg: +%d\n\nBereits deinem Profil gutgeschrieben. Für Kämpferkarten und den kosmetischen Shop.' % [run_waves,parts.waves,kills,parts.kills,parts.victory]],['RUN-COINS','%d IM RUN VERDIENT' % earned,arena_receipt+'\n\nFür Käufe im Wellenshop. Ein neuer Durchlauf startet bei null Run-Coins.'],['WELTABSCHLUSS','BELOHNUNG BEREIT' if WorldProgress.eligible(saved,arena_id) else ('BEREITS ABGEHOLT' if saved.world_progress.claimed.has(arena_id) else 'DEIN NÄCHSTES ZIEL'),WorldProgress.reward_text(arena_id)+'\n\n'+('Auf der Weltkarte einmalig abholen. Die nächste Welt ist bereits offen.' if WorldProgress.eligible(saved,arena_id) else ('Diese Erstbelohnung gehört bereits deinem Profil. Wähle auf der Weltkarte dein nächstes Ziel.' if saved.world_progress.claimed.has(arena_id) else 'Besiege den Arenaboss in Welle 10. Erstabschlüsse bringen zusätzliche dauerhafte Beute.'))]]
 	for i in range(3):
 		var x=100+i*585
 		UISkin.panel(self,Rect2(x,270,550,610),TEAL if i<2 else GOLD)
@@ -1537,9 +1614,15 @@ func draw_player_character():
 	draw_circle(Vector2.ZERO,33,Color(0,0,0,.3))
 	# Broken ink brackets mark the controlled fighter without a generic neon halo.
 	for i in range(4):draw_arc(Vector2.ZERO,35,i*PI*.5+.15,i*PI*.5+1.0,8,Color(accent,.75),3,true)
-	draw_set_transform(pos,stride*.035,Vector2(character_facing(),1))
+	if moving and not saved.settings.get('reduced_motion',false):
+		var dir=move_input.normalized()
+		for i in 4:
+			var t=fmod(animation_clock*3+i*.25,1.)
+			var trail=-dir*(30+58*t)+dir.orthogonal()*(14 if i%2 else -14)
+			draw_circle(trail,8*(1.-t),Color(accent,.48*(1.-t)))
+	draw_set_transform(pos,stride*.041+move_input.x*.043,Vector2(character_facing(),1))
 	var tint = Color(2,2,2,1) if hurt_clock>.4 else Mastery.tint(Mastery.selected(saved,characters[selected].id))
-	var rect = Rect2(Vector2(-48,-64-absf(stride)*3),Vector2(96,96))
+	var rect = Rect2(Vector2(-54,-75-absf(stride)*4),Vector2(108,108))
 	draw_texture_rect_region(CharacterArt.texture(characters[selected].id,true),rect,CharacterArt.body_region(characters[selected].id),tint)
 	GearArt.dress(self,characters[selected].id,run_loadout,rect)
 	Mastery.insignia(self,Vector2(6,-9-absf(stride)*3),Mastery.selected(saved,characters[selected].id),6)
@@ -1599,9 +1682,9 @@ func _draw():
 	vfx.draw_front()
 	hit_feedback.draw()
 	for e in effects:
-		if e.has('end'): draw_line(e.pos,e.end,e.color,5,true)
+		if e.has('end'):Fx.wake(self,e.pos,e.end,14,Fx.VOLT,.86,Fx.time(self))
 		else:
-			draw_arc(e.pos,e.radius*(1.5-e.life),0,TAU,20,Color(e.color,e.life*2),4,true)
+			Fx.eruption(self,e.pos,e.radius,Fx.hue(e.color),clampf(1.-e.life*2.,0,1))
 			if e.text!='': draw_string(UISkin.BODY,e.pos+Vector2(-12,-35*(1-e.life)),e.text,HORIZONTAL_ALIGNMENT_LEFT,-1,24,e.color)
 
 func _exit_tree():
@@ -1699,6 +1782,7 @@ func choose_specialization(weapon:String,id:String) -> bool:
 	show_shop()
 	return true
 func next_shop_wave():
+	if tutorial.active and (tutorial.step!=10 or tutorial.exiting):return
 	if not encounters.rewards.is_empty():encounters.reward_screen();return
 	if state!=State.SHOP:return
 	if not pending_specialization().is_empty():specialization_screen();return

@@ -75,8 +75,8 @@ func run():
  check(g.hit_feedback.numbers.filter(func(n):return n.get('critical',false)).size()==6,'Critical readouts remain capped under heavy multishot')
  var seen={}
  for seed_value in range(1,61):
-  var save=g.default_save();save.collection.seed=seed_value;save.collection.tickets.crew=1
-  var receipt=Collection.open_case(save,'crew');seen[receipt.id]=true
-  check(not receipt.is_empty() and save.collection.tickets.crew==0 and Collection.open_case(save,'crew').is_empty(),'Case transaction cannot charge twice '+str(seed_value))
+  var save=g.default_save();save.collection.seed=seed_value;save.meta.coins=100
+  var receipt=Collection.draw_card(save);seen[receipt.id]=true
+  check(not receipt.is_empty() and save.meta.coins==0 and Collection.draw_card(save).is_empty(),'Case transaction cannot charge twice '+str(seed_value))
  check(seen.size()>5,'Different seeds yield varied weighted case results')
  g.free();await process_frame;Files.clear(path);print('COMBAT IDENTITY RESULT ',passed,' passed, ',failed,' failed');quit(1 if failed else 0)

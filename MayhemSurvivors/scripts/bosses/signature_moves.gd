@@ -1,4 +1,5 @@
 extends RefCounted
+const Fx=preload('res://scripts/combat/attack_fx.gd')
 # Attack identities are gameplay patterns, not merely recoloured fan attacks.
 const Cinematic=preload('res://scripts/bosses/cinematic_moves.gd')
 const PAIRS={
@@ -18,19 +19,19 @@ const NAMES={
 	'crystal_orbit':'PRISMENORBIT / KRISTALLKUGEL MEIDEN',
 	'carnival_fuse':'ZÜNDRAD / KNALLFELDER VERLASSEN',
 	'void_horizon':'EREIGNISHORIZONT / IM AUGE BLEIBEN',
-	'acid_lob':'SÄURENESTER / KREISE VERLASSEN','acid_spit':'DOPPELSPUCKER / ZWISCHEN DEN KUGELN',
+	'acid_lob':'SÄURENESTER / EINSCHLÄGEN AUSWEICHEN','acid_spit':'DOPPELSPUCKER / ZWISCHEN DEN KUGELN',
 	'crusher_ram':'WALZENRAMME / SEITLICH AUSWEICHEN','crusher_quake':'TRÜMMERBEBEN / RINGÖFFNUNG',
 	'admiral_broadside':'KANONENBREITSEITE / LÜCKEN NUTZEN','admiral_mines':'SEEMINEN / MARKIERUNGEN VERLASSEN',
 	'scrap_magnets':'MAGNETFALLEN / MITTE FREIHALTEN','scrap_shred':'SCHROTTSCHERE / V-FÄCHER',
 	'reactor_pylons':'SPULENKÄFIG / IN DER MITTE BLEIBEN','reactor_overload':'REAKTORÜBERLAST / ZWISCHEN DEN SPEICHEN',
-	'dock_anchors':'ANKERFALL / KREISE VERLASSEN','dock_broadside':'DOPPELBREITSEITE / LÜCKEN NUTZEN',
+	'dock_anchors':'ANKERFALL / EINSCHLÄGEN AUSWEICHEN','dock_broadside':'DOPPELBREITSEITE / LÜCKEN NUTZEN',
 	'forge_fountains':'KREUZDAMPF / BAHNEN VERLASSEN','forge_embers':'SCHLACKENREGEN / SEITLICH LAUFEN',
 	'garden_bloom':'DORNENBLÜTE / BLÜTENBLÄTTER MEIDEN','garden_seeds':'SAMENSCHLEUDER / ZWEI VERSATZTE FÄCHER',
-	'frost_eye':'FROSTAUGE / GRÜNE RINGÖFFNUNG','frost_shards':'EISSPLITTER / DREI SPEERE',
+	'frost_eye':'FROSTAUGE / DURCH DIE LÜCKE','frost_shards':'EISSPLITTER / DREI SPEERE',
 	'storm_spiral':'GEWITTERSPIRALE / IN BEWEGUNG BLEIBEN','storm_rod':'BLITZABLEITER / ZIELPUNKTE VERLASSEN',
 	'crystal_prism':'PRISMA / DREI GETRENNTE FÄCHER','crystal_mirrors':'SPIEGELFALL / ZWISCHEN DEN KRISTALLEN',
-	'carnival_roulette':'TODESSROULETTE / GROSSE LÜCKE SUCHEN','carnival_balloons':'KNALLBALLONS / KREISE VERLASSEN',
-	'void_portals':'DREI PORTALE / SPUR VERLASSEN','void_eclipse':'FINSTERNIS / GRÜNE RINGÖFFNUNG'}
+	'carnival_roulette':'TODESSROULETTE / GROSSE LÜCKE SUCHEN','carnival_balloons':'KNALLBALLONS / EINSCHLÄGEN AUSWEICHEN',
+	'void_portals':'DREI PORTALE / SPUR VERLASSEN','void_eclipse':'FINSTERNIS / DURCH DIE LÜCKE'}
 var game_ref:WeakRef
 var game:
 	get:return game_ref.get_ref()
@@ -64,7 +65,7 @@ func prepare_attack(e:Dictionary,id:String) -> bool:
 	var at:Vector2=b.target;var c=color(id);var power:float=b.touch_damage(e)
 	if id=='forge_fountains':
 		b.clock=game.arena_mechanics.boss_zones(e,at);return true
-	if id=='crusher_ram':b.target=(b.origin+b.origin.direction_to(at)*490).clamp(Vector2(65,65),Vector2(2335,1535));b.clock=1.6
+	if id=='crusher_ram':b.target=(b.origin+b.origin.direction_to(at)*565).clamp(Vector2(65,65),Vector2(2335,1535));b.clock=1.6
 	elif id in ['crusher_quake','frost_eye','void_eclipse']:
 		game.united.enemies.ring(b.origin,260 if id!='void_eclipse' else 320,b.origin.direction_to(at).angle()+PI*.5,b.clock,power,e)
 	elif id in ['acid_lob','dock_anchors','admiral_mines','forge_fountains','garden_bloom','reactor_pylons','storm_rod','crystal_mirrors','carnival_balloons','void_portals','scrap_magnets']:
@@ -120,19 +121,22 @@ func release(e:Dictionary,id:String):
 	e.boss_anim_release=game.run_time
 	var b=game.united.bosses
 	if Cinematic.owns(id):
-		b.stage='channel';b.clock=1.8;game.vfx.event('power_burst',b.origin,color(id),120,Vector2.RIGHT,.45);game.camera_director.impulse(b.origin,.45);game.sound('boss_'+game.arena_id);return
-	if id=='crusher_ram':b.stage='dash';b.clock=2.5;return
+		b.stage='channel';b.clock=1.8;game.vfx.event('power_burst',b.origin,Fx.COLOR[Fx.material_for(id)],81,Vector2.RIGHT,.45);game.camera_director.impulse(b.origin,.45);game.sound('boss_'+game.arena_id);return
+	if id=='crusher_ram':game.camera_director.impulse(b.origin,.52);game.sound('signature_blast');b.stage='dash';b.clock=2.5;return
 	if id=='storm_spiral':e.sig_left=5;e.sig_index=0;b.stage='salvo';b.clock=.01;return
 	for ray in rays(id):game.shoot(ray.at,ray.dir,b.touch_damage(e)*.7,true,ray.speed,3.8,'sig_'+id)
-	game.vfx.event('power_burst',b.origin,color(id),90,Vector2.RIGHT,.35);game.sound('signature_blast')
-	b.stage='recovery';b.clock=1.8;game.boss_warning=''
+	game.camera_director.impulse(b.origin,.31)
+	game.vfx.event('power_burst',b.origin,Fx.COLOR[Fx.material_for(id)],65,Vector2.RIGHT,.35);game.sound('signature_blast')
+	b.stage='recovery';b.clock=b.recovery_delay();game.boss_warning=''
 func pulse(e:Dictionary):
 	var b=game.united.bosses
 	for i in range(5):game.shoot(e.pos,Vector2.from_angle(i*TAU/5+e.sig_index*.29),b.touch_damage(e)*.6,true,240,3.4,'sig_storm_spiral')
 	e.sig_index+=1;e.sig_left-=1;b.clock=.22
-	if e.sig_left<=0:b.stage='recovery';b.clock=2.2
+	if e.sig_left<=0:b.stage='recovery';b.clock=b.recovery_delay()
 func draw():
 	var b=game.united.bosses
 	if b.stage!='windup' or not owns(b.attack):return
-	for ray in rays(b.attack):preload('res://scripts/combat/attack_art.gd').trajectory(game,ray.at,ray.at+ray.dir*570,game.run_time,color(b.attack))
-	if b.attack=='storm_spiral':game.draw_arc(b.origin,120,0,TAU,32,Color('#FFD166'),4,true)
+	for ray in rays(b.attack):
+		var length=minf(790.,ray.speed*3.8)
+		Fx.dash(game,ray.at,ray.at+ray.dir*length,12,Fx.material_for(b.attack),clampf(1.-b.clock/1.8,0.,1.))
+	if b.attack=='storm_spiral':Fx.field(game,b.origin,120,1.8-b.clock,1.8,Fx.VOLT)

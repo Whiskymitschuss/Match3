@@ -6,6 +6,7 @@ var hero=0
 var slot='weapon'
 var page=0
 var busy=false
+var pack:Control
 var error=''
 var save_path=''
 var return_to_home=false
@@ -25,13 +26,11 @@ func transact(kind:String,id:String='',serial:int=-1) -> bool:
 	if busy or not enter():return false
 	var before=game.saved.duplicate(true);var ok=false
 	match kind:
-		'open':ok=not C.open_case(game.saved,id).is_empty()
+		'draw':ok=not C.draw_card(game.saved).is_empty()
+		'buy':ok=C.buy_item(game.saved,id)
+		'parts':ok=C.salvage(game.saved)
 		'ack':ok=C.acknowledge(game.saved,serial)
 		'upgrade':ok=C.upgrade(game.saved,id)
-		'skin_buy':
-			var d=C.catalog().items.get(id,{})
-			if d.get('slot','')=='skin' and not game.saved.collection.levels.has(id) and game.saved.meta.coins>=int(d.get('price',300)):
-				game.saved.meta.coins-=int(d.get('price',300));game.saved.collection.levels[id]=1;ok=true
 		'equip':ok=C.equip(game.saved,game.characters[hero].id,id)
 		'off':
 			if slot!='weapon' and game.saved.collection.heroes.has(game.characters[hero].id):
@@ -56,7 +55,7 @@ func show(index:int=-1,category:String='weapon',offset:int=0):
 	game.backdrop('MAYHEM GARAGE','%s / %d STUDIO-COINS / %d WERKSTATTTEILE' % [character.name,game.saved.meta.coins,state.parts])
 	game.UISkin.panel(game,Rect2(90,240,630,680),Color(character.color))
 	game.portrait(Vector2(115,270),hero,1.5,'wardrobe')
-	text(character.name+(' / DEINE CREW' if owned_hero else ' / CREW-CASE BENÖTIGT'),Vector2(115,845),570,30,Color(character.color))
+	text(character.name+(' / DEINE CREW' if owned_hero else ' / KARTE FEHLT'),Vector2(115,845),570,30,Color(character.color))
 	text('Deko gilt für alle Fighter' if slot=='deco' else 'Dein Look / Ausrüstung gilt ab Run-Start',Vector2(115,895),570,21)
 	button('‹',Vector2(105,245),Vector2(90,80),func():show(posmod(hero-1,game.characters.size()),slot))
 	button('›',Vector2(610,245),Vector2(90,80),func():show(posmod(hero+1,game.characters.size()),slot))
@@ -76,18 +75,20 @@ func show(index:int=-1,category:String='weapon',offset:int=0):
 		image_item(id,Rect2(x+90,430,150,120))
 		text(d.name,Vector2(x+18,550),295,30,Color(d.color))
 		text(d.description,Vector2(x+18,605),295,23)
-		text(('WERKSTATTRANG %d / 5' % rank if d.ranked else 'REIN OPTISCH') if rank>0 else ('FUNDORT: '+C.catalog().cases[d.case].name),Vector2(x+18,695),295,21,game.TEAL)
+		text(('WERKSTATTRANG %d / 5' % rank if d.ranked else 'REIN OPTISCH') if rank>0 else ('DEKO-SHOP' if d.slot=='deco' else 'DIREKTKAUF'),Vector2(x+18,695),295,21,game.TEAL)
 		var label='AKTIV' if equipped else ('AUSRÜSTEN' if rank>0 and compatible and owned_hero else ('KLASSENBINDUNG' if not compatible else 'GESPERRT'))
 		var b=button(label,Vector2(x+15,740),Vector2(300,75),func():
 			if transact('equip',id):game.sound('garage_equip')
 			show(hero,slot,page))
 		b.disabled=equipped or rank==0 or not compatible or not owned_hero
-		if d.slot=='skin' and rank==0:
+		if rank==0 and d.slot=='deco':
+			button('ZUM DEKO-SHOP',Vector2(x+15,825),Vector2(300,75),func():game.reward_hub.show('shop'))
+		if rank==0 and d.slot!='deco':
 			var buy=button('KAUFEN / %d COINS' % int(d.get('price',300)),Vector2(x+15,825),Vector2(300,75),func():
-				if transact('skin_buy',id):game.sound('skin_equip')
+				if transact('buy',id):game.sound('skin_equip')
 				show(hero,slot,page))
 			buy.disabled=game.saved.meta.coins<int(d.get('price',300))
-		if d.ranked:
+		if d.ranked and rank>0:
 			var cost=int(C.catalog().upgrade_costs[maxi(0,mini(3,rank-1))]);var upgrade=button('RANG 5 MAX' if rank>=5 else '%d TEILE AUFRÜSTEN' % cost,Vector2(x+15,825),Vector2(300,75),func():
 				if transact('upgrade',id):game.sound('garage_upgrade')
 				show(hero,slot,page))
@@ -100,90 +101,93 @@ func show(index:int=-1,category:String='weapon',offset:int=0):
 	button('‹',Vector2(1170,965),Vector2(100,85),func():show(hero,slot,page-1)).disabled=page<=0
 	text('%d / %d' % [page+1,pages],Vector2(1310,989),110,28,game.GOLD)
 	button('›',Vector2(1420,965),Vector2(100,85),func():show(hero,slot,page+1)).disabled=page>=pages-1
-	button('CASES',Vector2(1560,965),Vector2(260,85),cases)
+	button('KARTEN',Vector2(1560,965),Vector2(260,85),cards)
+	button('20 COINS FÜR 20 TEILE',Vector2(1330,78),Vector2(485,85),func():transact('parts');show(hero,slot,page)).disabled=game.saved.meta.coins<20
 	if error!='':text(error,Vector2(110,925),1500,23,Color('#FF4757'))
-func cases():
-	if not enter():return
-	busy=false
+func cards_from_home():
+	return_to_home=true;hero=game.selected;cards()
+func make_pack(id:String='',active:bool=false):
+	pack=preload('res://scripts/ui/fighter_pack.gd').new()
+	pack.name='FighterPack';pack.garage=self;pack.revision=game.ui_revision;pack.fighter=id
+	pack.can_tear=active;pack.size=Vector2(480,628);pack.position=Vector2(202,257)
+	game.ui_root.add_child(pack)
+func cards():
+	if not enter() or busy:return
 	if not game.saved.collection.pending.is_empty():reveal();return
-	game.backdrop('MAYHEM CASES','ERSPIELBAR / %d STUDIO-COINS / %d TEILE / %d ÖFFNUNGEN' % [game.saved.meta.coins,game.saved.collection.parts,game.saved.collection.opened])
-	var ids=['crew','arsenal','style']
-	for i in range(3):
-		var id:String=ids[i];var d=C.catalog().cases[id];var x=100+i*585;var ticket=int(game.saved.collection.tickets[id]);var complete=id=='crew' and game.saved.collection.heroes.size()==C.HEROES.size()
-		game.UISkin.panel(game,Rect2(x,245,550,675),Color(d.color))
-		var texture=AtlasTexture.new();texture.atlas=Art.CASES;texture.region=Art.case_region(id);game.UISkin.image(game,texture,Rect2(x+25,280,500,245))
-		text(d.name,Vector2(x+25,535),500,42,Color(d.color))
-		text('Crew vollständig: Duplikate geben Teile.' if complete else d.description,Vector2(x+25,600),500,25)
-		text('TICKETS: %d / PREIS: %d STUDIO-COINS' % [ticket,d.price],Vector2(x+25,700),500,24,game.GOLD)
-		var progress=C.case_progress(game.saved,id)
-		text('NEUER FIGHTER IN MAX. %d %s' % [progress.guarantee,'CASE' if progress.guarantee==1 else 'CASES'] if id=='crew' and progress.guarantee>0 else ('NOCH %d COINS BIS ZUM CASE' % progress.needed if not progress.ready else 'BEREIT / DEIN FUND BLEIBT DAUERHAFT'),Vector2(x+25,665),500,21,game.TEAL)
-		button('INHALTE & CHANCEN',Vector2(x+25,750),Vector2(500,65),func():chances(id))
-		var open=button('GRATISTICKET ÖFFNEN' if ticket>0 else 'ÖFFNEN / %d COINS' % d.price,Vector2(x+25,835),Vector2(500,70),func():open_case(id),Color(d.color).darkened(.65))
-		open.disabled=(ticket<=0 and game.saved.meta.coins<d.price) or (complete and ticket<=0)
-	button('HAUPTMENÜ',Vector2(100,965),Vector2(350,85),game.main_menu)
-	button('INVENTAR',Vector2(490,965),Vector2(430,85),func():show(game.selected))
-	button('LETZTE FUNDE',Vector2(960,965),Vector2(400,85),history)
-	button('AUFTRÄGE',Vector2(1400,965),Vector2(420,85),func():game.reward_hub.show())
-	if error!='':text(error,Vector2(110,925),1600,24,Color('#FF4757'))
-func chances(id:String,offset:int=0):
-	if not enter():return
-	var entries=C.candidates(game.saved,id);var pages=maxi(1,ceili(entries.size()/10.0));offset=clampi(offset,0,pages-1)
-	game.backdrop(C.catalog().cases[id].name+' / CHANCEN','Tatsächliche Einzelchancen / Duplikate: Standard20, Selten35, Episch60 Teile')
-	var source=C.catalog().heroes if id=='crew' else C.catalog().items
-	if id=='crew':text('Crew vollständig: Alle weiteren Funde geben Werkstattteile.' if game.saved.collection.heroes.size()==C.HEROES.size() else 'Neuer Fighter spätestens nach %d weiteren Crew-Cases, solange noch einer fehlt.' % (3-game.saved.collection.pity),Vector2(120,245),1650,29,game.TEAL)
-	for i in range(offset*10,mini(entries.size(),offset*10+10)):
-		var e=entries[i];var x=110+(i%2)*865;var y=330+((i%10)/2)*115;var owned=game.saved.collection.heroes.has(e.id) if id=='crew' else game.saved.collection.levels.has(e.id)
-		game.UISkin.panel(game,Rect2(x,y,815,100))
-		text('%s / %.2f %%\n%s' % [source[e.id].name,e.chance*100,'BEREITS VORHANDEN → TEILE' if owned else source[e.id].rarity],Vector2(x+20,y+12),775,27,game.GOLD if owned else Color.WHITE)
-	button('ZURÜCK',Vector2(100,965),Vector2(350,85),cases)
-	button('VORHERIGE',Vector2(850,965),Vector2(420,85),func():chances(id,offset-1)).disabled=offset<=0
-	button('NÄCHSTE',Vector2(1310,965),Vector2(500,85),func():chances(id,offset+1)).disabled=offset>=pages-1
-func open_case(id:String) -> bool:
-	if not transact('open',id):cases();return false
-	game.sound('case_open');busy=true
-	if game.test_mode or game.saved.settings.get('reduced_motion',false):reveal();return true
-	game.backdrop('DEIN FUND WARTET','Der nächste Baustein für deine Mayhem-Sammlung.')
-	var fx=Control.new();fx.set_script(preload('res://scripts/ui/case_opening.gd'));fx.garage=self;fx.case_id=id;fx.revision=game.ui_revision;fx.mouse_filter=Control.MOUSE_FILTER_IGNORE;game.ui_root.add_child(fx)
-	button('ÜBERSPRINGEN',Vector2(1310,965),Vector2(500,85),reveal)
+	var owned=game.saved.collection.heroes
+	var goal=C.card_goal(game.saved)
+	game.backdrop('KÄMPFERKARTEN','%d / 15 KÄMPFER   ·   %d STUDIO-COINS' % [owned.size(),game.saved.meta.coins])
+	button('CHANCEN',Vector2(1030,72),Vector2(340,90),odds)
+	button('GARAGE',Vector2(1400,72),Vector2(410,90),func():show(hero))
+	if goal.missing>0:
+		make_pack('',goal.ready)
+		var b=button('ÖFFNEN   /   100 STUDIO-COINS' if goal.ready else 'NOCH %d COINS' % goal.needed,Vector2(142,913),Vector2(600,95),open_pack)
+		b.disabled=not goal.ready
+		if goal.ready:game.UISkin.primary(b)
+	else:
+		make_pack(game.characters[hero].id)
+		game.UISkin.heading(game,'ALLE 15 GESAMMELT',Vector2(210,919),53,game.GOLD)
+	for i in C.HEROES.size():
+		var id=C.HEROES[i];var tint=C.TINT[C.rarity(id)]
+		var at=Vector2(815+(i%5)*202,239+(i/5)*218)
+		var tile=button('',at,Vector2(187,203),func():game.character_select(i))
+		tile.name='Card_'+id;tile.icon=null
+		var face=game.UISkin.Face.mount(game,tile,Rect2(7,7,173,149),0,game.UISkin.Face.FACES.find(id),tint)
+		var unlocked=owned.has(id)
+		if not unlocked:
+			face.modulate=Color(.47,.43,.57)
+			game.UISkin.image(game,game.UISkin.Icons.get_icon('lock'),Rect2(at+Vector2(12,104),Vector2(45,45)))
+		var title=game.label_at(id.to_upper(),Vector2(1,160),27,tint,tile)
+		title.add_theme_font_override('font',game.UISkin.HEADING);title.size.x=183;title.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
+	game.label_at('100 Studio-Coins   /   Neuer Kämpfer mit Startwaffe' if goal.missing>0 else 'Tippe auf eine Karte, um deinen Kämpfer zu wählen.',Vector2(815,900),27,game.TEAL)
+	button('ZURÜCK',Vector2(815,956),Vector2(370,88),leave)
+	button('COINS VERDIENEN',Vector2(1200,956),Vector2(610,88),func():game.reward_hub.show())
+	if error!='':text(error,Vector2(110,1016),740,22,Color('#FF6577'))
+func odds():
+	game.backdrop('ZIEHCHANCEN','Nur fehlende Karten sind im Päckchen. Innerhalb einer Stufe ist jede Karte gleich wahrscheinlich.')
+	var tiers=C.odds(game.saved)
+	var i=0
+	for key in tiers:
+		var d=tiers[key];var x=102+i*434;var tint=C.TINT[key]
+		game.UISkin.panel(game,Rect2(x,270,403,520),tint)
+		game.UISkin.heading(game,key,Vector2(x+34,296),46,tint)
+		game.UISkin.heading(game,('%.2f %%' % (100*d.chance)).replace('.',','),Vector2(x+34,379),65)
+		text('Vollständig' if d.ids.is_empty() else '\n'.join(d.ids).to_upper(),Vector2(x+34,503),340,30,tint)
+		i+=1
+	text('Ist eine Stufe komplett, verteilen sich die Chancen auf die übrigen Stufen. Studio-Coins bekommst du für Runs, Ziele und Weltabschlüsse.',Vector2(110,831),1660,28)
+	button('ZURÜCK',Vector2(105,947),Vector2(410,90),cards)
+func open_pack() -> bool:
+	if busy or not is_instance_valid(pack) or pack.revision!=game.ui_revision or not pack.can_tear:return false
+	if not transact('draw'):cards();return false
+	busy=true;game.sound('case_open')
+	for child in game.ui_root.get_children():
+		if child is Button:child.disabled=true
+	game.ui_back_action=reveal
+	pack.unfold(game.saved.collection.pending.id)
 	return true
 func reveal():
-	busy=false;game.sound('case_reveal')
-	# Acknowledging clears the saved dictionary in place. Button callbacks must
-	# retain an independent receipt for their destination and repeat-tap handling.
-	var r:Dictionary=game.saved.collection.pending.duplicate(true)
-	if r.is_empty():cases();return
-	var d=C.catalog().heroes[r.id] if r.hero else C.catalog().items[r.id]
-	game.backdrop('DUPLIKAT / +%d TEILE' % r.parts if r.duplicate else ('NEUER FIGHTER!' if r.hero else 'NEUER FUND!'),C.catalog().cases[r.case].name+' / '+d.rarity)
-	game.UISkin.panel(game,Rect2(100,245,1720,675),Color('#FFD166') if not r.duplicate else Color('#795396'))
-	if r.hero:
-		for i in range(game.characters.size()):
-			if game.characters[i].id==r.id:hero=i;game.portrait(Vector2(180,270),i,1.6);break
-	else:image_item(r.id,Rect2(200,330,500,400))
-	text(d.name,Vector2(850,330),850,64,game.GOLD)
-	text(('Bereits in deiner Sammlung. +%d Werkstattteile für dauerhafte Upgrades.' % r.parts) if r.duplicate else ('Fighter und passende Startwaffe sind dauerhaft freigeschaltet.' if r.hero else d.description),Vector2(850,460),850,34)
-	text('Der Fund gehört dauerhaft dir.\n%d STUDIO-COINS / %d TEILE' % [game.saved.meta.coins,game.saved.collection.parts],Vector2(850,670),850,29,game.TEAL)
-	game.ui_back_action=func():
-		if transact('ack','',r.serial):cases()
-		else:reveal()
-	game.ui_back_priority=3
-	button('WEITERE CASES',Vector2(100,965),Vector2(720,85),func():
-		if transact('ack','',r.serial):cases()
-		else:reveal())
-	button('ZUM INVENTAR',Vector2(950,965),Vector2(870,85),func():
-		if transact('ack','',r.serial):show(hero,'weapon' if r.hero else d.slot)
-		else:reveal())
-	if error!='':text(error,Vector2(110,925),1600,24,Color('#FF4757'))
-func history(offset:int=0):
 	if not enter():return
-	var entries=game.saved.collection.history;var pages=maxi(1,ceili(entries.size()/8.0));offset=clampi(offset,0,pages-1)
-	game.backdrop('DEINE LETZTEN FUNDE','Öffnungsbelege / lokal gespeichert')
-	if entries.is_empty():text('Noch keine Cases geöffnet. Spiele Runs und verdiene Studio-Coins oder Weltbelohnungen!',Vector2(120,350),1600,32,game.GOLD)
-	for i in range(offset*8,mini(entries.size(),offset*8+8)):
-		var e=entries[i];var d=C.catalog().heroes[e.id] if e.hero else C.catalog().items[e.id]
-		text('#%d / %s / %s' % [e.serial,d.name,('+%d TEILE' % e.parts) if e.duplicate else 'NEU'],Vector2(130,280+(i%8)*80),1600,32,game.TEAL if not e.duplicate else game.GOLD)
-	button('ZURÜCK',Vector2(100,965),Vector2(450,85),cases)
-	button('VORHERIGE',Vector2(850,965),Vector2(420,85),func():history(offset-1)).disabled=offset<=0
-	button('NÄCHSTE',Vector2(1310,965),Vector2(500,85),func():history(offset+1)).disabled=offset>=pages-1
+	busy=false
+	var r=game.saved.collection.pending
+	if r.is_empty():cards();return
+	var i=C.HEROES.find(r.id);var c=game.characters[i];var tier=C.rarity(c.id);var tint=C.TINT[tier]
+	game.sound('case_reveal')
+	game.backdrop('NEU IN DEINER CREW','%d / 15 KÄMPFER   ·   %d STUDIO-COINS' % [game.saved.collection.heroes.size(),game.saved.meta.coins])
+	make_pack(c.id)
+	game.UISkin.heading(game,tier,Vector2(853,265),45,tint)
+	game.UISkin.heading(game,c.name,Vector2(845,312),106)
+	text(c.description,Vector2(855,457),885,32)
+	game.UISkin.heading(game,game.weapon_data[c.weapon].name+'   /   '+game.hero_ability.data[c.id].name,Vector2(855,560),39,tint)
+	text(game.hero_ability.data[c.id].description,Vector2(855,631),895,29)
+	game.UISkin.primary(button('KÄMPFER WÄHLEN',Vector2(850,821),Vector2(845,105),func():accept_card(r.serial,i)))
+	var close=func():accept_card(r.serial,-1)
+	button('ZUM ALBUM',Vector2(850,951),Vector2(845,88),close)
+	game.ui_back_action=close
+	if error!='':text(error,Vector2(110,943),705,25,Color('#FF6577'))
+func accept_card(serial:int,index:int):
+	if not transact('ack','',serial):reveal();return
+	if index<0:cards();return
+	hero=index;game.selected=index;game.character_select(index)
 
 func button(caption:String,at:Vector2,dimensions:Vector2,action:Callable,color:Color=Color('#2F2044')) -> Button:
 	# Touch also emits mouse events. Change pages after that dispatch has finished,

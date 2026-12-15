@@ -107,6 +107,7 @@ func run():
 	fresh();g.wave_number=10;g.arena_events.update(60);check(not g.arena_events.active,'No extra event during boss')
 	fresh();g.remaining=.001;g._physics_process(.01);check(g.run_waves==1,'Actual wave completion increments quest count')
 	g.state=g.State.COMBAT
+	g.spawn_enemy('grunt');g.enemies.back().pos=g.player.position+Vector2.RIGHT*125
 	for i in range(3):g.hero_ability.clear();g.hero_ability.activate()
 	g.kills=100;g.finish(false)
 	check(g.saved.meta.daily.kills==100 and g.saved.meta.daily.skills==3 and g.saved.meta.daily.waves==1,'Finished run records real mission counters')

@@ -1,4 +1,5 @@
 extends RefCounted
+const Fx=preload('res://scripts/combat/attack_fx.gd')
 # Six optional arena tools. The same frozen geometry draws warnings and resolves hits.
 const IDS=['gardens','frost','storm','crystal','carnival','void']
 var owner_ref:WeakRef
@@ -171,16 +172,12 @@ func draw():
 		game.draw_circle(warmth_at,float(data.frost.radius),Color(1,.6,.25,.10));game.draw_arc(warmth_at,float(data.frost.radius),0,TAU,48,Color('#FFBF69'),3,true)
 	for h in hazards:
 		var tint=game.TEAL if h.friendly else (Color('#FF6370') if h.resolved else game.GOLD)
+		var k=Fx.SURF if h.friendly else Fx.material_for(game.arena_id)
 		if h.shape=='beam':
-			var side:Vector2=Vector2(h.a).direction_to(h.b).orthogonal()*float(h.width)*.5
-			var polygon=PackedVector2Array([h.a+side,h.b+side,h.b-side,h.a-side])
-			game.draw_colored_polygon(polygon,Color(tint,.30 if h.resolved else .13));game.draw_polyline(PackedVector2Array([h.a+side,h.b+side,h.b-side,h.a-side,h.a+side]),tint,3,true)
-			for end in [h.a,h.b]:game.draw_arc(end,float(h.width)*.5,0,TAU,24,tint,3,true)
-		else:
-			if h.shape=='ring':
-				game.draw_arc(h.at,(float(h.radius)+float(h.inner))*.5,0,TAU,64,Color(tint,.15),float(h.radius)-float(h.inner),true)
-				game.draw_arc(h.at,h.inner,0,TAU,40,game.TEAL,4,true);draw_text(h.at+Vector2(0,8),'INNEN SICHER',game.TEAL,19)
-			else:game.draw_circle(h.at,h.radius,Color(tint,.25 if h.resolved else .1))
-			game.draw_arc(h.at,h.radius,0,TAU,48,tint,4,true)
+			Fx.dash(game,h.a,h.b,h.width*.5,k,clampf(h.age/h.warm,0.,1.),h.resolved)
+		elif h.shape=='ring':
+			Fx.crescent(game,h.at,(h.radius+h.inner)*.5,(h.radius-h.inner)*.5,0,TAU,k,1. if h.resolved else .69,Fx.time(game))
+			draw_text(h.at+Vector2(0,8),'INNEN SICHER',game.TEAL,19)
+		else:Fx.field(game,h.at,h.radius,h.age,h.warm,k)
 		var value='IMPULS' if h.resolved else ('HILFE %.1f s' if h.friendly else 'GEFAHR %.1f s') % maxf(0,float(h.warm)-float(h.age))
 		draw_text(h.at+Vector2(0,-(float(h.radius) if h.shape!='beam' else 85)-20),value,tint)

@@ -12,38 +12,58 @@ func fresh() -> Dictionary:return {'collection':C.defaults(),'meta':R.defaults()
 func run():
 	var s=fresh();s.collection.seed=17018
 	check(s.collection.heroes==['bruiser','sparky'] and s.collection.levels=={'hammer':1,'blaster':1},'Starter heroes and blueprints only')
-	check(C.catalog().heroes.size()==14 and C.catalog().items.size()==39,'Catalog has fourteen unlockable heroes and 39 real items')
-	for id in ['crew','arsenal','style']:
-		check(s.collection.tickets[id]==0 and C.open_case(s,id).is_empty(),'Fresh player cannot open an unearned '+id+' case')
-		var sum=0.0
-		for item in C.candidates(s,id):sum+=item.chance
-		check(absf(sum-1)<.000001,'Real chances normalized '+id)
-	s.collection.tickets.crew=1 # Explicitly earned ticket fixture, never production defaults.
-	var same=s.duplicate(true);var first=C.open_case(s,'crew');var second=C.open_case(same,'crew')
-	check(first==second and s.collection.seed==same.collection.seed,'Persisted seed gives same result on same state')
-	check(first.hero and not first.duplicate and s.collection.heroes.has(first.id),'First crew ticket unlocks real hero')
-	check(s.collection.levels.has(C.STARTERS[first.id]),'Hero includes its starter blueprint')
-	check(s.collection.tickets.crew==0 and s.meta.coins==0,'Free ticket consumed without charging coins')
-	check(C.open_case(s,'crew').is_empty() and s.collection.opened==1,'Pending reveal blocks another draw')
-	check(not C.acknowledge(s,999) and C.acknowledge(s,first.serial),'Only matching receipt can be acknowledged')
-	check(not C.acknowledge(s,first.serial),'Receipt cannot be acknowledged twice')
-	check(C.open_case(s,'crew').is_empty(),'Insufficient wallet cannot pay for next case')
-	s.meta.coins=100;var paid=C.open_case(s,'crew')
-	check(not paid.is_empty() and s.meta.coins==0,'Exact paid case debit')
-	C.acknowledge(s,paid.serial)
-	check(C.open_case(s,'forged').is_empty() and s.meta.coins==0,'Unknown case rejected')
-	s=fresh();s.collection.tickets.crew=1;s.collection.heroes=C.HEROES.filter(func(id):return id!='steelfist');s.collection.pity=2
-	var pool=C.candidates(s,'crew')
-	check(pool.size()==1 and pool[0].id=='steelfist' and pool[0].chance==1,'Third-case guarantee targets only missing hero')
-	var reveal=C.open_case(s,'crew')
-	check(reveal.id=='steelfist' and s.collection.pity==0,'Guaranteed hero resets pity')
-	C.acknowledge(s,reveal.serial);s.collection.tickets.crew=1;var old=s.collection.heroes.size();var dup=C.open_case(s,'crew')
-	check(dup.duplicate and dup.parts>0 and s.collection.parts==dup.parts and s.collection.heroes.size()==old,'Duplicate becomes parts without duplicate roster entry')
-	s=fresh();s.collection.seed=18018;s.collection.tickets.crew=60
-	for i in range(60):
-		reveal=C.open_case(s,'crew');check(not reveal.is_empty(),'Crew progression draw '+str(i+1));C.acknowledge(s,reveal.serial)
-	check(s.collection.heroes.size()==15,'All fighters obtained within sixty crew openings')
-	check(s.collection.history.size()==20,'Opening journal retains bounded twenty receipts')
+	check(C.catalog().heroes.size()==15 and C.catalog().items.size()==39,'Full roster and equipment')
+	check(C.draw_card(s).is_empty() and not C.card_goal(s).ready,'Empty wallet cannot draw')
+	s.meta.coins=1400
+	var same=s.duplicate(true)
+	var odds=C.odds(s)
+	for tier in odds:check(is_equal_approx(odds[tier].chance,C.WEIGHTS[tier]/100.),'Exact odds '+tier)
+	for i in 13:
+		var old=s.collection.heroes.duplicate()
+		var receipt=C.draw_card(s)
+		check(C.draw_card(same)==receipt and not receipt.is_empty(),'Seeded draw '+str(i))
+		check(not old.has(receipt.id) and s.collection.heroes.has(receipt.id) and s.collection.levels.has(C.STARTERS[receipt.id]),'New fighter and weapon')
+		check(s.meta.coins==1400-(i+1)*100 and C.draw_card(s).is_empty(),'Only one charge while pending')
+		check(not C.acknowledge(s,-1) and C.acknowledge(s,receipt.serial) and C.acknowledge(same,receipt.serial),'Acknowledge once')
+	check(s.collection.heroes.size()==15 and s.collection.history.size()==13,'All fighters after 13 draws')
+	check(C.draw_card(s).is_empty() and s.meta.coins==100 and not C.card_goal(s).ready,'No spend after completion')
+	s=fresh();s.meta.coins=140
+	check(not C.buy_item(s,'unknown') and not C.buy_item(s,'hammer'),'Reject forged and owned item')
+	check(C.buy_item(s,'splitgun') and s.meta.coins==80 and not C.buy_item(s,'splitgun'),'Direct buy only once')
+	check(C.salvage(s) and s.meta.coins==60 and s.collection.parts==20,'Permanent parts still obtainable')
+	s.collection.heroes=C.HEROES.slice(0,14)
+	check(C.odds(s).NORMAL.chance==1.0 and C.odds(s).EPISCH.chance==0.,'Last card odds')
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 	s=fresh();s.collection.parts=190
 	for i in range(4):check(C.upgrade(s,'hammer'),'Actual weapon rank upgrade '+str(i+1))
 	check(s.collection.levels.hammer==5 and s.collection.parts==0,'Four upgrades reach rank5 with exact cost')
@@ -68,7 +88,7 @@ func run():
 	var dirty={'heroes':['forged','sparky','sparky'],'levels':{'hammer':999,'forged':5},'parts':-7,'pity':999,'seed':0,'tickets':{'crew':-1},'pending':{'id':'forged','case':'crew','hero':true}}
 	var clean=C.clean(dirty)
 	check(clean.heroes==['bruiser','sparky'] and clean.levels.hammer==5 and not clean.levels.has('forged'),'Corrupt and duplicate IDs sanitized')
-	check(clean.parts==0 and clean.pity==2 and clean.seed==1 and clean.tickets.crew==0 and clean.pending.is_empty(),'Invalid counters and pending receipt sanitized')
+	check(clean.parts==0 and clean.seed==1 and not clean.has('tickets') and clean.pending.is_empty(),'Legacy invalid counters sanitized')
 	var before=s.meta.coins
 	check(C.run_reward(s,'tutorial',10,1000,true)==0 and s.meta.coins==before,'Training cannot fund cases')
 	check(C.run_reward(s,'campaign',10,600,true)==80 and s.meta.coins==before+80,'Completed run funds permanent wallet')

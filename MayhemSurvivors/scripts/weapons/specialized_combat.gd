@@ -1,4 +1,5 @@
 extends RefCounted
+const Fx=preload('res://scripts/combat/attack_fx.gd')
 const Specs=preload('res://scripts/weapons/specializations.gd')
 var game:Node2D
 var fx:Array=[]
@@ -105,7 +106,4 @@ func projectile(shot:Dictionary,old:Vector2):
 func draw():
 	for e in fx:
 		var t:float=1-e.life/.4
-		game.draw_arc(e.pos,e.radius*(.3+.7*t),0,TAU,40,Color(e.color,1-t),5,true)
-		for i in range(6):
-			var dir=Vector2.from_angle(i*TAU/6)
-			game.draw_line(e.pos+dir*e.radius*t,e.pos+dir*(e.radius*t+12),Color(e.color,1-t),3,true)
+		Fx.eruption(game,e.pos,e.radius,Fx.hue(e.color),t)

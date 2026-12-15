@@ -1,4 +1,5 @@
 extends RefCounted
+const Fx=preload('res://scripts/combat/attack_fx.gd')
 # Gameplay geometry and warning geometry share one immutable snapshot.
 var game: Node2D
 var items:Array=[]
@@ -23,7 +24,7 @@ func update(dt: float):
 		var previous:float=h.age
 		h.age+=dt
 		if previous<h.warm and h.age>=h.warm:
-			if h.shape=='circle':game.vfx.explosion(h.pos,h.radius,Color('#FF7040'))
+			if h.shape=='circle':game.vfx.explosion(h.pos,h.radius,Fx.COLOR[Fx.RIFT] if h.get('hex',false) else Color('#FF7040'))
 			else:
 				var at:Vector2=h.rect.get_center()
 				if h.rect.size.x<h.rect.size.y:at.y=game.player.position.y
@@ -51,4 +52,4 @@ func draw():
 	var ink=preload('res://scripts/combat/attack_art.gd')
 	for h in items:
 		if h.shape=='lane':ink.lane(game,h.rect,h.age,h.warm)
-		else:ink.disc(game,h.pos,h.radius,h.age,h.warm)
+		else:Fx.field(game,h.pos,h.radius,h.age,h.warm,Fx.RIFT if h.get('hex',false) else Fx.MAGMA)

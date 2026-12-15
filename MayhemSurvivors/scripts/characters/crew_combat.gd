@@ -1,4 +1,5 @@
 extends RefCounted
+const Fx=preload('res://scripts/combat/attack_fx.gd')
 # Four additional classes share the existing projectile pool and visual budgets.
 const IDS=['viper','echo','nova','rivet']
 var owner_ref:WeakRef
@@ -96,16 +97,16 @@ func update(dt:float):
 func draw():
 	if sonic_flash>0:
 		var t=1-sonic_flash/.45
-		for i in range(3):game.draw_arc(game.player.position,40+180*t+i*15,0,TAU,40,Color(1,.72,.3,(1-t)*(.8-i*.2)),4-i,true)
+		Fx.crescent(game,game.player.position,40+180*t,21,0,TAU,Fx.SURF,1.-t,Fx.time(game))
 	if not cloud.is_empty():
-		var color=Color('#B2EB42');game.draw_circle(cloud.at,cloud.radius,Color(color,.14));game.draw_arc(cloud.at,cloud.radius,0,TAU,36,color,3,true)
-		for i in range(5):
-			var at:Vector2=cloud.at+Vector2.from_angle(i*TAU/5+game.run_time*.5)*float(cloud.radius)*.55
-			game.draw_circle(at,12+sin(game.run_time*3+i)*3,Color(color,.25))
-	for e in game.enemies:
-		if float(e.get('toxin_left',0))>0:game.draw_arc(e.pos+Vector2(0,9),e.radius+5,0,TAU,16,Color('#B2EB42'),2,true)
-	if shield>0:game.draw_arc(game.player.position,53,-PI/2,-PI/2+TAU*shield/35,36,Color('#FFE8A1'),5,true)
+		Fx.stamp(game,cloud.at,cloud.radius,Fx.TOXIN,Fx.frame(Fx.time(game)*.54),.53)
+		for e in game.enemies:
+			if float(e.get('toxin_left',0))>0:Fx.lance(game,e.pos+Vector2(0,-e.radius),-PI*.5,Fx.TOXIN,.53,.73)
+	if shield>0:Fx.crescent(game,game.player.position,53,9,-PI/2,-PI/2+TAU*shield/35,Fx.CRYO,.85,Fx.time(game))
 	if drone_left>0:
-		var at=drone_position();game.draw_line(at+Vector2(-26,-20),at+Vector2(26,-20),Color('#99FFFF'),3,true)
-		game.draw_circle(at+Vector2(-21,-20),10,Color('#263747'));game.draw_circle(at+Vector2(21,-20),10,Color('#263747'))
-		game.draw_rect(Rect2(at-Vector2(21,15),Vector2(42,30)),Color('#101522'));game.draw_rect(Rect2(at-Vector2(17,11),Vector2(34,22)),Color('#6EDDD2'));game.draw_circle(at+Vector2(0,-1),6,Color('#FFD166'))
+		var at=drone_position()
+		for side in [-1,1]:
+			var wing=at+Vector2(side*21,-10)
+			Fx.wake(game,wing,wing+Vector2(0,21),8,Fx.SURF,.88,Fx.time(game))
+			Fx.shard(game,wing,Vector2(side*20,-8),Vector2(3,10),Fx.CRYO,1.)
+		Fx.metal(game,at,18,Fx.SURF,0.,'drone')

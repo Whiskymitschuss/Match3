@@ -28,6 +28,8 @@ func _draw():
 	Ink.glyph(self,d.id,center-Vector2(0,8),25,color if ready or active else Color(color,.5))
 	var font=preload('res://assets/ui/fonts/BarlowCondensed-Bold.ttf')
 	var status='BEREIT' if ready else ('AKTIV' if active else '%.1f s' % a.cooldown)
+	if a.no_target>0:status='KEIN ZIEL'
+	if a.aim_finger>=0:status='ZIELEN'
 	if game.tutorial and game.tutorial.frozen():status='PAUSIERT'
 	draw_string(font,center+Vector2(-55,42),status,HORIZONTAL_ALIGNMENT_CENTER,110,22,Color.WHITE)
 	draw_string_outline(font,Vector2(5,178),d.name,HORIZONTAL_ALIGNMENT_CENTER,width-10,23,4,Color('#08121E'))

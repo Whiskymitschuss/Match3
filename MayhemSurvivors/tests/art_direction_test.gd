@@ -32,7 +32,7 @@ func run():
  for quality in ['LOW','HIGH']:
   g.saved.settings.reduced_motion=false;g.saved.settings.quality=quality;g.main_menu();await process_frame
   var bg=g.ui_root.get_node_or_null('FullBleedBackdrop')
-  check(bg!=null and bg.get_node('BackdropArt').texture.resource_path.ends_with('crew_workshop.svg') and bg.get_node('WorkshopFrame').texture.resource_path.ends_with('workshop_frame.svg'),'Menu uses the actual layered workshop '+quality)
+  check(bg!=null and bg.get_node('BackdropArt').texture.resource_path.ends_with('issue/cover.webp') and bg.get_node('InkFrame').texture.resource_path.ends_with('issue/ink.svg'),'Menu uses the matching layered comic cover '+quality)
   check(bg.mouse_filter==Control.MOUSE_FILTER_IGNORE and bg.foreground.mouse_filter==Control.MOUSE_FILTER_IGNORE and bg.picture.mouse_filter==Control.MOUSE_FILTER_IGNORE,'Both visual layers leave menu touch available '+quality)
   check(bg.motion==(quality=='HIGH'),'Parallax follows graphics quality '+quality)
  g.saved.settings.reduced_motion=true;g.main_menu();await process_frame;check(not g.ui_root.get_node('FullBleedBackdrop').motion,'Reduced motion stops both menu layers')

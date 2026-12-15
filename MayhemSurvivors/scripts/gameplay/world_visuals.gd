@@ -1,4 +1,5 @@
 extends RefCounted
+const Fx=preload('res://scripts/combat/attack_fx.gd')
 # Visual-only world renderer. It never changes enemies, collisions or gameplay RNG.
 const PACK=preload('res://assets/enemies/enemy_pack.png')
 const PACK_IDS={'bombling':0,'longshot':1,'hexling':2}
@@ -110,29 +111,12 @@ func boss_telegraph() -> Dictionary:
 func draw_telegraph():
 	var t=boss_telegraph()
 	if t.is_empty():return
-	var pulse=.5+.5*sin(game.run_time*18)
-	var color=Color('#FF594C')
 	if t.kind=='radial':
-		var radius=t.radius+36
-		game.draw_arc(t.origin,radius,0,TAU,64,Color(color,.5+.3*pulse),5,true)
-		game.draw_arc(t.origin,radius+12,0,TAU*t.progress,64,Color('#FFD166'),3,true)
-		for i in range(18):
+		for i in 18:
 			var dir=Vector2.from_angle(i*TAU/18)
-			var normal=dir.orthogonal()
-			var end=t.origin+dir*(radius+70)
-			game.draw_line(t.origin+dir*(t.radius+8),end,Color(color,.2+.3*t.progress),3,true)
-			game.draw_colored_polygon(PackedVector2Array([end+dir*10,end-dir*8+normal*6,end-dir*8-normal*6]),Color(color,.55+.3*pulse))
+			Fx.wake(game,t.origin+dir*t.radius,t.origin+dir*(t.radius+95),14,Fx.MAGMA,.42+.45*t.progress,Fx.time(game))
 	else:
-		var dir: Vector2=(t.target-t.origin).normalized()
-		var normal=dir.orthogonal()*t.radius
-		game.draw_colored_polygon(PackedVector2Array([t.origin+normal,t.target+normal,t.target-normal,t.origin-normal]),Color(color,.12+.09*pulse))
-		for side in [-1,1]:game.draw_line(t.origin+normal*side,t.target+normal*side,Color(color,.6),3,true)
-		game.draw_arc(t.target,t.radius,0,TAU,48,Color(color,.7),3,true)
-		var length: float=t.origin.distance_to(t.target)
-		for i in range(1,6):
-			var at: Vector2=t.origin+dir*(length*i/6)
-			game.draw_line(at-dir*10+dir.orthogonal()*10,at,Color('#FFD166'),3,true)
-			game.draw_line(at-dir*10-dir.orthogonal()*10,at,Color('#FFD166'),3,true)
+		Fx.dash(game,t.origin,t.target,t.radius,Fx.MAGMA,t.progress)
 
 func texture_for(e:Dictionary,guardian:bool,elite:bool) -> Texture2D:
 	if e.kind=='breaker_axel':return AXEL

@@ -94,14 +94,10 @@ static func claim(saved:Dictionary,id:String) -> bool:
 	if not eligible(saved,id):return false
 	var r=rewards()[id];var state=saved.collection
 	if saved.meta.coins>MAX_VALUE-int(r.coins) or saved.meta.earned>MAX_VALUE-int(r.coins) or state.parts>MAX_VALUE-int(r.parts):return false
-	for key in r.tickets:
-		if state.tickets[key]>MAX_VALUE-int(r.tickets[key]):return false
 	saved.meta.coins+=int(r.coins);saved.meta.earned+=int(r.coins);state.parts+=int(r.parts)
-	for key in r.tickets:state.tickets[key]+=int(r.tickets[key])
 	saved.world_progress.claimed.append(id)
 	return true
 static func reward_text(id:String) -> String:
 	if not ORDER.has(id):return ''
 	var r=rewards()[id];var result='%d Studio-Coins + %d Teile' % [r.coins,r.parts]
-	for key in r.tickets:result+=' + %d %s-Case' % [r.tickets[key],{'crew':'Crew','arsenal':'Arsenal','style':'Style'}[key]]
 	return result

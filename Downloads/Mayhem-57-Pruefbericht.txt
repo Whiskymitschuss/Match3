@@ -1,0 +1,35 @@
+MAYHEM SURVIVORS • 0.43.1-beta21 • Android 57
+com.rfworlds.mayhemsurvivors
+MayhemSurvivors-v0.43.1-beta21-store.aab
+SHA-256  1d0e1286442ca73222bf326cbb6e169e453d2991ac30e74e9cd0af531cb9cee2
+
+Google Play
+Bundletool und CRC bestanden. Signatur geprüft, gleiches Upload-Zertifikat wie Beta 17. Keine Internetberechtigung. Das Paket wurde noch nicht in der Play Console hochgeladen.
+
+Godot am Rechner
+Für die folgenden sieben Tests wurden die exportierten Spieldaten aus dem AAB entpackt und mit separaten Testskripten geladen. 586 Prüfungen bestanden.
+impact56_test 0 ['IMPACT56 RESULT 58 passed, 0 failed']
+boss_animation_test 0 ['BOSS ANIMATION RESULT 224 passed, 0 failed']
+comic57_test 0 ['COMIC57 RESULT 14 passed, 0 failed']
+card_navigation_test 0 ['CARD NAVIGATION RESULT 30 passed, 0 failed']
+feedback54_test 0 ['FEEDBACK RESULT 16 checks, 0 failed']
+abilities_test 0 ['ABILITIES RESULT 76 passed, 0 failed']
+first_arena_test 0 ['FIRST ARENA RESULT 168 passed, 0 failed; native_touch=false']
+
+Weitere Testläufe im Projekt (teilweise Überschneidung)
+comic57_test OK
+effects_test OK
+combat_identity_test OK
+abilities_test OK
+wow_effects_test OK
+steelfist_test OK
+twinkle_test OK
+kicksy_test OK
+starter_hud_test OK
+combat_visuals_test OK
+
+Grafiktest
+15 Kämpfer mit aktivierter Spezialfähigkeit in HIGH, MEDIUM und LOW. In LOW war reduzierte Bewegung eingeschaltet. 45 Bilder gerendert, keine Laufzeitfehler gemeldet. Die Darstellung auf einem Android-Gerät und die Bildrate im Langzeittest stehen noch aus.
+
+Vorschau
+Inszenierte Kämpfe in Godot mit Sparky, Steelfist, Frosty und Bruiser. Für das Video wurden 100 % Krit-Chance und 2,5-facher Schaden eingestellt. Musik und Ton wurden nachträglich gemischt. Diese Testwerte sind keine Änderung der Spielbalance.

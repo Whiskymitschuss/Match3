@@ -1,4 +1,6 @@
 extends RefCounted
+const Ink=preload('res://scripts/combat/comic_hit.gd')
+const Fx=preload('res://scripts/combat/attack_fx.gd')
 # Cosmetic-only, capped reused particle slots. Never reads or writes gameplay RNG.
 const SPLAT=preload('res://assets/effects/cartoon_splat.svg')
 const PROFILES={'LOW':{'particles':80,'stains':18,'events':8,'burst':2},'MEDIUM':{'particles':150,'stains':40,'events':16,'burst':4},'HIGH':{'particles':240,'stains':70,'events':24,'burst':6}}
@@ -81,9 +83,15 @@ func enemy_hit(enemy:Dictionary,critical:bool):
 	elif game.saved.settings.get('splatter',true):
 		burst(enemy.pos,color,limits().burst,'drop',120,true)
 		if critical:stain(enemy.pos,color,enemy.radius*.8)
-	if critical:event('impact_wave',enemy.pos,Color('#FFD166'),enemy.radius+26,Vector2.RIGHT,.26)
 	if critical:
-		event('critical',enemy.pos,Color('#FFD166'),58,Vector2.RIGHT,.3);game.sound('crit_punch')
+		var axis=game.player.position.direction_to(enemy.pos)
+		var contact=enemy.pos-Vector2(0,enemy.radius*.32)
+		var same=false
+		for e in events:
+			if e.kind=='critical' and e.life>e.full-.075 and e.pos.distance_squared_to(contact)<144:same=true;break
+		if not same:
+			event('critical',contact,Color('#FFDC04'),clampf(enemy.radius*1.65,60,109),axis,.36)
+			game.sound('crit_punch')
 func coin(pos:Vector2,amount:int):
 	var coins=preload('res://scripts/economy/coin_pickups.gd')
 	event('coin',pos,coins.COLORS[coins.tier(amount)],10+coins.tier(amount)*2,Vector2.RIGHT,.65)
@@ -169,14 +177,7 @@ func draw_floor():
 	for e in events:
 		if e.kind!='crack':continue
 		var alpha=minf(1,e.life*5)
-		if preload('res://scripts/combat/high_attack_waves.gd').enabled(game):
-			preload('res://scripts/combat/high_attack_waves.gd').radial(game,e.pos,e.radius,(1-e.life/e.full)*.34,0,Color(e.color,alpha));continue
-		for i in range(7):
-			var dir=Vector2.from_angle(i*TAU/7+e.phase)
-			var normal=dir.orthogonal()
-			var points=PackedVector2Array([e.pos+dir*12,e.pos+dir*e.radius*.45+normal*8,e.pos+dir*e.radius*.7-normal*5,e.pos+dir*e.radius])
-			game.draw_polyline(points,Color(.08,.1,.16,alpha*.7),5,true)
-			game.draw_polyline(points,Color(e.color,alpha*.7),2,true)
+		Fx.stamp(game,e.pos,e.radius,Fx.hue(e.color),15,alpha*.67)
 func draw_particles():
 	for p in particles:
 		if not p.active:continue
@@ -202,64 +203,29 @@ func draw_front():
 		var color=Color(e.color,alpha)
 		match e.kind:
 			'impact_wave','power_burst':
-				if e.kind=='impact_wave' and preload('res://scripts/combat/high_attack_waves.gd').enabled(game):
-					preload('res://scripts/combat/high_attack_waves.gd').radial(game,e.pos,e.radius,t*.34,0,Color(e.color));continue
-				var r:float=e.radius*(.2+.8*(1-pow(1-t,3)))
-				game.draw_arc(e.pos,r,0,TAU,32,Color(e.color,alpha*.65),2+alpha*3,true)
-				if e.kind=='impact_wave' and not game.saved.settings.get('reduced_motion',false):
-					var rays=8 if game.saved.settings.quality=='LOW' else 12
-					for i in range(rays):
-						var dir=Vector2.from_angle(i*TAU/rays+e.phase)
-						game.draw_line(e.pos+dir*r*.75,e.pos+dir*r*(1.12+.25*t),Color(e.color,alpha*.7),3,true)
+				Fx.eruption(game,e.pos,e.radius,Fx.hue(e.color),t)
 			'speed_slice':
 				var side:Vector2=e.direction.orthogonal()
 				for sign in [-1,1]:
 					var at:Vector2=e.pos+side*12*sign+e.direction*e.radius*t
 					game.draw_line(at,at+e.direction*e.radius*.7,color,2,true)
 			'muzzle':
-				var dir:Vector2=e.direction
-				var side=dir.orthogonal()
-				var r:float=e.radius*(1-t*.5)
-				game.draw_circle(e.pos,r*.8,Color(e.color,alpha*.08))
-				game.draw_colored_polygon(PackedVector2Array([e.pos-dir*6,e.pos+dir*10+side*r*.4,e.pos+dir*r,e.pos+dir*10-side*r*.4]),color)
-				game.draw_line(e.pos,e.pos+dir*r*.7,Color(1,1,.9,alpha),7,true)
+				var end=e.pos+e.direction*e.radius*(1.-t*.6)
+				Fx.lance(game,end,e.direction.angle(),Fx.hue(e.color),.79,alpha)
 			'explosion':
-				var radius:float=e.radius*(.25+.75*t)
-				for i in range(6):
-					var at:Vector2=e.pos+Vector2.from_angle(i*TAU/6+e.phase)*radius*.55
-					game.draw_circle(at,radius*.4,Color(e.color,alpha*.25))
-				game.draw_arc(e.pos,radius,0,TAU,40,color,5*alpha+1,true)
-				if t<.3:game.draw_circle(e.pos,radius*.35,Color(1,1,.85,alpha*.7))
+				Fx.eruption(game,e.pos,e.radius,Fx.hue(e.color),t)
 			'poof':
-				for i in range(5):
-					var dir=Vector2.from_angle(i*TAU/5+e.phase)
-					var at:Vector2=e.pos+dir*e.radius*(.3+.6*t)
-					game.draw_circle(at,e.radius*.18,Color(e.color,alpha*.32))
-					game.draw_line(at-dir*5,at+dir*5,Color(e.color,alpha*.75),3,true)
+				Fx.shatter(game,e.pos,e.radius,Fx.hue(e.color),t)
 			'coin':
-				var at:Vector2=e.pos-Vector2(0,16+sin(t*PI*.6)*35)
-				game.draw_circle(at,8,Color(.08,.1,.16,alpha))
-				game.draw_circle(at,e.radius*.6,color)
-				game.draw_line(at+Vector2(-2,-3),at+Vector2(2,-3),Color(1,1,.8,alpha),2,true)
-				game.draw_string_outline(ThemeDB.fallback_font,at+Vector2(11,6),'+'+str(e.amount),HORIZONTAL_ALIGNMENT_LEFT,-1,19,3,Color(.06,.08,.14,alpha))
-				game.draw_string(ThemeDB.fallback_font,at+Vector2(11,6),'+'+str(e.amount),HORIZONTAL_ALIGNMENT_LEFT,-1,19,color)
+				var at=e.pos-Vector2(0,16+(sin(t*PI*.6)*35 if Fx.moving(game) else 0.))
+				game.draw_texture_rect(Ink.CREDIT,Rect2(at-Vector2(12,13),Vector2(24,26)),false,color)
+				Ink.word(game,'+'+str(e.amount),at+Vector2(36,0),17,0,alpha)
 			'hero_signature':preload('res://scripts/combat/hero_sigils.gd').draw(game,e,t,alpha)
-			'critical':
-				for i in range(8):
-					var dir=Vector2.from_angle(i*TAU/8+.4)
-					game.draw_line(e.pos+dir*12,e.pos+dir*e.radius*(.6+.3*t),color,3*alpha+1,true)
-				game.draw_circle(e.pos,4*alpha,Color(1,1,.85,alpha))
+			'critical':Ink.strike(game,e,t)
 			'sweep','slash':
-				if e.kind=='slash' and preload('res://scripts/combat/high_attack_waves.gd').enabled(game):
-					preload('res://scripts/combat/high_attack_waves.gd').cleave(game,e.pos,e.radius,e.direction.angle(),t,Color(e.color));continue
-				var angle:float=e.direction.angle()
-				game.draw_arc(e.pos,e.radius*(.6+.4*t),angle-1.2+t,angle+.8+t,24,Color(e.color,alpha*.3),13,true)
-				game.draw_arc(e.pos,e.radius*(.6+.4*t),angle-1+t,angle+.6+t,24,color,4,true)
+				Fx.slash(game,e.pos,e.radius,e.direction.angle(),t,Fx.hue(e.color))
 			'electric':
 				var dir:Vector2=e.direction.orthogonal()
-				for sign in [-1,1]:
-					var points=PackedVector2Array([e.pos,e.pos+dir*e.radius*.4*sign+e.direction*12,e.pos+dir*e.radius*.6*sign-e.direction*9,e.pos+dir*e.radius*sign])
-					game.draw_polyline(points,Color(e.color,alpha*.3),8,true)
-					game.draw_polyline(points,color,2,true)
+				Fx.wake(game,e.pos-dir*e.radius,e.pos+dir*e.radius,17,Fx.VOLT,alpha,Fx.time(game))
 			_:
-				game.draw_arc(e.pos,e.radius*(.4+.6*t),0,TAU,24,color,3,true)
+				Fx.eruption(game,e.pos,e.radius,Fx.hue(e.color),t)

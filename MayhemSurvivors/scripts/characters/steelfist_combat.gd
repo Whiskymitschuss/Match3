@@ -1,4 +1,5 @@
 extends RefCounted
+const Fx=preload('res://scripts/combat/attack_fx.gd')
 const Specs=preload('res://scripts/weapons/specializations.gd')
 var game:Node2D
 var data:Dictionary
@@ -96,21 +97,12 @@ func draw_floor():
 	if not active():return
 	for sweep in sweeps:
 		var alpha:float=sweep.life/.3
-		game.draw_arc(sweep.pos,sweep.radius,sweep.angle-PI*.5,sweep.angle+PI*.5,30,Color(.36,.86,1,alpha*.7),5,true)
-		if sweep.double_hit:game.draw_arc(sweep.pos,sweep.radius-16,sweep.angle-PI*.5,sweep.angle+PI*.5,30,Color(1,.62,.11,alpha*.8),6,true)
+		Fx.crescent(game,sweep.pos,sweep.radius*.86,17,sweep.angle-PI*.5,sweep.angle+PI*.5,Fx.SURF,alpha,Fx.time(game))
+		if sweep.double_hit:Fx.crescent(game,sweep.pos,sweep.radius*.68,12,sweep.angle-PI*.5,sweep.angle+PI*.5,Fx.MAGMA,alpha,Fx.time(game))
 	for wave in pressure:
-		var progress=1-wave.life/1.1
-		game.draw_circle(wave.pos,wave.radius*progress,Color(.35,.85,1,wave.life*.08))
-		for j in range(3):game.draw_arc(wave.pos,wave.radius*clampf(progress*1.6-j*.15,0,1),0,TAU,48,Color(.45,.9,1,wave.life*(.6-j*.15)),5,true)
-		var jets=6 if game.saved.settings.quality=='LOW' else 12
-		for j in range(jets):
-			var dir=Vector2.from_angle(j*TAU/jets);var at:Vector2=wave.pos+dir*wave.radius*.55
-			game.draw_line(at,at-Vector2(0,80*progress),Color(.85,.97,1,wave.life*.5),10,true)
-			game.draw_circle(at-Vector2(0,80*progress),14+20*progress,Color(.85,.97,1,wave.life*.17))
+		var progress=clampf(1-wave.life/1.1,0.,1.)
+		Fx.eruption(game,wave.pos,wave.radius,Fx.SURF,progress)
+		if Fx.high(game):Fx.plume(game,wave.pos,wave.radius*.7,Fx.SURF,progress)
 	for e in game.enemies:
-		if float(e.get('steel_stun',0))<=0:continue
-		var at:Vector2=e.pos-Vector2(0,e.radius+16)
-		game.draw_arc(at,15,0,TAU,18,Color('#5DDCFF'),2,true)
-		for i in range(3):game.draw_circle(at+Vector2.from_angle(game.animation_clock*3+i*TAU/3)*15,3,Color('#FFD166'))
-	if buff_left>0:
-		game.draw_arc(game.player.position,48,game.animation_clock*3,game.animation_clock*3+PI*1.5,24,Color('#5DDCFF'),3,true)
+		if float(e.get('steel_stun',0))>0:Fx.stunned(game,e)
+	if buff_left>0:Fx.crescent(game,game.player.position,48,8,Fx.time(game)*3,Fx.time(game)*3+PI*1.5,Fx.SURF,.82,Fx.time(game))

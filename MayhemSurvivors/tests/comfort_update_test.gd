@@ -33,9 +33,12 @@ func run():
 	g.saved.settings.touch_layout=Layout.defaults();g.saved.settings.touch_layout.left_handed=true;g.saved.settings.touch_layout.dynamic=false
 	g.start_run(true);g.begin_wave();var m=g.touch_geometry();touch(m.joy,2,true);drag(m.joy+Vector2(m.radius,0),2)
 	check(g.stick_id==2 and g.move_input.is_equal_approx(Vector2.RIGHT),'Actual fixed right-hand joystick drives the player')
+	g.spawn_enemy('grunt');g.enemies.back().pos=g.player.position+Vector2.RIGHT*140
 	var held=g.stick_id;touch(m.ability.get_center(),3,true)
+	check(g.stick_id==held and g.hero_ability.aim_finger==3,'Mirrored grenade can aim while moving')
+	touch(m.ability.get_center(),3,false)
 	check(g.stick_id==held and g.hero_ability.activations==1,'Second finger activates mirrored ability without stealing movement')
-	touch(m.ability.get_center(),3,false);touch(m.joy,2,false)
+	touch(m.joy,2,false)
 	check(g.stick_id==-1 and g.move_input==Vector2.ZERO,'Multitouch release resets input safely')
 	g.pause_game();g.main_menu();var pending=g.saved.active_run.duplicate(true)
 	g.touch_editor.show(g.main_menu);g.touch_editor.draft.size=1.15;g.touch_editor.leave()

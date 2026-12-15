@@ -49,6 +49,7 @@ static func sanitize(data:Dictionary,raw:String='',path:String='') -> Dictionary
 	result.endless_records=Endless.sanitize(data.get('endless_records'))
 	result.meta=Rewards.clean(data.get('meta'))
 	result.collection=Collection.clean(data.get('collection'))
+	result.meta.coins=mini(1000000000,result.meta.coins+Collection.legacy_credit(data.get('collection')))
 	if path!='' and not data.has('collection') and not FileAccess.file_exists(sidecar(path,'pre_garage')):backup(raw,sidecar(path,'pre_garage'))
 	for id in result.meta.owned:
 		if Collection.catalog().items.has(id):result.collection.levels[id]=1

@@ -32,7 +32,7 @@
       "arc"
     ],
     "unlock": {
-      "case": "crew"
+      "card": true
     }
   },
   {
@@ -50,7 +50,7 @@
       "orbit"
     ],
     "unlock": {
-      "case": "crew"
+      "card": true
     }
   },
   {
@@ -69,7 +69,7 @@
       "mop"
     ],
     "unlock": {
-      "case": "crew"
+      "card": true
     }
   },
   {
@@ -89,7 +89,7 @@
     ],
     "rarity": "EPISCH",
     "unlock": {
-      "case": "crew"
+      "card": true
     }
   },
   {
@@ -112,7 +112,7 @@
     "rarity": "EPISCH",
     "quote": "Wo rohe Kräfte sinnvoll walten, kann kein Rohr die Fresse halten!",
     "unlock": {
-      "case": "crew"
+      "card": true
     }
   },
   {
@@ -131,9 +131,9 @@
     "allowed_weapons": [
       "flamer"
     ],
-    "rarity": "EPISCH",
+    "rarity": "SELTEN",
     "unlock": {
-      "case": "crew"
+      "card": true
     }
   },
   {
@@ -152,9 +152,9 @@
     "allowed_weapons": [
       "cryo"
     ],
-    "rarity": "EPISCH",
+    "rarity": "SELTEN",
     "unlock": {
-      "case": "crew"
+      "card": true
     }
   },
   {
@@ -172,9 +172,9 @@
     "allowed_weapons": [
       "tesla"
     ],
-    "rarity": "EPISCH",
+    "rarity": "SELTEN",
     "unlock": {
-      "case": "crew"
+      "card": true
     }
   },
   {
@@ -193,9 +193,9 @@
     "allowed_weapons": [
       "lance"
     ],
-    "rarity": "EPISCH",
+    "rarity": "NORMAL",
     "unlock": {
-      "case": "crew"
+      "card": true
     }
   },
   {
@@ -213,9 +213,9 @@
     "allowed_weapons": [
       "chakram"
     ],
-    "rarity": "EPISCH",
+    "rarity": "LEGENDÄR",
     "unlock": {
-      "case": "crew"
+      "card": true
     }
   },
   {
@@ -233,9 +233,9 @@
     "allowed_weapons": [
       "blaster"
     ],
-    "rarity": "EPISCH",
+    "rarity": "NORMAL",
     "unlock": {
-      "case": "crew"
+      "card": true
     },
     "poison_duration": 3.0,
     "poison_dps": 2.0
@@ -256,9 +256,9 @@
     "allowed_weapons": [
       "splitgun"
     ],
-    "rarity": "EPISCH",
+    "rarity": "NORMAL",
     "unlock": {
-      "case": "crew"
+      "card": true
     }
   },
   {
@@ -277,9 +277,9 @@
       "arc",
       "blaster"
     ],
-    "rarity": "EPISCH",
+    "rarity": "LEGENDÄR",
     "unlock": {
-      "case": "crew"
+      "card": true
     },
     "heal_every_kills": 25,
     "heal_per_cycle": 3
@@ -300,9 +300,9 @@
     "allowed_weapons": [
       "blaster"
     ],
-    "rarity": "EPISCH",
+    "rarity": "NORMAL",
     "unlock": {
-      "case": "crew"
+      "card": true
     }
   }
 ]

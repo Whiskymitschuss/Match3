@@ -162,5 +162,16 @@ void fragment() {
  if (second_rotor.z>0.0) { surface=mix(surface,texture(TEXTURE,second_rotor.xy),second_rotor.z); }
  float floor_mask=smoothstep(.09,.16,uv.x)*(1.0-smoothstep(.84,.91,uv.x))*smoothstep(.10,.18,uv.y)*(1.0-smoothstep(.82,.90,uv.y));
  light+=atmosphere(uv,surface.rgb,t,floor_mask);
- COLOR=vec4(clamp(surface.rgb+light,vec3(0.0),vec3(1.0)),surface.a);
+ // Printed shadows in arena space stay still as the camera moves.
+ vec3 base=surface.rgb+light;
+ float luminance=dot(surface.rgb,vec3(.2126,.7152,.0722));
+ vec2 press=uv*vec2(300.,200.);
+ vec2 cell=fract(vec2(press.x+press.y,press.x-press.y)*.71)-.5;
+ float dots=1.-smoothstep(.17,.31,length(cell));
+ float shade=(1.-smoothstep(.17,.65,luminance))*floor_mask;
+ vec3 paper=mix(vec3(.029,.024,.083),base,vec3(.79,.86,1.02));
+ vec3 warm=max(base-.44,vec3(0.))*vec3(.19,.095,.017);
+ vec3 grade=mix(base,paper+warm,floor_mask*.90);
+ grade*=1.-.085*dots*shade*detail;
+ COLOR=vec4(clamp(grade,vec3(0.0),vec3(1.0)),surface.a);
 }

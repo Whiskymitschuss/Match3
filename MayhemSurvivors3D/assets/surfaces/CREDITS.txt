@@ -1,0 +1,6 @@
+Poly Haven, CC0 1.0, https://polyhaven.com/license
+https://polyhaven.com/a/aerial_ground_rock
+https://polyhaven.com/a/forest_floor
+https://polyhaven.com/a/rusty_metal_04
+https://polyhaven.com/a/snow_02
+JPEG diffuse (4K) and OpenGL normal (2K), repacked in Godot, half-resolution variants for mobile.

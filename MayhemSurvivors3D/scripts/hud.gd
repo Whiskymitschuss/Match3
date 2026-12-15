@@ -59,7 +59,7 @@ func show_title():
 	button(p,'SO SPIELST DU',Vector2(p.size.x*.5+7,315),Vector2((p.size.x-65)*.5,48),show_info)
 	button(p,'FREIER TEST: '+('AN' if game.creative else 'AUS'),Vector2(25,380),Vector2(p.size.x-50,48),func():game.creative=not game.creative;show_title(),Color('#B4A7E9'))
 	label(p,'Alle Kämpfer & Welten im freien Test. Keine Belohnungen.' if game.creative else 'Offline · eigener Spielstand · kein Shop mit Echtgeld',Vector2(25,454),19,Color('#AEC3CB'),Vector2(p.size.x-50,45))
-	label(self,'0.2 / 3D CONTENT BETA',Vector2(36,view().y-43),17,Color('#B1B6C5'))
+	label(self,'0.6 / 3D IMPACT BETA',Vector2(36,view().y-43),17,Color('#B1B6C5'))
 func show_info():
 	clear();page='help';header('KICKSYS TRAINING','REIN INS MAYHEM')
 	var p=side_panel(550)
@@ -135,12 +135,12 @@ func show_case(id:String):
 func show_settings():
 	settings_from_pause=game.state==game.State.PAUSED
 	clear();page='settings';header('BILD & TON','EINSTELLUNGEN');var p=side_panel(555)
-	button(p,'GRAFIK: '+['LOW','MEDIUM','HIGH'][game.quality],Vector2(24,25),Vector2(p.size.x-48,53),func():game.quality=(game.quality+1)%3;game.apply_quality();game.save_settings();show_settings())
+	button(p,'GRAFIK: '+['LOW','MEDIUM','HIGH · 4K TEXTUREN'][game.quality],Vector2(24,25),Vector2(p.size.x-48,53),func():game.quality=(game.quality+1)%3;game.apply_quality();game.save_settings();show_settings())
 	button(p,'SCHATTEN: '+('AN' if game.shadows_enabled else 'AUS'),Vector2(24,97),Vector2(p.size.x-48,49),func():game.shadows_enabled=not game.shadows_enabled;game.apply_quality();game.save_settings();show_settings())
 	button(p,'KAMERABEWEGUNG: '+('AN' if game.camera_motion else 'REDUZIERT'),Vector2(24,165),Vector2(p.size.x-48,49),func():game.camera_motion=not game.camera_motion;game.save_settings();show_settings())
 	button(p,'TON: '+('AN' if game.sfx_enabled else 'AUS'),Vector2(24,233),Vector2(p.size.x-48,49),func():game.sfx_enabled=not game.sfx_enabled;game.save_settings();game.music();show_settings())
 	button(p,'FPS: '+('AN' if game.show_fps else 'AUS'),Vector2(24,301),Vector2(p.size.x-48,49),func():game.show_fps=not game.show_fps;game.save_settings();show_settings())
-	label(p,'HIGH: volle Auflösung und Schatten.
+	label(p,'HIGH lädt 4K-Böden und nutzt die Displayauflösung.
 Bei Rucklern zuerst MEDIUM oder LOW probieren.',Vector2(24,382),22,Color('#B6CBD4'),Vector2(p.size.x-48,75))
 	button(p,'ZURÜCK',Vector2(24,479),Vector2(p.size.x-48,49),show_pause if settings_from_pause else show_title)
 func swipe(direction:int):
@@ -205,8 +205,16 @@ func _draw():
 	text_at(('WELLE %d' if game.endless else 'WELLE %d / 10') % game.wave,Vector2(size.x*.5-90,35),26,Color.WHITE,180,HORIZONTAL_ALIGNMENT_CENTER)
 	text_at('%d BESIEGT' % game.kills,Vector2(size.x*.5-90,60),18,Color('#D1D8D6'),180,HORIZONTAL_ALIGNMENT_CENTER)
 	text_at('%d MÜNZEN' % game.coins,Vector2(size.x-315-right,38+top),26,Color('#FFD16A'))
-	text_at('LINKS ZIEHEN: BEWEGEN     RECHTS: SPEZIAL' if OS.has_feature('android') else 'WASD / TOUCH     SPACE: SPEZIAL     C: KAMERA',Vector2(left,88+top),16,Color('#BDCCD0'))
-	if game.show_fps:text_at('%d FPS' % Engine.get_frames_per_second(),Vector2(left,111+top),17,Color('#8FF9D8'))
+	if game.hero.model.rig.ranged:
+		var loading=game.reload_left>0.
+		var count=game.capacity*(1.-game.reload_left/game.RELOAD_TIME) if loading else game.ammo
+		var spacing=244./game.capacity
+		for i in game.capacity:
+			var tint=Color('#FFBD65') if loading else Color('#69F6E2')
+			draw_rect(Rect2(left+i*spacing,72+top,spacing-2,7),tint if i<count else Color('#253542',.76))
+		if loading:text_at('NACHLADEN',Vector2(left+254,81+top),15,Color('#FFBD65'))
+	text_at('LINKS ZIEHEN: BEWEGEN     RECHTS: SPEZIAL' if OS.has_feature('android') else 'WASD / TOUCH     SPACE: SPEZIAL     C: KAMERA',Vector2(left,103+top),16,Color('#BDCCD0'))
+	if game.show_fps:text_at('%d FPS' % Engine.get_frames_per_second(),Vector2(left,125+top),17,Color('#8FF9D8'))
 	var origin=game.stick_origin if game.touch_id>=0 else Vector2(left+82,size.y-insets.w-86)
 	draw_circle(origin,72,Color('#153640',.35));draw_arc(origin,72,0,TAU,48,Color('#67C9C6',.55),2,true);draw_circle(origin+game.stick_vector*46,24,Color('#68E2D6',.55))
 	if is_instance_valid(skill_button):

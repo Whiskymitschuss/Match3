@@ -46,7 +46,7 @@ func run():
   await send(g.joystick_rest(),8,true);check(g.stick_id==-1,'Paused game cannot capture movement');await send(g.joystick_rest(),8,false)
   g.main_menu()
  g.saved.settings.touch_layout=g.TouchLayout.defaults()
- g.main_menu();check(button('SPIELEN')!=null and button('SAMMLUNG')!=null and button('AUFTRÄGE')!=null and button('EXTRAS')!=null and button('CHARAKTERE')==null,'Home uses one play route and clear secondary destinations')
+ g.main_menu();check(button('SPIELEN')!=null and button('KARTEN')!=null and button('AUFTRÄGE')!=null and button('EXTRAS')!=null and button('CHARAKTERE')==null,'Home uses one play route and clear secondary destinations')
  g.garage.show_from_home(g.selected);g.garage.show(g.selected,'head');g.garage.leave();check(g.state==g.State.MAIN_MENU,'Collection tabs return to the home that opened them')
  g.play();check(g.state==g.State.CHARACTER_SELECT and button('WEITER ZUR ARENA')!=null,'Play opens fighter step with explicit next destination')
  button('WEITER ZUR ARENA').pressed.emit();check(g.state==g.State.ARENA_SELECT,'Fighter next enters arena step')

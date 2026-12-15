@@ -59,7 +59,7 @@ func run():
 	t.next();g.update_weapons(.01);g.update_shots(.5);t._process(0);check(t.done and g.kills==1,'Actual automatic blaster kills the training enemy')
 	t.next();g.loot[0].pos=g.player.position;g.update_loot(.01);t._process(0);check(t.done,'Actual crystal pickup completes XP lesson')
 	t.next();g.apply_upgrade('damage');g.if_more_levels();t._process(0);check(t.done and g.level==2,'Real level-up selection completes upgrade lesson')
-	t.next();check(t.TEXTS[5].contains('{ability}'),'Ability instruction derives its name from character data');g.hero_ability.activate();t._process(0);check(t.done and g.hero_ability.definition().id=='impulse','Real Sparky impulse completes ability lesson')
+	t.next();check(t.TEXTS[5].contains('{ability}'),'Ability instruction derives its name from character data');g.hero_ability.activate();t._process(0);check(not t.done,"Grenade must land before advancing");g.hero_ability.update(.66);t._process(0);check(t.done and g.hero_ability.definition().id=='impulse','Real Sparky impulse completes ability lesson')
 	t.next();var e=g.enemies[0];g.ravox.velocity(e,Vector2.LEFT,.01);g.ravox.velocity(e,Vector2.LEFT,2);g.player.position+=Vector2(0,220);g.update_enemies(1);t._process(0);check(t.done,'Real telegraphed charge and dodge complete lesson')
 	t.next();check(g.offers[0].id=='blaster' and g.buy_offer(0),'Training shop buys the owned class weapon');t._process(0);check(t.done,'Real purchase is observed by coach')
 	t.next();g.reroll_shop();t._process(0);check(t.done and g.rerolls==1,'Actual free reroll completes lesson')

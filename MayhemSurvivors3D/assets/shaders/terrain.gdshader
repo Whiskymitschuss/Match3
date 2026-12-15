@@ -1,25 +1,46 @@
 shader_type spatial;
 render_mode diffuse_burley;
-uniform vec4 base_color:source_color=vec4(0.3,0.3,0.3,1.0);
-uniform vec4 accent:source_color=vec4(0.2,0.8,0.7,1.0);
-uniform int terrain=0;
-varying vec3 world;
-float hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
-float noise(vec2 p){vec2 i=floor(p);vec2 f=fract(p);f=f*f*(3.0-2.0*f);return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),f.x),f.y);}
-void vertex(){world=(MODEL_MATRIX*vec4(VERTEX,1.0)).xyz;}
+uniform sampler2D diffuse_map : source_color, repeat_enable, filter_linear_mipmap_anisotropic;
+uniform sampler2D relief : hint_normal, repeat_enable, filter_linear_mipmap_anisotropic;
+uniform vec4 base_color:source_color;
+uniform vec4 accent:source_color;
+uniform int terrain;
+uniform float clock;
+varying vec2 p;
+void vertex(){p=(MODEL_MATRIX*vec4(VERTEX,1.)).xz;}
 void fragment(){
- vec2 p=world.xz;
- float grain=noise(p*19.0), n=noise(p*0.8)*0.6+noise(p*3.1)*0.25+grain*0.15;
- vec2 tile=abs(fract((p+vec2(22,16))/vec2(4.4,3.8))-0.5);
- float seam=smoothstep(0.478,0.497,max(tile.x,tile.y));
- float scratches=smoothstep(0.91,0.98,noise(p*vec2(72.0,2.0)))*0.10;
- vec3 c=base_color.rgb*(0.79+0.35*n)-seam*0.09+scratches;
- float rough=0.76,metal=0.24;
- if(terrain==0){float crack=smoothstep(0.025,0.0,abs(noise(p*1.6)+noise(p*4.2)*0.2-0.58));c=base_color.rgb*(0.88+n*0.28)-crack*0.07;rough=0.96;metal=0.0;}
- if(terrain==2 || terrain==6){float puddle=smoothstep(0.62,0.76,noise(p*.46));rough=mix(.72,.18,puddle);c=mix(c,c*0.73,puddle);}
- if(terrain==4){c=mix(c,vec3(.16,.24,.14),smoothstep(.55,.78,n));metal=0.0;rough=.98;}
- if(terrain==5){float snow=smoothstep(.42,.65,n);c=mix(c,vec3(.71,.81,.87),snow);rough=mix(.27,.88,snow);metal=0.0;}
- if(terrain==7){c+=accent.rgb*pow(noise(p*vec2(2.4,.65)),18.0)*.24;rough=.42;}
- if(terrain==9){float circuit=smoothstep(.98,1.0,sin(p.x*3.0)*sin(p.y*3.0));c+=accent.rgb*circuit*.1;}
- ALBEDO=c;METALLIC=metal;ROUGHNESS=rough;
+ bool metal=terrain==1||terrain==2||terrain==3||terrain==6||terrain==8||terrain==9;
+ bool wet=terrain==2||terrain==6||terrain==4;
+ vec2 st=p/(metal?13.:10.);
+ vec3 rock=texture(diffuse_map,st).rgb;
+ float luma=dot(rock,vec3(.27,.58,.15));
+ float cloud=sin(p.x*.57+clock*.12)*cos(.44*p.y+sin(p.x*.85)+clock*.16);
+ float ao=smoothstep(.0,1.9,min(19.9-abs(p.x),13.9-abs(p.y)));
+ vec3 c=mix(rock,rock*base_color.rgb*2.1,metal?.55:.23);
+ vec2 grid=abs(fract(p/vec2(4.,2.8))-.5);
+ float edge=max(grid.x,grid.y);
+ float seam=smoothstep(.491,.499,edge);
+ if(metal){
+   c=mix(c,base_color.rgb*.68,.36);
+   c*=1.-.7*seam;
+   c+=.07*(smoothstep(.485,.49,edge)-seam);
+   vec2 bolt=(grid-vec2(.465,.45))*vec2(4.,2.8);
+   c*=1.-.6*(1.-smoothstep(.028,.046,length(bolt)));
+ }else if(terrain==0){
+   float track=abs(abs(length(p-vec2(6.,-4.))-9.)-1.);
+   c*=1.-.24*(1.-smoothstep(.12,.22,track))*step(.4,fract(atan(p.y+4.,p.x-6.)*31.+track));
+ }
+ float water=wet?smoothstep(.35,.68,cloud+.32-luma*.35):0.;
+ c=mix(c,c*.54+vec3(.045,.085,.12),water);
+ vec3 nm=texture(relief,st).rgb;
+ if(wet){
+   vec2 cell=fract(p*1.7)-.5;
+   float t=fract(clock*1.7+fract(dot(floor(p*1.7),vec2(.771,.183))));
+   nm.xy+=cell*(1.-t)*water*(1.-smoothstep(.0,.04,abs(length(cell)-t*.46)));
+ }
+ NORMAL_MAP=nm;
+ NORMAL_MAP_DEPTH=mix(metal?.52:.94,.22,water);
+ ALBEDO=(terrain==4?.68:(terrain==5?.81:1.))*c*(.48+.52*ao)*(.91+.12*cloud);
+ ROUGHNESS=mix(metal?.58:.91,.31,water);
+ METALLIC=metal?.31:0.;
 }

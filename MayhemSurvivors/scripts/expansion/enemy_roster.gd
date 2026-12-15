@@ -1,6 +1,6 @@
 extends RefCounted
+const Fx=preload('res://scripts/combat/attack_fx.gd')
 const Cinematic=preload('res://scripts/bosses/cinematic_moves.gd')
-const BossRig=preload('res://scripts/bosses/attack_animation.gd')
 const R=preload('res://scripts/core/roster.gd')
 var game:Node2D
 var data:Dictionary
@@ -62,7 +62,10 @@ func release(e:Dictionary):
 	match role:
 		'dash':e.u_stage='dash'
 		'blink':e.pos=e.u_target;circle(e.pos,82,.7,.3,e.damage,e,Color('#BD79FF'))
-		'mortar':circle(e.u_target,100,1.4,.35,e.damage,e,Color('#FFAA55'))
+		'mortar':
+			var count_before=hazards.size()
+			circle(e.u_target,100,1.4,.35,e.damage,e,Color('#FFAA55'))
+			if hazards.size()>count_before:hazards.back().signature='mortar'
 		'frost':circle(e.u_origin,170,.55,.3,e.damage,e,Color('#89EDFF'),'slow')
 		'burst':
 			for i in range(8):game.shoot(e.pos,Vector2.from_angle(i*TAU/8),e.damage,true,230,3,'pyro')
@@ -126,9 +129,10 @@ func draw():
 		var ink=preload('res://scripts/combat/attack_art.gd')
 		var color=Color('#FF6370') if h.age>=h.warm else Color('#FFD166')
 		if h.shape=='lane':ink.lane(game,h.rect,h.age,h.warm)
-		elif h.shape=='circle':ink.disc(game,h.at,h.radius,h.age,h.warm,Color(h.color))
-		else:game.encounters.draw_ring(h.at,h.radius,18,h.angle,1.8,color,.23)
-		BossRig.ground(game,h)
+		elif h.shape=='circle':
+			var id:String=h.get('signature','')
+			Fx.field(game,h.at,h.radius,h.age,h.warm,Fx.material_for(id) if id!='' else Fx.hue(Color(h.color)),id)
+		else:game.encounters.draw_ring(h.at,h.radius,18,h.angle,1.8,Fx.COLOR[Fx.material_for(h.get('signature',''))] if h.has('signature') else color,.34 if h.age>=h.warm else .16)
 	for e in game.enemies:
 		if not data.has(e.kind):continue
 		var waves=preload('res://scripts/combat/high_attack_waves.gd')
@@ -140,9 +144,21 @@ func draw():
 		var age:float=1.3-e.u_clock
 		var role:String=data[e.kind].role
 		if role=='dash':ink.corridor(game,e.u_origin,e.u_target,e.radius+27,age,1.3)
-		elif role in ['blink','mortar']:ink.disc(game,e.u_target,82 if role=='blink' else 100,age,1.3,Color('#C19AF5') if role=='blink' else Color('#FFAE64'))
-		elif role=='frost':ink.disc(game,e.u_origin,170,age,1.3,Color('#89EDFF'))
+		elif role in ['blink','mortar']:
+			# The caster lifts the payload. Its descent starts in the actual hazard timer.
+			Fx.stamp(game,e.u_target,82 if role=='blink' else 100,Fx.RIFT if role=='blink' else Fx.MAGMA,0,.40)
+			if role=='mortar':
+				var p=ink.progress(age,1.3)
+				var lift=sin(p*PI*.5) if Fx.moving(game) else 1.
+				Fx.metal(game,e.u_origin.lerp(e.u_target,p if Fx.moving(game) else 1.)-Vector2(0,135*lift),34,Fx.MAGMA,lift*.62,'mortar')
+		elif role=='frost':Fx.stamp(game,e.u_origin,170,Fx.CRYO,0,.43)
+		elif role=='burst':
+			for i in 8:
+				var dir=Vector2.from_angle(i*TAU/8.)
+				Fx.wake(game,e.pos+dir*e.radius,e.pos+dir*155,14,Fx.MAGMA,.44+.39*ink.progress(age,1.3),Fx.time(game))
 		else:
-			# Channeling roles have a local cast indicator, not a fake damaging circle.
-			var c=Color('#82E7B0') if role=='medic' else Color('#FFAE64')
-			game.draw_arc(e.pos,e.radius+10,-PI*.5,-PI*.5+TAU*ink.progress(age,1.3),32,c,3,true)
+			var kind=Fx.TOXIN if role=='medic' else (Fx.RIFT if role=='summon' else Fx.MAGMA)
+			var p=ink.progress(age,1.3)
+			for side in [-1,1]:
+				var pos=e.pos+Vector2(side*(e.radius+9),-e.radius*(.5+p))
+				Fx.lance(game,pos,-PI*.5,kind,.45+p*.34)

@@ -57,11 +57,11 @@ func run():
 	far=enemy(g.player.position+Vector2(600,0))
 	boss=enemy(g.player.position+Vector2(170,0),'boss')
 	check(g.hero_ability.activate(),'Sparky activates grenade')
-	check(g.hero_ability.grenade.target==near.pos and near.hp==1000,'Grenade locks nearest target and deals no instant damage')
+	check(g.hero_ability.grenade.target==boss.pos and near.hp==1000,'Grenade prioritizes the boss and deals no instant damage')
 	var locked=g.hero_ability.grenade.target
-	near.pos+=Vector2(15,0)
+	boss.pos+=Vector2(15,0)
 	g.hero_ability.update(.64)
-	check(near.hp==1000 and g.hero_ability.grenade.target==locked,'Fuse is respected and target does not track enemy')
+	check(near.hp==1000 and g.hero_ability.grenade.target==boss.pos and locked!=boss.pos,'Fuse is respected and grenade follows the boss')
 	g.hero_ability.update(.02)
 	check(near.hp==960 and splash.hp==960 and far.hp==1000,'Grenade explosion damages actual splash area')
 	check(g.hero_ability.grenade.is_empty() and near.ability_slow_time==2,'Grenade is consumed once and slows normal enemies')
@@ -77,7 +77,7 @@ func run():
 	g.hero_ability.update(1)
 	check(splash.hp==960,'Expired grenade cannot deal duplicate damage')
 	setup(1)
-	check(g.hero_ability.activate() and g.hero_ability.grenade.target==g.player.position+Vector2(250,0),'No target grenade uses facing fallback')
+	check(not g.hero_ability.activate() and g.hero_ability.cooldown==0,'No target preserves cooldown')
 	setup(2)
 	g.move_input=Vector2.RIGHT
 	near=enemy(g.player.position+Vector2(150,0))
@@ -113,6 +113,7 @@ func run():
 	g.move_input=Vector2.LEFT
 	check(g.hero_ability.activate(),'Moving away from boundary can dash')
 	setup(1)
+	enemy(g.player.position+Vector2(140,0))
 	g.hero_ability.activate()
 	var cool=g.hero_ability.cooldown
 	var age=g.hero_ability.grenade.age

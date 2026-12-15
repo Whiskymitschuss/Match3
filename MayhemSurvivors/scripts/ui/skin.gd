@@ -1,16 +1,52 @@
 extends RefCounted
 const HEADING=preload('res://assets/ui/fonts/BarlowCondensed-Bold.ttf')
 const BODY=preload('res://assets/ui/fonts/Barlow-SemiBold.ttf')
-const LOGO=preload('res://assets/branding/mayhem_wordmark.png')
+const LOGO=preload('res://assets/issue/title.webp')
 const STUDIO=preload('res://assets/branding/rf_worlds.svg')
 const Icons=preload('res://scripts/ui/icon_catalog.gd')
+const Face=preload('res://scripts/ui/comic_portrait.gd')
+const MARK=preload('res://assets/issue/rf.svg')
 const ICON=preload('res://assets/branding/app_icon.png')
 static func box(color:Color,accent:Color=Color('#795396')) -> StyleBoxFlat:
-	var s=StyleBoxFlat.new();s.bg_color=Color(color.r*.78,color.g*.65,maxf(.12,color.b*.95),.96)
-	s.border_color=accent;s.border_width_left=3;s.border_width_right=2;s.border_width_top=2;s.border_width_bottom=4
-	s.corner_radius_top_left=12;s.corner_radius_top_right=4;s.corner_radius_bottom_left=4;s.corner_radius_bottom_right=12;s.shadow_color=Color(.02,.025,.04,.45);s.shadow_size=5;s.shadow_offset=Vector2(0,5)
-	s.content_margin_left=24;s.content_margin_right=24
+	var s=StyleBoxFlat.new()
+	s.bg_color=color.lerp(Color('#100E1B'),.47)
+	s.border_color=accent
+	s.set_border_width_all(2)
+	s.border_width_bottom=4
+	s.corner_detail=1
+	s.corner_radius_top_left=15
+	s.corner_radius_bottom_right=15
+	s.shadow_color=Color('#030311',.55)
+	s.shadow_size=3
+	s.shadow_offset=Vector2(1,5)
+	s.content_margin_left=22;s.content_margin_right=22
 	return s
+
+static func primary(b:Button):
+	for state in ['normal','hover','pressed','hover_pressed']:
+		var fill=Color('#FFA714') if state.contains('pressed') else (Color('#FFF27F') if state=='hover' else Face.GOLD)
+		var style=box(fill,fill)
+		style.bg_color=fill;style.border_color=fill
+		style.border_width_bottom=6;style.shadow_color=Color('#050512',.85)
+		b.add_theme_stylebox_override(state,style)
+		var key='font_color' if state=='normal' else 'font_'+state+'_color'
+		b.add_theme_color_override(key,Face.INK)
+		b.add_theme_color_override('icon_'+state+'_color',Face.INK)
+	b.add_theme_color_override('font_focus_color',Face.INK)
+	b.add_theme_color_override('icon_focus_color',Face.INK)
+	b.add_theme_color_override('icon_normal_color',Face.INK)
+	if b.icon:b.icon=preload('res://assets/issue/arrow.svg')
+	b.set_meta('gold',true)
+	return b
+
+static func heading(game:Node2D,value:String,at:Vector2,size:int,color:Color=Color.WHITE):
+	var label=game.label_at(value,at,size,color)
+	var font=FontVariation.new()
+	font.base_font=HEADING
+	font.variation_transform=Transform2D(Vector2.RIGHT,Vector2(-.15,1),Vector2.ZERO)
+	label.add_theme_font_override('font',font)
+	return label
+
 static func image(game:Node2D,texture:Texture2D,rect:Rect2) -> TextureRect:
 	var view=TextureRect.new();view.expand_mode=TextureRect.EXPAND_IGNORE_SIZE;view.stretch_mode=TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	view.texture=texture;view.position=rect.position;view.size=rect.size;view.mouse_filter=Control.MOUSE_FILTER_IGNORE;game.ui_root.add_child(view);return view
@@ -25,29 +61,41 @@ static func panel(game:Node2D,rect:Rect2,accent:Color=Color('#795396')) -> Panel
 	card.add_theme_stylebox_override('panel',box(Color('#201832'),accent));game.ui_root.add_child(card);return card
 static func menu(game:Node2D):
 	game.clear_ui();background(game,true)
-	image(game,STUDIO,Rect2(105,48,250,100))
-	game.label_at('OFFLINE · SINGLEPLAYER',Vector2(1430,80),25,Color('#D6C4E6'))
-	var profile=game.button('PROFIL: '+game.profiles.active_name()+(' / SPEICHERFEHLER' if game.save_error!='' else ''),Vector2(450,55),Vector2(900,85),func():game.queue_ui_action(func():game.profile_view.show()))
-	profile.name='ProfileAccess';profile.add_theme_font_size_override('font_size',28);profile.icon=preload('res://assets/ui/icons/profile.svg');profile.expand_icon=true;profile.add_theme_constant_override('icon_max_width',44)
-	image(game,LOGO,Rect2(75,155,950,425))
-	game.label_at('DEIN HELD. DEIN BUILD. DEIN MAYHEM.',Vector2(125,590),29,Color('#F1DEF9'))
-	if game.run_session.pending():
-		game.button('FORTSETZEN',Vector2(115,655),Vector2(540,115),func():game.queue_ui_action(game.run_session.resume_saved),Color('#147F81'))
-		game.button('NEUER RUN',Vector2(680,655),Vector2(265,115),func():game.queue_ui_action(game.play))
+	image(game,MARK,Rect2(104,26,103,63))
+	heading(game,'WORLDS',Vector2(216,28),45)
+	var profile=game.button('PROFIL: '+game.profiles.active_name()+(' / SPEICHERFEHLER' if game.save_error!='' else ''),Vector2(1060,13),Vector2(750,89),func():game.queue_ui_action(func():game.profile_view.show()))
+	profile.name='ProfileAccess';profile.add_theme_font_size_override('font_size',31)
+	profile.icon=preload('res://assets/ui/icons/profile.svg');profile.expand_icon=true;profile.add_theme_constant_override('icon_max_width',42)
+	profile.clip_text=true
+	var logo=image(game,LOGO,Rect2(90,139,748,475))
+	logo.pivot_offset=logo.size*.5;logo.rotation=-.035
+	var pending=game.run_session.pending()
+	if pending:
+		primary(game.button('FORTSETZEN',Vector2(115,655),Vector2(460,115),func():game.queue_ui_action(game.run_session.resume_saved)))
+		game.button('NEUER RUN',Vector2(594,655),Vector2(265,115),func():game.queue_ui_action(game.play))
 	else:
-		game.button('SPIELEN',Vector2(115,655),Vector2(830,115),func():game.queue_ui_action(game.play),Color('#9C247D'))
-	game.button('SAMMLUNG',Vector2(115,800),Vector2(400,95),func():game.queue_ui_action(func():game.garage.show_from_home(game.selected)))
-	game.button('AUFTRÄGE',Vector2(545,800),Vector2(400,95),func():game.queue_ui_action(func():game.reward_hub.show()))
-	game.button('EXTRAS',Vector2(115,925),Vector2(400,90),func():game.queue_ui_action(func():game.extras.show()))
-	game.button('EINSTELLUNGEN',Vector2(545,925),Vector2(400,90),func():game.queue_ui_action(func():game.settings(game.main_menu)))
-	var selected=game.selected if game.saved.collection.heroes.has(game.characters[game.selected].id) else 0
+		var play=primary(game.button('SPIELEN',Vector2(115,655),Vector2(406,115),func():game.queue_ui_action(game.play)))
+		play.add_theme_font_size_override('font_size',49)
+	var tutorial=game.button('TUTORIAL',Vector2(715,13) if pending else Vector2(546,655),Vector2(308,89 if pending else 115),func():game.queue_ui_action(game.tutorial.start))
+	tutorial.icon=Icons.get_icon('help')
+	tutorial.add_theme_font_size_override('font_size',36)
+	var names=['KARTEN','AUFTRÄGE','EXTRAS','EINSTELLUNGEN']
+	var icons=['items','trophy','world','settings']
+	var callbacks=[func():game.garage.cards_from_home(),func():game.reward_hub.show(),func():game.extras.show(),func():game.settings(game.main_menu)]
+	for i in names.size():
+		var jump=callbacks[i]
+		var b=game.button(names[i],Vector2(106+i*315,881),Vector2(299,110),func():game.queue_ui_action(jump))
+		b.icon=Icons.get_icon(icons[i])
+		b.add_theme_font_size_override('font_size',30)
+	var selected=game.selected if game.saved.collection.heroes.has(game.characters[game.selected].id) else 1
 	var c=game.characters[selected]
-	game.label_at('DEIN AKTIVER KÄMPFER',Vector2(1090,210),29,Color('#D7C0EC'))
-	# The selected fighter stands directly in the illustrated crew bay.
-	game.portrait(Vector2(1140,295),selected,1.52,'wardrobe')
-	game.label_at(c.name,Vector2(1110,845),38,Color(c.color))
-	game.label_at(game.weapon_data[game.Collection.starter(game.saved,c.id)].name,Vector2(1110,900),28,game.GOLD)
-	game.label_at('v'+str(ProjectSettings.get_setting('application/config/version')).replace(' Beta ','-beta')+' / RF WORLDS',Vector2(110,1035),18,Color('#D6C4E6'))
+	var crew=game.button('',Vector2(1390,865),Vector2(422,142),func():game.queue_ui_action(game.character_select))
+	crew.icon=Icons.get_icon('characters')
+	crew.add_theme_constant_override('icon_max_width',1)
+	Face.mount(game,crew,Rect2(13,13,116,116),0,Face.FACES.find(c.id))
+	game.label_at(c.name,Vector2(1490+48,880),40,Face.GOLD)
+	game.label_at(game.weapon_data[game.Collection.starter(game.saved,c.id)].name,Vector2(1538,940),23)
+	game.label_at('RF WORLDS   /   '+str(ProjectSettings.get_setting('application/config/version')).to_upper(),Vector2(110,1021),18,Color('#BDB7D1'))
 	game.schedule_menu_reveal()
 static func decorate_screen(game:Node2D,title:String):
 	if title=='DEIN BUILD':

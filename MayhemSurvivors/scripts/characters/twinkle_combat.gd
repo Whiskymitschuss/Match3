@@ -1,4 +1,5 @@
 extends RefCounted
+const Fx=preload('res://scripts/combat/attack_fx.gd')
 # All simulation is gated by COMBAT. Cosmetics never consume gameplay RNG.
 const Specs=preload('res://scripts/weapons/specializations.gd')
 var game:Node2D
@@ -103,42 +104,20 @@ func draw_floor():
 	if not active():return
 	for field in puddles:
 		var alpha=clampf(field.life/.5,0,1)
-		game.draw_circle(field.pos,field.radius,Color(.53,.1,.74,.27*alpha))
-		game.draw_arc(field.pos,field.radius,0,TAU,40,Color(.87,.45,1,.65*alpha),3,true)
-		var count=3 if game.saved.settings.quality=='LOW' else 7
-		for i in range(count):
-			var at:Vector2=field.pos+Vector2.from_angle(i*2.4+game.animation_clock*.2)*field.radius*(.25+.08*(i%5))
-			game.draw_circle(at,5+i%3,Color(.75,.95,1,.23*alpha))
-			game.draw_arc(at,5+i%3,PI,TAU,12,Color(.8,1,1,.6*alpha),1.4,true)
+		Fx.stamp(game,field.pos,field.radius,Fx.RIFT,Fx.frame(Fx.time(game)*.5),alpha*.44)
 	for e in game.enemies:
-		if float(e.get('suds_stun',0))<=0:continue
-		var at:Vector2=e.pos-Vector2(0,e.radius+12)
-		game.draw_arc(at,13,0,TAU,20,Color('#79FFEF'),2,true)
-		for i in range(3):game.draw_circle(at+Vector2.from_angle(game.animation_clock*5+i*TAU/3)*14,3,Color('#FFD166'))
+		if float(e.get('suds_stun',0))>0:Fx.stunned(game,e)
 	for sweep in sweeps:
 		var alpha:float=sweep.life/.28
-		var bubble_count=3 if game.saved.settings.quality=='LOW' else 7
-		for i in range(bubble_count):
-			var progress=fmod((1-alpha)*2+i/float(bubble_count),1.0)
-			var at:Vector2=sweep.spray_from.lerp(sweep.spray_to,progress)+Vector2(0,sin(i*2.4)*8*progress)
-			game.draw_circle(at,3+progress*4,Color(.85,.6,1,alpha*.6))
-		game.draw_arc(sweep.origin,sweep.reach,sweep.angle-PI*.5,sweep.angle+PI*.5,36,Color(.6,1,.96,alpha*.75),7*alpha+2,true)
+		Fx.wake(game,sweep.spray_from,sweep.spray_to,17,Fx.RIFT,alpha,Fx.time(game))
+		Fx.crescent(game,sweep.origin,sweep.reach*.92,13,sweep.angle-PI*.5,sweep.angle+PI*.5,Fx.SURF,alpha,Fx.time(game))
 	if tornado_left<=0:return
 	var origin:Vector2=game.player.position
 	var radius:float=game.hero_ability.definition().radius
-	game.draw_circle(origin,radius,Color(.65,.3,.9,.08))
-	var ink=preload('res://scripts/combat/attack_art.gd')
-	var clock=ink.phase(game,tornado_age)
-	var arcs=3 if game.saved.settings.quality=='LOW' else 5
-	for i in range(arcs):
-		var points=PackedVector2Array()
-		for j in range(25):
-			var t=j/24.0;var angle=clock*5+i*TAU/arcs+t*PI*1.1
-			points.append(origin+Vector2.from_angle(angle)*radius*(.18+.8*t)-Vector2(0,sin(t*PI)*18))
-		game.draw_polyline(points,Color(.65,.94,1,.13),12,true)
-		game.draw_polyline(points,Color(.8,1,1,.58),2.5,true)
-		var at:Vector2=points[24]
-		game.draw_arc(at,7,0,TAU,12,Color('#CFFFF6'),2,true)
+	Fx.stamp(game,origin,radius,Fx.RIFT,1,.25)
+	for i in 3:
+		var angle=Fx.time(game)*4.+i*TAU/3.
+		Fx.crescent(game,origin,radius*(.47+i*.22),20,angle,angle+3.4,Fx.SURF if i%2 else Fx.RIFT,.82,Fx.time(game))
 
 func draw_bottle(at:Vector2):
 	game.draw_set_transform(at-Vector2(0,8),-.15*game.character_facing())

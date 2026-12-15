@@ -42,10 +42,12 @@ func run():
 		check(bg.position==g.ui_bleed.position and bg.size==g.ui_bleed.size,'Actual menu backdrop fills expanded canvas '+str(entry))
 		g.arena_id='reactor';g.start_run();g.begin_wave()
 		check(g.ability_button.position==g.ability_rect().position and g.safe_logical.encloses(Rect2(g.pause_button.position,g.pause_button.size)),'Actual HUD anchors adapt '+str(entry))
+		g.spawn_enemy('grunt');g.enemies.back().pos=g.player.position+Vector2.RIGHT*140
 		touch(0,g.joystick_rest(),true)
 		touch(1,g.ability_rect().get_center(),true)
+		touch(1,g.ability_rect().get_center(),false)
 		check(g.stick_id==0 and g.hero_ability.activations==1,'Expanded-layout multitouch activates ability without stealing joystick '+str(entry))
-		touch(1,g.ability_rect().get_center(),false);touch(0,g.joystick_rest(),false)
+		touch(0,g.joystick_rest(),false)
 		check(g.stick_id==-1 and g.ability_touch_ids.is_empty(),'Expanded-layout releases reset both touches '+str(entry))
 		var click=InputEventMouseButton.new()
 		click.button_index=MOUSE_BUTTON_LEFT;click.position=g.ui_root.get_global_transform()*(g.pause_button.position+g.pause_button.size*.5)

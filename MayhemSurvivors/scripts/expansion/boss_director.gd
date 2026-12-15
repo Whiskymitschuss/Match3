@@ -38,6 +38,7 @@ func update(dt:float):
 	var next=3 if e.hp/e.max_hp<=.35 else (2 if e.hp/e.max_hp<=.7 else 1)
 	if next>tier and stage not in ['windup','dash','salvo','channel']:
 		game.vfx.event('power_burst',e.pos,Color('#FF9F1C'),e.radius*2.2,Vector2.RIGHT,.6)
+		game.camera_director.impulse(e.pos,.72)
 		tier=next;stage='phase';clock=float(ladder.cadence.phase_pause);game.sound('united_rage');game.encounters.warn('%s / PHASE %d' % [e.boss_name,tier]);return
 	if float(e.get('steel_stun',0))>0:return
 	if stage in ['windup','dash','salvo','channel'] and (not game.enemy_roles.visible(e.pos) or (stage=='windup' and e.pos.distance_to(origin)>8)):
@@ -47,14 +48,14 @@ func update(dt:float):
 	if stage in ['chase','recovery','phase']:
 		if not game.enemy_roles.visible(e.pos):return
 		origin=e.pos;target=game.player.position;hit=false;attack=attack_order(e)[pattern%4];pattern+=1;stage='windup';clock=1.5
-		game.boss_warning={'ring':'IMPULSRING / GRÜNE ÖFFNUNG NUTZEN','fan':'PROJEKTILFÄCHER / SEITLICH AUSWEICHEN','charge':'STURMSPUR VERLASSEN','zones':'MARKIERUNGEN VERLASSEN'}.get(attack,'SPEZIALANGRIFF');game.sound('united_warning')
+		game.boss_warning={'ring':'IMPULSRING / LÜCKE NUTZEN','fan':'PROJEKTILFÄCHER / SEITLICH AUSWEICHEN','charge':'STURMSPUR VERLASSEN','zones':'MARKIERUNGEN VERLASSEN'}.get(attack,'SPEZIALANGRIFF');game.sound('united_warning')
 		if signatures.prepare(e,attack):return
 		if attack=='charge':target=(origin+origin.direction_to(target)*440).clamp(Vector2(40,40),Vector2(2360,1560))
 		if attack=='ring':game.united.enemies.ring(origin,230+(45 if tier==3 else 0),origin.direction_to(target).angle()+PI*.5,1.5,touch_damage(e),e)
 		if attack=='zones':
 			var arena_warm=game.arena_mechanics.boss_zones(e,target)
 			if arena_warm>0:
-				clock=arena_warm;game.boss_warning=game.arena_mechanics.zone_title().to_upper()+' / GELBE MARKIERUNGEN VERLASSEN'
+				clock=arena_warm;game.boss_warning=game.arena_mechanics.zone_title().to_upper()+' / TREFFERZONEN VERLASSEN'
 			elif e.boss_pattern in ['storm','frost','void']:
 				game.united.enemies.lane(true,target.x,1.5,touch_damage(e),e);game.united.enemies.lane(false,target.y,1.5,touch_damage(e),e)
 			else:
@@ -71,8 +72,29 @@ func update(dt:float):
 	else:stage='recovery';clock=float(ladder.cadence.recovery[tier-1])
 func velocity(e:Dictionary,normal:Vector2,dt:float) -> Vector2:
 	if stage in ['windup','phase','salvo','channel']:return Vector2.ZERO
-	if stage=='dash':return e.pos.direction_to(target)*minf(470,e.pos.distance_to(target)/maxf(.0001,dt))
-	return normal*(1.3 if tier==3 else 1.0)
+	if stage=='dash':return e.pos.direction_to(target)*minf(605,e.pos.distance_to(target)/maxf(.0001,dt))
+	return pursue(e,normal,tier,pattern,clock)
+
+func recovery_delay() -> float:
+	# A quick follow-up after the first half of a combo. Never shorten a tell.
+	if tier>=2 and pattern%2==1:return .68 if tier==2 else .50
+	return float(ladder.cadence.recovery[tier-1])
+
+func pursue(e:Dictionary,normal:Vector2,phase:int,step:int,left:float) -> Vector2:
+	# Lock-on applies only to movement. A cast snapshots its own aim on entry.
+	var distance:float=e.pos.distance_to(game.player.position)
+	if normal.is_zero_approx() or distance<100:return normal
+	var speed=normal.length()*(1.+.13*(phase-1))
+	if distance>580 or not game.enemy_roles.visible(e.pos):return normal.normalized()*speed*1.6
+	var lead:Vector2=game.move_input*minf(130.,distance*.32)
+	var toward:Vector2=e.pos.direction_to(game.player.position+lead)
+	var flank=toward.orthogonal()*(1. if (step+phase)%2 else -1.)
+	var offset=flank*132
+	if not Rect2(95,95,2210,1410).has_point(e.pos+offset):flank=-flank
+	var weave=sin(clampf(left/1.55,0,1)*PI)
+	var weight=1.48 if slot() in [2,8,10] else .72
+	if distance>410:weight*=.42
+	return (toward+flank*weight*weave).normalized()*speed*(1.15+.53*weave)
 func after_move(e:Dictionary,before:Vector2,after:Vector2):
 	if stage!='dash':return
 	if not hit and Geometry2D.get_closest_point_to_segment(game.player.position,before,after).distance_to(game.player.position)<e.radius+27:hit=true;game.breaker.hit(touch_damage(e),before,260,.18)
@@ -106,22 +128,30 @@ func boss_instruction() -> String:
 	if signatures.owns(attack):return signatures.NAMES[attack]
 	if attack=='zones' and slot()==10 and game.arena_mechanics.worlds.IDS.has(game.arena_id):
 		return game.arena_mechanics.zone_title().to_upper()+(' / INNEN SICHER' if game.arena_id in ['frost','void'] else ' / MARKIERUNG VERLASSEN')
-	return {'ring':'IMPULSRING / GRÜNE ÖFFNUNG','fan':'FÄCHER / SEITLICH AUSWEICHEN','charge':'ANSTURM / SPUR VERLASSEN','zones':'ARENA-ANGRIFF / MARKIERUNG VERLASSEN'}.get(attack,'VORWARNUNG')
+	return {'ring':'IMPULSRING / LÜCKE','fan':'FÄCHER / SEITLICH AUSWEICHEN','charge':'ANSTURM / SPUR VERLASSEN','zones':'ARENA-ANGRIFF / MARKIERUNG VERLASSEN'}.get(attack,'VORWARNUNG')
+const TIPS=["Der untote Bodenbrecher kombiniert Presslufthammer-Schläge, Bodenstöße und Anstürme. Unter 40 % Leben beginnt seine Wutphase.", "Verteilt Säurenester und setzt mit gezielten Geschossen nach. Nutze die freien Bereiche zwischen den Angriffen.", "Eine angekündigte Walzenramme wechselt sich mit einem Trümmerbeben ab. Achte auf Sturmspur und Ringöffnung.", "Kontrolliert das Feld mit Kanonenbreitseiten und markierten Minenfeldern. Suche die Lücken.", "Die Mitte wird zur Fluchtgasse, wenn sich die Magnetbacken schließen. Zwischen den Angriffen öffnet sich dein Zeitfenster.", "Rotierende Spulen und elektrische Speichen verlangen sauberes Positionieren.", "Anker und Breitseiten versperren Wege, bevor eine Sturmflut über das Feld läuft.", "Gestaffelte Einschläge und heiße Bahnen zwingen dich, den nächsten sicheren Bereich früh zu suchen.", "Ranken wachsen durch die Arena und zerteilen deine Laufwege.", "Frostfelder und Eisgeschosse lassen wenig Raum für Stillstand.", "Blitzketten und rotierende Geschosse machen die Laufroute entscheidend.", "Kristalle verbinden Angriffspunkte zu einem beweglichen Muster.", "Gestaffelte Bomben und Projektilmuster machen aus der Kirmes ein Ausweichspiel.", "Portale und ein zusammenziehender Gefahrenring kontrollieren die Arena. Achte auf die sichere Öffnung."]
 func intro():
 	var d=profile();var art=preload('res://scripts/expansion/comic_art.gd')
-	game.backdrop('BOSSWELLE %d / 10' % slot(),d.name+' / '+game.arena_definition.name)
-	var texture=AtlasTexture.new();texture.atlas=art.BOSSES;texture.region=art.boss_region(d.boss_art);game.UISkin.image(game,texture,Rect2(110,265,620,680))
-	game.UISkin.panel(game,Rect2(790,280,1010,590),Color('#FF9F45'))
-	game.label_at(d.name,Vector2(825,315),55,game.GOLD)
+	game.backdrop(('BOSSWELLE %d / ENDLOS' if game.run_mode=='endless' else 'BOSSWELLE %d / 10') % game.wave_number,game.arena_definition.name)
+	var accent=Color('#FF643F') if slot()!=10 else game.GOLD
+	game.UISkin.Face.mount(game,game.ui_root,Rect2(115,262,641,680),2,int(d.boss_art),accent)
+	var texture=AtlasTexture.new();texture.atlas=art.BOSSES;texture.region=art.boss_region(d.boss_art)
+	game.UISkin.image(game,texture,Rect2(468,598,388,416))
 	var actual=game.rules.scale_stats(game.WaveBalance.stats(d,game.rules.current_wave(),game.wave_number,true),true)
-	game.label_at('%d HP / %.0f Kontaktschaden' % [roundi(actual.hp),actual.damage],Vector2(825,380),26,game.TEAL)
-	var moves=signatures.order() if slot()!=6 else []
+	game.UISkin.heading(game,'FINALE' if slot()==10 else 'BOSSKAMPF',Vector2(863,253),39,accent)
+	game.UISkin.heading(game,d.name,Vector2(858,287),79 if d.name.length()<20 else 63)
+	game.label_at('%d HP    /    %.0f KONTAKTSCHADEN    /    %.0f SEKUNDEN' % [roundi(actual.hp),actual.damage,d.duration],Vector2(863,402),29,game.GOLD)
+	var tip=game.label_at(TIPS[int(d.boss_art)],Vector2(863,495),33)
+	tip.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART;tip.set_deferred('size',Vector2(871,186))
 	var names=[]
-	for move in moves:
-		if not names.has(signatures.NAMES[move]):names.append(signatures.NAMES[move])
-	if not names.is_empty():game.label_at('\n'.join(names),Vector2(825,745),23,game.TEAL)
-	game.label_at('WELLE %d / %.0f SEKUNDEN LIMIT\n\nGelb: Angriff wird vorbereitet.\nGrüne Ringöffnung: sicherer Durchgang.\n\nPhasen bei 70 %% und %d %% Leben.\nEin Sieg führt zum %s.' % [slot(),d.duration,40 if slot()==6 else 35,'Arenenabschluss' if slot()==10 else 'Shop'],Vector2(825,440),30)
-	game.button('KAMPF STARTEN',Vector2(825,930),Vector2(920,100),func():game.queue_ui_action(game.begin_wave),Color('#8A432E'))
+	if slot()==6:names=['BODENSTOSS','PRESSLUFTHAMMER','ANSTURM']
+	else:
+		for move in signatures.order():
+			if not names.has(signatures.NAMES[move]):names.append(signatures.NAMES[move])
+	var list=game.label_at('   /   '.join(names),Vector2(863,689),27,game.TEAL)
+	list.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART;list.set_deferred('size',Vector2(905,100))
+	game.label_at('Phasenwechsel bei 70 %% und %d %% Leben.' % (40 if slot()==6 else 35),Vector2(863,807),27)
+	game.button('KAMPF STARTEN',Vector2(855,920),Vector2(915,105),func():game.queue_ui_action(game.begin_wave))
 
 func attack_order(_e:Dictionary) -> Array:
 	return signatures.order()

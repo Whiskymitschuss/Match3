@@ -1,4 +1,5 @@
 extends RefCounted
+const Fx=preload('res://scripts/combat/attack_fx.gd')
 # Cosmetic state only: no damage, collision, cooldown or gameplay RNG access.
 const Specs=preload('res://scripts/weapons/specializations.gd')
 const Art = preload('res://scripts/ui/combat_art.gd')
@@ -260,41 +261,26 @@ func draw_shots():
 	for index in range(game.shots.size()):
 		var s=game.shots[index]
 		if not s.active: continue
-		if str(s.get('weapon','')).begins_with('sig_'):
-			if s.hostile and preload('res://scripts/combat/high_attack_waves.gd').enabled(game):
-				preload('res://scripts/combat/high_attack_waves.gd').corridor(game,s.pos-s.vel.normalized()*48,s.pos,10,game.run_time,0,game.united.bosses.signatures.color(str(s.weapon).trim_prefix('sig_')))
+		if s.hostile:
 			preload('res://scripts/bosses/projectile_art.gd').draw(game,s);continue
 		if game.united.draw_shot(s):continue
 		var draw_pos=shot_position(s,index) if shot_offsets.size()>0 else Vector2(s.pos)
 		var skin=int(s.get('skin',game.selected))
-		var color=Color('#FF592E') if s.hostile else preload('res://scripts/ui/weapon_skins.gd').color(game.run_loadout,Art.color_for(skin))
+		var color=preload('res://scripts/ui/weapon_skins.gd').color(game.run_loadout,Art.color_for(skin))
 		var direction: Vector2=s.vel.normalized()
-		if s.hostile and s.get('enemy_kind','')=='spitter':
-			var side=direction.orthogonal()
-			var wave=sin(preload('res://scripts/combat/attack_art.gd').phase(game,game.run_time)*18+index)*2
-			if preload('res://scripts/combat/high_attack_waves.gd').enabled(game):preload('res://scripts/combat/high_attack_waves.gd').corridor(game,draw_pos-direction*38,draw_pos,10,game.run_time,0,Color('#C5EF58'))
-			else:game.draw_line(draw_pos-direction*28+side*wave,draw_pos,Color('#C5EF58',.25),9,true)
-			game.draw_circle(draw_pos,10,Color('#163B31'))
-			game.draw_circle(draw_pos,7,Color('#B1E85C'))
-			game.draw_circle(draw_pos-direction*2-side*2,3,Color('#F4FFD0'))
-			continue
-		if not s.hostile and Specs.all().has(s.get('spec','')):
+		if Specs.all().has(s.get('spec','')):
 			var accent=Color(Specs.all()[s.spec].color)
-			if s.spec=='blast':game.draw_arc(draw_pos,14,0,TAU,16,accent,3,true)
-			else:game.draw_line(draw_pos-direction*45,draw_pos,Color(accent,.8),4,true)
-		if not s.hostile and skin>=11:
-			game.draw_line(draw_pos-direction*25,draw_pos,Color(color,.5),6,true)
+			Fx.wake(game,draw_pos-direction*56,draw_pos,11 if s.spec=='blast' else 6,Fx.hue(accent),.84,Fx.time(game))
+		if skin>=11:
 			if skin==12:
-				for distance in [0,10,20]:game.draw_arc(draw_pos-direction*distance,7,-PI*.45+direction.angle(),PI*.45+direction.angle(),10,color,2,true)
-			else:game.draw_circle(draw_pos,5,color);game.draw_circle(draw_pos,2,Color.WHITE)
+				for distance in [0,14,28]:
+					Fx.crescent(game,draw_pos-direction*distance,11,5,direction.angle()-1.36,direction.angle()+1.36,Fx.SURF,.9,Fx.time(game))
+			else:Fx.lance(game,draw_pos,direction.angle(),Fx.hue(color),.75)
 			continue
 		var split=s.get('weapon','blaster')=='splitgun'
 		var length=32.0 if split else 44.0
 		var thickness=16.0 if split else 23.0
-		if s.hostile: length=58; thickness=36
-		game.draw_line(draw_pos-direction*58,draw_pos-direction*10,Color(color,.10),thickness*.7,true)
-		game.draw_line(draw_pos-direction*38,draw_pos-direction*8,Color(color,.4),3,true)
-		game.draw_line(draw_pos-direction*26,draw_pos-direction*8,Color(color,.22),thickness*.5,true)
+		Fx.wake(game,draw_pos-direction*62,draw_pos-direction*7,thickness*.34,Fx.hue(color),.62,Fx.time(game))
 		game.draw_set_transform(draw_pos,s.vel.angle())
 		game.draw_texture_rect_region(Art.TEXTURE,Rect2(-length+9,-thickness*.5,length,thickness),Art.projectile(skin,s.hostile))
 		game.draw_set_transform(Vector2.ZERO)
@@ -305,29 +291,13 @@ func draw_effects():
 		var color=Color('#FF592E') if e.get('hostile',false) else Art.color_for(e.skin)
 		match e.kind:
 			'beam':
-				var points=PackedVector2Array()
-				var offset: Vector2=e.end-e.pos
-				var normal=offset.normalized().orthogonal()
-				for i in range(9):
-					var wobble=(1 if i%2 else -1)*10.0 if i>0 and i<8 else 0.0
-					points.append(e.pos+offset*(i/8.0)+normal*wobble)
-				game.draw_polyline(points,Color(color,alpha*.18),10,true)
-				game.draw_polyline(points,Color(color,alpha),3.5,true)
-				game.draw_polyline(points,Color(1,1,1,alpha),1.3,true)
-				game.draw_arc(e.end,12+progress*20,0,TAU,16,Color(color,alpha),3,true)
+				Fx.wake(game,e.pos,e.end,14,Fx.VOLT,alpha,Fx.time(game))
+				Fx.eruption(game,e.end,30,Fx.VOLT,progress)
 			'slam':
-				game.draw_set_transform(e.pos,0,Vector2(1,.6))
-				game.draw_arc(Vector2.ZERO,18+progress*80,0,TAU,32,Color(color,alpha),6*alpha+1,true)
-				game.draw_arc(Vector2.ZERO,10+progress*55,0,TAU,24,Color(1,1,1,alpha*.8),2,true)
-				game.draw_set_transform(Vector2.ZERO)
-				for i in range(6):
-					var dir=Vector2.from_angle(i*TAU/6)
-					game.draw_line(e.pos+dir*12,e.pos+dir*(20+progress*45),Color(color,alpha),3,true)
+				Fx.eruption(game,e.pos,98,Fx.hue(color),progress)
 			'impact':
-				for i in range(5):
-					var dir=Vector2.from_angle(i*TAU/5+.4)
-					game.draw_line(e.pos+dir*(4+progress*10),e.pos+dir*(10+progress*28),Color(color,alpha),3*alpha+1,true)
-				game.draw_line(e.pos-Vector2(5,0)*alpha,e.pos+Vector2(5,0)*alpha,Color(1,1,1,alpha),5*alpha+1,true)
+				if e.get('hostile',false):Fx.eruption(game,e.pos,40,Fx.MAGMA,progress)
+				else:Fx.stamp(game,e.pos,25,Fx.hue(color),8+mini(7,int(progress*8)),alpha*.83)
 			'shell':
 				var pos: Vector2=e.pos+e.dir*progress*37+Vector2(0,-sin(progress*PI)*22)
 				game.draw_set_transform(pos,progress*7)

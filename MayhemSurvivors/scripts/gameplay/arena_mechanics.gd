@@ -1,4 +1,5 @@
 extends RefCounted
+const Fx=preload('res://scripts/combat/attack_fx.gd')
 # Shared immutable hazard snapshots drive warnings, collision and one-shot resolution.
 const CORE=preload('res://assets/environments/energy_core.svg')
 const CONTAINER=preload('res://assets/environments/neon_container.svg')
@@ -97,7 +98,7 @@ func update_reactor(dt:float):
 	held=minf(float(d.hold),held+dt) if game.player.position.distance_to(terminal)<75 and game.move_input.length_squared()<.04 else 0.0
 	if held>=float(d.hold):
 		charge-=int(d.cores_required);stage='overload';game.arena_events.active=true
-		add_hazard('core',terminal,float(d.warm));game.encounters.warn('ÜBERLADUNG / RAUS AUS GELB / GEGNER HINEINLOCKEN');game.sound('core_warning')
+		add_hazard('core',terminal,float(d.warm));game.encounters.warn('ÜBERLADUNG / RAUS AUS DEM BLITZFELD / GEGNER HINEINLOCKEN');game.sound('core_warning')
 func drop_pair():
 	serial+=1;var group=serial
 	groups[group]={'resolved':0,'kills':0,'paid':false}
@@ -176,12 +177,11 @@ func draw():
 		if h.kind=='steam':valves.draw_hazard(h);continue
 		var active:bool=h.resolved;var color=Color('#FF4757') if active else Color('#FFD166')
 		if h.kind=='container':
-			game.draw_rect(h.rect,Color(color,.28 if active else .12));game.draw_rect(h.rect,color,false,4,true)
-			game.draw_line(h.rect.position,h.rect.end,color,2,true);game.draw_line(Vector2(h.rect.end.x,h.rect.position.y),Vector2(h.rect.position.x,h.rect.end.y),color,2,true)
+			preload('res://scripts/combat/attack_art.gd').lane(game,h.rect,h.age,h.warm)
 			var t=clampf((float(h.age)/float(h.warm)-.75)/.25,0,1)
 			if t>0:game.draw_texture_rect(CONTAINER,Rect2(h.rect.position-Vector2(0,(1-t)*160),h.rect.size),false,Color(1,1,1,t))
 		else:
-			game.draw_circle(h.pos,h.radius,Color(color,.28 if active else .1));game.draw_arc(h.pos,h.radius,0,TAU,48,color,4,true)
+			Fx.field(game,h.pos,h.radius,h.age,h.warm,Fx.VOLT)
 			game.draw_texture_rect(CORE,Rect2(h.pos-Vector2(20,26),Vector2(40,52)),false)
 		var text='GEFAHR' if active else ('CONTAINER %.1f s' if h.kind=='container' else 'ENTLADUNG %.1f s') % maxf(0,float(h.warm)-float(h.age))
 		var width=game.UISkin.HEADING.get_string_size(text,HORIZONTAL_ALIGNMENT_LEFT,-1,22).x

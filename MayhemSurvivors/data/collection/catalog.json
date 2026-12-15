@@ -2,356 +2,322 @@
   "heroes": {
     "sparky": {
       "name": "SPARKY",
-      "weight": 30,
-      "rarity": "SELTEN",
+      "rarity": "NORMAL",
       "weapon": "blaster"
     },
     "shade": {
       "name": "SHADE",
-      "weight": 25,
       "rarity": "SELTEN",
       "weapon": "orbit"
     },
     "twinkle": {
       "name": "TWINKLE",
-      "weight": 20,
       "rarity": "EPISCH",
       "weapon": "mop"
     },
     "kicksy": {
       "name": "KICKSY",
-      "weight": 15,
       "rarity": "EPISCH",
       "weapon": "bomb"
     },
     "steelfist": {
       "name": "STEELFIST",
-      "weight": 10,
       "rarity": "EPISCH",
       "weapon": "tools"
     },
     "cinder": {
       "name": "CINDER",
-      "rarity": "EPISCH",
-      "weight": 10
+      "rarity": "SELTEN"
     },
     "frosty": {
       "name": "FROSTY",
-      "rarity": "EPISCH",
-      "weight": 10
+      "rarity": "SELTEN"
     },
     "volt": {
       "name": "VOLT",
-      "rarity": "EPISCH",
-      "weight": 10
+      "rarity": "SELTEN"
     },
     "rook": {
       "name": "ROOK",
-      "rarity": "EPISCH",
-      "weight": 10
+      "rarity": "NORMAL"
     },
     "nyx": {
       "name": "NYX",
-      "rarity": "EPISCH",
-      "weight": 10
+      "rarity": "LEGENDÄR"
     },
     "viper": {
       "name": "VIPER",
-      "rarity": "EPISCH",
-      "weight": 10,
+      "rarity": "NORMAL",
       "weapon": "blaster"
     },
     "echo": {
       "name": "ECHO",
-      "rarity": "EPISCH",
-      "weight": 10,
+      "rarity": "NORMAL",
       "weapon": "splitgun"
     },
     "nova": {
       "name": "NOVA",
-      "rarity": "EPISCH",
-      "weight": 10,
+      "rarity": "LEGENDÄR",
       "weapon": "arc"
     },
     "rivet": {
       "name": "RIVET",
-      "rarity": "EPISCH",
-      "weight": 10,
+      "rarity": "NORMAL",
       "weapon": "blaster"
+    },
+    "bruiser": {
+      "name": "BRUISER",
+      "weapon": "hammer",
+      "rarity": "NORMAL"
     }
   },
   "items": {
     "blaster": {
       "name": "BLASTER",
       "slot": "weapon",
-      "case": "arsenal",
-      "weight": 5,
       "rarity": "SELTEN",
       "description": "Klassenwaffe. Je Werkstattlevel über1: +2 % Waffenschaden.",
       "color": "#FF9F1C",
-      "ranked": true
+      "ranked": true,
+      "price": 60
     },
     "hammer": {
       "name": "HAMMER",
       "slot": "weapon",
-      "case": "arsenal",
-      "weight": 5,
       "rarity": "SELTEN",
       "description": "Klassenwaffe. Je Werkstattlevel über1: +2 % Waffenschaden.",
       "color": "#FF9F1C",
-      "ranked": true
+      "ranked": true,
+      "price": 60
     },
     "splitgun": {
       "name": "SPLITGUN",
       "slot": "weapon",
-      "case": "arsenal",
-      "weight": 5,
       "rarity": "SELTEN",
       "description": "Klassenwaffe. Je Werkstattlevel über1: +2 % Waffenschaden.",
       "color": "#FF9F1C",
-      "ranked": true
+      "ranked": true,
+      "price": 60
     },
     "arc": {
       "name": "ARC CANNON",
       "slot": "weapon",
-      "case": "arsenal",
-      "weight": 5,
       "rarity": "SELTEN",
       "description": "Klassenwaffe. Je Werkstattlevel über1: +2 % Waffenschaden.",
       "color": "#FF9F1C",
-      "ranked": true
+      "ranked": true,
+      "price": 60
     },
     "orbit": {
       "name": "ORBIT BLADE",
       "slot": "weapon",
-      "case": "arsenal",
-      "weight": 5,
       "rarity": "SELTEN",
       "description": "Klassenwaffe. Je Werkstattlevel über1: +2 % Waffenschaden.",
       "color": "#FF9F1C",
-      "ranked": true
+      "ranked": true,
+      "price": 60
     },
     "mop": {
       "name": "WISCHMOPP",
       "slot": "weapon",
-      "case": "arsenal",
-      "weight": 5,
       "rarity": "SELTEN",
       "description": "Klassenwaffe. Je Werkstattlevel über1: +2 % Waffenschaden.",
       "color": "#FF9F1C",
-      "ranked": true
+      "ranked": true,
+      "price": 60
     },
     "bomb": {
       "name": "MAYHEM-BOMBE",
       "slot": "weapon",
-      "case": "arsenal",
-      "weight": 5,
       "rarity": "SELTEN",
       "description": "Klassenwaffe. Je Werkstattlevel über1: +2 % Waffenschaden.",
       "color": "#FF9F1C",
-      "ranked": true
+      "ranked": true,
+      "price": 60
     },
     "tools": {
       "name": "WERKZEUGDUO",
       "slot": "weapon",
-      "case": "arsenal",
-      "weight": 5,
       "rarity": "SELTEN",
       "description": "Klassenwaffe. Je Werkstattlevel über1: +2 % Waffenschaden.",
       "color": "#FF9F1C",
-      "ranked": true
+      "ranked": true,
+      "price": 60
     },
     "heart_module": {
       "name": "LEBENSKERN",
       "slot": "item",
-      "case": "arsenal",
-      "weight": 10,
       "rarity": "SELTEN",
       "mods": {
         "hp": 5
       },
       "description": "+5 maximale HP je Rang.",
       "color": "#2ED573",
-      "ranked": true
+      "ranked": true,
+      "price": 60
     },
     "ward_module": {
       "name": "SCHUTZKERN",
       "slot": "item",
-      "case": "arsenal",
-      "weight": 10,
       "rarity": "SELTEN",
       "mods": {
         "armor": 1
       },
       "description": "+1 Rüstung je Rang.",
       "color": "#2ED573",
-      "ranked": true
+      "ranked": true,
+      "price": 60
     },
     "magnet_module": {
       "name": "SAMMLERKERN",
       "slot": "item",
-      "case": "arsenal",
-      "weight": 10,
       "rarity": "SELTEN",
       "mods": {
         "magnet": 10
       },
       "description": "+10 Sammelradius je Rang.",
       "color": "#2ED573",
-      "ranked": true
+      "ranked": true,
+      "price": 60
     },
     "heal_pulse": {
       "name": "HEILIMPULS",
       "slot": "spell",
-      "case": "arsenal",
-      "weight": 10,
       "rarity": "EPISCH",
       "description": "Heilt11–15 % deiner Max-HP. 45 s Cooldown.",
       "color": "#A0F6FF",
-      "ranked": true
+      "ranked": true,
+      "price": 60
     },
     "frost_nova": {
       "name": "FROSTNOVA",
       "slot": "spell",
-      "case": "arsenal",
-      "weight": 10,
       "rarity": "EPISCH",
       "description": "Flächenschaden und2 s Verlangsamung. 35 s Cooldown.",
       "color": "#A0F6FF",
-      "ranked": true
+      "ranked": true,
+      "price": 60
     },
     "phase_blink": {
       "name": "PHASENSPRUNG",
       "slot": "spell",
-      "case": "arsenal",
-      "weight": 10,
       "rarity": "EPISCH",
       "description": "Kurzer Sprung in Bewegungsrichtung, dabei unverwundbar. 40–32 s Cooldown.",
       "color": "#A0F6FF",
-      "ranked": true
+      "ranked": true,
+      "price": 60
     },
     "hard_hat": {
       "name": "BAUSTELLENHELM",
       "slot": "head",
-      "case": "style",
-      "weight": 10,
       "rarity": "STANDARD",
       "mods": {
         "magnet": 2
       },
       "description": "+2 Sammelradius je Rang. Sichtbar an deiner Figur.",
       "color": "#FFD166",
-      "ranked": true
+      "ranked": true,
+      "price": 40
     },
     "neon_visor": {
       "name": "NEONVISIER",
       "slot": "head",
-      "case": "style",
-      "weight": 8,
       "rarity": "SELTEN",
       "mods": {
         "magnet": 2
       },
       "description": "+2 Sammelradius je Rang. Sichtbar an deiner Figur.",
       "color": "#00D9D0",
-      "ranked": true
+      "ranked": true,
+      "price": 40
     },
     "skull_mask": {
       "name": "SCHÄDELMASKE",
       "slot": "head",
-      "case": "style",
-      "weight": 6,
       "rarity": "EPISCH",
       "mods": {
         "magnet": 2
       },
       "description": "+2 Sammelradius je Rang. Sichtbar an deiner Figur.",
       "color": "#E879F9",
-      "ranked": true
+      "ranked": true,
+      "price": 40
     },
     "scrap_vest": {
       "name": "SCHROTTWESTE",
       "slot": "body",
-      "case": "style",
-      "weight": 10,
       "rarity": "STANDARD",
       "mods": {
         "armor": 1
       },
       "description": "+1 Rüstung je Rang. Sichtbar an deiner Figur.",
       "color": "#FF9F1C",
-      "ranked": true
+      "ranked": true,
+      "price": 40
     },
     "reactor_plate": {
       "name": "REAKTORPANZER",
       "slot": "body",
-      "case": "style",
-      "weight": 8,
       "rarity": "SELTEN",
       "mods": {
         "armor": 1
       },
       "description": "+1 Rüstung je Rang. Sichtbar an deiner Figur.",
       "color": "#00D9D0",
-      "ranked": true
+      "ranked": true,
+      "price": 40
     },
     "mayhem_jacket": {
       "name": "MAYHEMJACKE",
       "slot": "body",
-      "case": "style",
-      "weight": 6,
       "rarity": "EPISCH",
       "mods": {
         "armor": 1
       },
       "description": "+1 Rüstung je Rang. Sichtbar an deiner Figur.",
       "color": "#A55EEA",
-      "ranked": true
+      "ranked": true,
+      "price": 40
     },
     "steel_boots": {
       "name": "STAHLKAPPEN",
       "slot": "feet",
-      "case": "style",
-      "weight": 10,
       "rarity": "STANDARD",
       "mods": {
         "speed": 0.01
       },
       "description": "+1 % Bewegungstempo je Rang. Sichtbar an deiner Figur.",
       "color": "#AAB9D0",
-      "ranked": true
+      "ranked": true,
+      "price": 40
     },
     "neon_soles": {
       "name": "NEONSOHLEN",
       "slot": "feet",
-      "case": "style",
-      "weight": 8,
       "rarity": "SELTEN",
       "mods": {
         "speed": 0.01
       },
       "description": "+1 % Bewegungstempo je Rang. Sichtbar an deiner Figur.",
       "color": "#00D9D0",
-      "ranked": true
+      "ranked": true,
+      "price": 40
     },
     "raider_boots": {
       "name": "RAIDERSTIEFEL",
       "slot": "feet",
-      "case": "style",
-      "weight": 6,
       "rarity": "EPISCH",
       "mods": {
         "speed": 0.01
       },
       "description": "+1 % Bewegungstempo je Rang. Sichtbar an deiner Figur.",
       "color": "#FF667F",
-      "ranked": true
+      "ranked": true,
+      "price": 40
     },
     "cyan_core": {
       "name": "CYAN CORE",
       "slot": "skin",
-      "case": "style",
-      "weight": 6,
       "rarity": "EPISCH",
       "description": "Eigene Lackierung, Muster und Schussfarbe. Ohne Wertebonus.",
       "color": "#00D9D0",
@@ -361,8 +327,6 @@
     "ember_edge": {
       "name": "EMBER EDGE",
       "slot": "skin",
-      "case": "style",
-      "weight": 6,
       "rarity": "EPISCH",
       "description": "Eigene Lackierung, Muster und Schussfarbe. Ohne Wertebonus.",
       "color": "#FF9F1C",
@@ -372,8 +336,6 @@
     "void_steel": {
       "name": "VOID STEEL",
       "slot": "skin",
-      "case": "style",
-      "weight": 6,
       "rarity": "EPISCH",
       "description": "Eigene Lackierung, Muster und Schussfarbe. Ohne Wertebonus.",
       "color": "#C578FF",
@@ -383,124 +345,111 @@
     "comet": {
       "name": "KOMETENRING",
       "slot": "deco",
-      "case": "style",
-      "weight": 5,
       "rarity": "EPISCH",
       "description": "Ein rotierender Komet umkreist deine Füße. Rein optisch.",
       "color": "#A0F6FF",
       "ranked": false,
-      "group": "ring"
+      "group": "ring",
+      "price": 40
     },
     "circuit": {
       "name": "STROMRING",
       "slot": "deco",
-      "case": "style",
-      "weight": 5,
       "rarity": "EPISCH",
       "description": "Leuchtende Schaltsegmente unter deinem Fighter. Rein optisch.",
       "color": "#00D9D0",
       "ranked": false,
-      "group": "ring"
+      "group": "ring",
+      "price": 40
     },
     "mini_bot": {
       "name": "MINI-BOT",
       "slot": "deco",
-      "case": "style",
-      "weight": 5,
       "rarity": "EPISCH",
       "description": "Ein kleiner dekorativer Roboter begleitet dich. Rein optisch.",
       "color": "#80DEFF",
       "ranked": false,
-      "group": "buddy"
+      "group": "buddy",
+      "price": 40
     },
     "bomb_buddy": {
       "name": "BOMBEN-KUMPEL",
       "slot": "deco",
-      "case": "style",
-      "weight": 5,
       "rarity": "EPISCH",
       "description": "Eine freundliche Fußball-Bombe schwebt mit. Kein Schaden. Rein optisch.",
       "color": "#FF667F",
       "ranked": false,
-      "group": "buddy"
+      "group": "buddy",
+      "price": 40
     },
     "chaos_title": {
       "name": "CHAOS-LEGENDE",
       "slot": "deco",
-      "case": "style",
-      "weight": 5,
       "rarity": "EPISCH",
       "description": "Dein goldener Spielertitel über dem Fighter. Rein optisch.",
       "color": "#FFD166",
       "ranked": false,
-      "group": "title"
+      "group": "title",
+      "price": 40
     },
     "cryo": {
       "name": "KRYOGEWEHR",
       "description": "Klassenwaffe für FROSTY. Werkstattrang: +2 % Schaden je zusätzlichem Rang.",
       "slot": "weapon",
-      "case": "arsenal",
       "rarity": "SELTEN",
       "color": "#89EDFF",
-      "weight": 12,
-      "ranked": true
+      "ranked": true,
+      "price": 60
     },
     "tesla": {
       "name": "TESLASPULE",
       "description": "Klassenwaffe für VOLT. Werkstattrang: +2 % Schaden je zusätzlichem Rang.",
       "slot": "weapon",
-      "case": "arsenal",
       "rarity": "SELTEN",
       "color": "#68E7E0",
-      "weight": 12,
-      "ranked": true
+      "ranked": true,
+      "price": 60
     },
     "lance": {
       "name": "SCHILDLANZE",
       "description": "Klassenwaffe für ROOK. Werkstattrang: +2 % Schaden je zusätzlichem Rang.",
       "slot": "weapon",
-      "case": "arsenal",
       "rarity": "SELTEN",
       "color": "#8BAEFF",
-      "weight": 12,
-      "ranked": true
+      "ranked": true,
+      "price": 60
     },
     "chakram": {
       "name": "MONDCHAKRAM",
       "description": "Klassenwaffe für NYX. Werkstattrang: +2 % Schaden je zusätzlichem Rang.",
       "slot": "weapon",
-      "case": "arsenal",
       "rarity": "SELTEN",
       "color": "#E875EA",
-      "weight": 12,
-      "ranked": true
+      "ranked": true,
+      "price": 60
     },
     "flamer": {
       "name": "FLAMMENWERFER",
       "description": "Klassenwaffe für CINDER. Werkstattrang: +2 % Schaden je zusätzlichem Rang.",
       "slot": "weapon",
-      "case": "arsenal",
       "rarity": "SELTEN",
       "color": "#FF843E",
-      "weight": 12,
-      "ranked": true
+      "ranked": true,
+      "price": 60
     },
     "flame": {
       "name": "GLUTRING",
       "slot": "deco",
-      "case": "style",
-      "weight": 5,
       "rarity": "EPISCH",
       "description": "Cartoon-Flammen tanzen um deinen Standkreis. Rein optisch.",
       "color": "#FF9F1C",
       "ranked": false,
-      "group": "ring"
+      "group": "ring",
+      "price": 40
     },
     "arctic_chrome": {
       "name": "ARCTIC CHROME",
       "slot": "skin",
-      "case": "style",
-      "weight": 6,
       "rarity": "EPISCH",
       "description": "Eigene Lackierung, Muster und Schussfarbe. Ohne Wertebonus.",
       "color": "#A3EFFF",
@@ -510,8 +459,6 @@
     "toxic_stripe": {
       "name": "TOXIC STRIPE",
       "slot": "skin",
-      "case": "style",
-      "weight": 6,
       "rarity": "EPISCH",
       "description": "Eigene Lackierung, Muster und Schussfarbe. Ohne Wertebonus.",
       "color": "#B2EB42",
@@ -524,25 +471,5 @@
     35,
     55,
     80
-  ],
-  "cases": {
-    "crew": {
-      "name": "CREW-CASE",
-      "price": 100,
-      "color": "#C578FF",
-      "description": "Ein Fighter. Nach zwei Duplikaten garantiert der nächste Case einen fehlenden Helden."
-    },
-    "arsenal": {
-      "name": "ARSENAL-CASE",
-      "price": 60,
-      "color": "#FF9F1C",
-      "description": "Waffen, passive Items und zusätzliche Zauber für deine Sammlung."
-    },
-    "style": {
-      "name": "STYLE-CASE",
-      "price": 40,
-      "color": "#00D9D0",
-      "description": "Kopf, Rüstung, Schuhe, Waffenstile und sichtbare Dekoration."
-    }
-  }
+  ]
 }

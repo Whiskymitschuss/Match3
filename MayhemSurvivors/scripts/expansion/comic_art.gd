@@ -34,7 +34,7 @@ static func draw_enemy(g:Node2D,e:Dictionary,decorative:bool=false):
 	var boss=R.BOSS_KINDS.has(e.kind);var texture=BOSSES if boss else ENEMIES
 	var index=boss_index(g,e) if boss else (19 if e.get('elite','')!='' else maxi(0,ENEMY_IDS.find(e.kind)))
 	var region=boss_region(index) if boss else enemy_region(index)
-	var size=Vector2.ONE*float(e.radius)*(3.2 if boss else 2.9)
+	var size=Vector2.ONE*float(e.radius)*(3.40 if boss else 3.08)
 	var clock:float=g.animation_clock if decorative else g.run_time
 	var stride=sin(clock*(5 if boss else 9)+e.pos.x*.01)
 	if e.kind=='breaker_axel' and g.breaker.stage=='hammer':stride=sin(clock*36)*4
@@ -42,7 +42,12 @@ static func draw_enemy(g:Node2D,e:Dictionary,decorative:bool=false):
 	g.draw_set_transform(e.pos+Vector2(0,size.y*.24),0,Vector2(1,.26));g.draw_circle(Vector2.ZERO,e.radius*.9,Color(0,0,0,.3))
 	var pose=Direction.enemy_pose(g,e,decorative)
 	var animated=BossAnimation.pose(g,e,decorative) if boss else {'offset':Vector2.ZERO,'rotation':0.0,'scale':Vector2.ONE}
-	if boss:g.draw_set_transform(Vector2.ZERO);BossAnimation.draw(g,e,false,decorative)
+	if boss:
+		g.draw_set_transform(Vector2.ZERO);BossAnimation.draw(g,e,false,decorative)
+	elif not decorative and not g.saved.settings.get('reduced_motion',false):
+		var kick=absf(stride)*.042
+		animated.scale=Vector2(1.-kick,1.+kick)
+		animated.rotation=stride*.039
 	g.draw_set_transform(e.pos+animated.offset,stride*.018+pose.z*face+animated.rotation*face,Vector2(face*pose.x,pose.y)*animated.scale)
 	var tint=Color(2,2,2) if float(e.get('hit',0))>0 else Color.WHITE
 	if boss and g.united.bosses.rage(e):tint=Color(1.25,.8,.65) if float(e.get('hit',0))<=0 else tint
@@ -57,7 +62,7 @@ static func draw_death(g:Node2D,e:Dictionary):
 	var t=1-float(e.life)/float(e.full);var boss=R.BOSS_KINDS.has(e.kind)
 	var texture=BOSSES if boss else ENEMIES
 	var index=int(e.get('comic_art',4)) if boss else (19 if e.get('elite','')!='' else maxi(0,ENEMY_IDS.find(e.kind)))
-	var size=Vector2.ONE*float(e.radius)*(3.2 if boss else 2.9)*Vector2(1+t*.2,1-t*.65)
+	var size=Vector2.ONE*float(e.radius)*(3.40 if boss else 3.08)*Vector2(1+t*.2,1-t*.65)
 	g.draw_set_transform(e.pos,0,Vector2(e.face,1));g.draw_texture_rect_region(texture,Rect2(-size*Vector2(.5,.72),size),(boss_region(index) if boss else enemy_region(index)),Color(1,1,1,1-t));g.draw_set_transform(Vector2.ZERO)
 
 # Shoulder socket centers measured in the shared 360-unit portrait coordinate system.

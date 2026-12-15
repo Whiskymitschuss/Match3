@@ -4,7 +4,6 @@ const Hero=preload('res://scripts/ui/character_art.gd')
 const Weapon=preload('res://scripts/ui/combat_art.gd')
 const WEARABLES=preload('res://assets/ui/garage/wearables.png')
 const WEAR_IDS=['hard_hat','neon_visor','skull_mask','scrap_vest','reactor_plate','mayhem_jacket','steel_boots','neon_soles','raider_boots']
-const CASES=preload('res://assets/ui/garage/cases.png')
 static var icons:Dictionary={}
 static func icon(id:String) -> Texture2D:
 	if not icons.has(id):
@@ -14,7 +13,6 @@ static func icon(id:String) -> Texture2D:
 		var path='res://assets/ui/meta/'+id+'.svg' if id in ['comet','circuit','flame','mini_bot','bomb_buddy','chaos_title'] else 'res://assets/ui/garage/'+id+'.svg'
 		icons[id]=load(path)
 	return icons[id]
-static func case_region(id:String) -> Rect2:return Rect2(['crew','arsenal','style'].find(id)*CASES.get_width()/3.0,0,CASES.get_width()/3.0,CASES.get_height())
 static func skin_color(loadout:Dictionary) -> Color:
 	var id:String=loadout.get('skin','')
 	return Color(C.catalog().items[id].color) if C.catalog().items.has(id) else Color.WHITE

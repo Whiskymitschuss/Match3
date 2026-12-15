@@ -42,7 +42,7 @@ func run():
 	check(g.saved.meta.coins==0 and g.saved.settings.quality=='HIGH' and g.selected==1 and g.arena_id=='scrapyard','Wallet, graphics and character/arena choices are isolated')
 	check(g.switch_profile(alpha) and g.saved.meta.coins==500 and g.saved.settings.quality=='LOW' and g.selected==1 and g.arena_id=='reactor' and g.selected_difficulty=='veteran','All individual choices restore together')
 	# Every transaction path uses the active profile, including persisted pending receipts.
-	g.garage.save_path='';check(g.garage.transact('open','crew'),'Actual crew transaction persists in active player file')
+	g.garage.save_path='';check(g.garage.transact('draw'),'Actual crew transaction persists in active player file')
 	var active=Save.load_local(g.active_save_path());var untouched=Save.load_local(g.profiles.path_for(beta))
 	check(not active.collection.pending.is_empty() and untouched.collection.pending.is_empty() and untouched.collection.heroes==['bruiser','sparky'],'Case pending state and fighter unlock cannot leak between players')
 	g.garage.reveal();g.handle_back();await process_frame;await process_frame;check(g.saved.collection.pending.is_empty(),'Android back acknowledges a revealed case once and returns safely')

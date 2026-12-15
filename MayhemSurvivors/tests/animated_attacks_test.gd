@@ -26,6 +26,7 @@ func run():
 		var button=g.ability_button;var rect=g.ability_rect()
 		check(button.position==rect.position and button.size==rect.size,'Existing full touch target preserved '+str(hero))
 		check(button.get_theme_stylebox('normal') is StyleBoxEmpty and button.get_theme_stylebox('pressed') is StyleBoxEmpty,'No rectangular ability frame in any interaction state '+str(hero))
+		if hero==1:g.spawn_enemy('grunt');g.enemies.back().pos=g.player.position+Vector2(120,0)
 		button.pressed.emit()
 		check(g.hero_ability.activations==1,'Circular control still activates actual power '+str(hero))
 		g.pause_game();var cd=g.hero_ability.cooldown;var clock=g.run_time;g._physics_process(.4)

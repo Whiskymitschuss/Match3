@@ -1,6 +1,6 @@
 extends SceneTree
 const R=preload('res://scripts/core/roster.gd')
-const HP={2:600,4:1800,6:3200,8:5500,10:12500}
+const HP={2:1050,4:2775,6:4900,8:8400,10:20600}
 const LIMIT={2:60,4:65,6:75,8:80,10:90}
 var g
 var passed=0

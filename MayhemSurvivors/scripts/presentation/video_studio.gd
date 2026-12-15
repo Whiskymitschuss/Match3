@@ -51,7 +51,6 @@ func unlock():
   if item.slot=='deco' and not s.meta.owned.has(id):s.meta.owned.append(id)
  s.unlocked_styles=['class','gold','mayhem','reactor']
  s.meta.coins=maxi(int(s.meta.coins),1000000);s.collection.parts=1000000
- for id in s.collection.tickets:s.collection.tickets[id]=999
  s.world_progress.unlocked=R.ARENAS.duplicate();s.unlocked_arenas=R.ARENAS.duplicate()
  for id in R.HEROES:s.records[id].best_wave=10;s.records[id].kills=maxi(250,int(s.records[id].kills));s.records[id].wins=maxi(1,int(s.records[id].wins))
  for id in preload('res://scripts/progression/daily_rewards.gd').IDS:

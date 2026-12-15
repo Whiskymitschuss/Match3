@@ -12,7 +12,7 @@
   "sparky": {
     "id": "impulse",
     "name": "IMPULSGRANATE",
-    "description": "Wirft automatisch eine Granate zum nächsten Gegner. Explosion verlangsamt normale Gegner.",
+    "description": "Tippen priorisiert Bosse, dann Gruppen. Ziehen und loslassen zielt manuell. Normale Gegner werden langsamer.",
     "cooldown": 10.0,
     "reach": 450.0,
     "radius": 180.0,

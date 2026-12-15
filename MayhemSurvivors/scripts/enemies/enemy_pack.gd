@@ -1,4 +1,5 @@
 extends RefCounted
+const Fx=preload('res://scripts/combat/attack_fx.gd')
 var game:Node2D
 var enabled=true
 const CONFIG={'bombling':{'first':2,'cap':4,'warm':1.4,'cooldown':4.0,'range':150},'longshot':{'first':4,'cap':2,'warm':1.6,'cooldown':4.0,'range':700},'hexling':{'first':6,'cap':2,'warm':1.7,'cooldown':5.0,'range':480}}
@@ -51,15 +52,12 @@ func resolve(e:Dictionary):
 		var dir:Vector2=(e.pack_aim-e.pos).normalized()
 		if dir.length_squared()>.01:game.shoot(e.pos,dir,e.damage,true,540,1.6);game.sound('spitter_fire')
 	elif e.kind=='hexling' and game.arena_hazards.items.size()<12:
-		game.arena_hazards.bomb(e.pack_aim,100,.8);game.arena_hazards.items.back().damage=e.damage
+		game.arena_hazards.bomb(e.pack_aim,100,.8);game.arena_hazards.items.back().damage=e.damage;game.arena_hazards.items.back().hex=true
 func draw():
 	for e in game.enemies:
 		if not CONFIG.has(e.kind) or e.get('pack_stage','') not in ['windup','release']:continue
-		var color=Color('#FFD166');var progress=1-float(e.pack_clock)/float(CONFIG[e.kind].warm) if e.pack_stage=='windup' else 1.0
-		game.draw_arc(e.pos,e.radius+12,-PI*.5,-PI*.5+TAU*progress,28,color,3,true)
-		if e.kind=='bombling':
-			game.draw_circle(e.pack_origin,120,Color(1,.4,.1,.12));game.draw_arc(e.pack_origin,120,0,TAU,32,Color('#FF9F1C'),3,true)
-		elif e.kind=='longshot':
-			var end:Vector2=e.pack_origin+(e.pack_aim-e.pack_origin).normalized()*864
-			game.draw_line(e.pack_origin,end,Color(1,.25,.3,.65),4,true)
-		else:game.draw_arc(e.pack_aim,100,0,TAU,32,Color('#E879F9'),4,true)
+		var warm=float(CONFIG[e.kind].warm)
+		var age=clampf(warm-e.pack_clock,0,warm) if e.pack_stage=='windup' else warm
+		if e.kind=='bombling':Fx.field(game,e.pack_origin,120,age,warm,Fx.MAGMA)
+		elif e.kind=='longshot':Fx.dash(game,e.pack_origin,e.pack_origin+e.pack_origin.direction_to(e.pack_aim)*864,14,Fx.MAGMA,age/warm)
+		else:Fx.field(game,e.pack_aim,100,age,warm,Fx.RIFT)

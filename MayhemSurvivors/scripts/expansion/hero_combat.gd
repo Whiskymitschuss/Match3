@@ -1,4 +1,5 @@
 extends RefCounted
+const Fx=preload('res://scripts/combat/attack_fx.gd')
 const R=preload('res://scripts/core/roster.gd')
 var game:Node2D
 var fire_fields:Array=[]
@@ -118,6 +119,6 @@ func update(dt:float):
 func draw():
 	for f in fire_fields:preload('res://scripts/combat/attack_art.gd').flame(game,f.pos,f.radius,game.run_time,Color('#FF9F45'))
 	if fire_clock>0:preload('res://scripts/combat/attack_art.gd').flame(game,game.player.position,220,game.run_time,Color('#FF9F45'))
-	if shield>0:game.draw_arc(game.player.position,49,0,TAU*shield/80,48,Color('#8BAEFF'),6,true)
+	if shield>0:Fx.crescent(game,game.player.position,49,10,0,TAU*shield/80,Fx.CRYO,.94,Fx.time(game))
 	if decoy_time>0:
 		var art=preload('res://scripts/expansion/comic_art.gd');game.draw_texture_rect_region(art.HEROES,Rect2(decoy-Vector2(48,64),Vector2(96,96)),art.hero('nyx'),Color(.8,.4,1,.4))

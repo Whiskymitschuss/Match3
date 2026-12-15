@@ -61,11 +61,20 @@ func walk(dt:float,wish:Vector3):
 	velocity.y=-1 if is_on_floor() else velocity.y-20*dt
 	move_and_slide();position.x=clampf(position.x,-18.5,18.5);position.z=clampf(position.z,-12.5,12.5)
 	impulse=impulse.move_toward(Vector3.ZERO,dt*12)
+var locomotion=Vector3.ZERO
 func hero_step(dt:float,movement:Vector3,aim:Vector3):
-	time+=dt;walk(dt,movement*speed)
+	time+=dt
+	locomotion=locomotion.move_toward(movement*speed,dt*(57. if movement.is_zero_approx() else 43.))
+	var start=position
+	walk(dt,locomotion)
+	var travel=(position-start)*Vector3(1,0,1)
+	var half=int(model.rig.phase/PI)
 	if aim.length_squared()>.01:facing=aim.normalized()
 	elif movement.length_squared()>.01:facing=movement.normalized()
-	model.pose(dt,time,movement.length()*speed,facing,movement)
+	model.pose(dt,time,travel.length()/maxf(dt,.001),facing,travel.normalized())
+	if half!=int(model.rig.phase/PI):
+		var boot=model.rig.limbs[half%2][2]
+		game.arena.traces.step_at(boot.global_position,model.rotation.y+boot.rotation.y)
 func boss_move() -> String:
 	var sets=[['slam','charge','cross'],['ring','fan','arc'],['hook','mortar','charge'],['cross','burst','meteor'],['spit','summon','hex'],['frost','ring','fan'],['arc','cross','snipe'],['shards','ring','cross'],['mortar','blink','burst'],['hex','spiral','summon']]
 	if kind=='boss':return 'slam' if attack_index%2==1 else 'charge'
@@ -93,6 +102,12 @@ func begin_attack():
 func release():
 	clear_warning();stage='recovery';timer=1.15;model.fire()
 	var tint=Color(C.color(kind));var spread=.95 if move_name in ['slash','zigzag','leech'] else 0.0
+	if move_name in ['mortar','meteor','hex','blink']:
+		game.arena.traces.hit(target,attack_radius*1.35)
+	elif move_name in ['slam','explode','ring','frost','cross']:
+		game.arena.traces.hit(origin,attack_radius*1.19)
+	elif spread>0:
+		game.arena.traces.hit(origin+facing*attack_radius*.7,1.08)
 	match move_name:
 		'charge','roll','hook':stage='charge';timer=1.4;return
 		'spit','snipe','arc','fan','burst','spiral','shards':
@@ -146,7 +161,9 @@ func enemy_step(dt:float):
 			elif timer<=0:release()
 		elif stage=='charge':
 			var direction=global_position.direction_to(target);direction.y=0;facing=direction;wish=direction*minf(10.0*rage,global_position.distance_to(target)/maxf(.001,dt))
-			if global_position.distance_to(target)<.3 or timer<=0:stage='recovery';timer=1.3
+			if global_position.distance_to(target)<.3 or timer<=0:
+				stage='recovery';timer=1.3
+				game.arena.traces.hit(global_position,3. if boss else 1.53)
 		elif stage=='recovery':
 			if timer<=0:stage='chase';timer=.8
 		else:
@@ -161,7 +178,17 @@ func enemy_step(dt:float):
 				if away.length_squared()>.01 and away.length_squared()<1.9:wish+=away.normalized()*(1.4-away.length())*1.3
 			var reach=9.0 if boss or role in ['charge','spit','fan','snipe','hex','mortar','heal','summon','arc','burst','blink','roll'] else (4.0 if role in ['slam','frost','explode'] else 2.2)
 			if timer<=0 and aim.length()<reach and game.warning_count()<4:begin_attack();wish=Vector3.ZERO
+	var old_pos=position
+	var half=floori((model.beast.phase+PI*.5)/PI)
 	walk(dt,wish*(.55 if status_time>0 else 1.0))
 	if stage=='charge' and contact_clock<=0 and global_position.distance_to(game.hero.global_position)<radius+.55:contact_clock=.9;game.hurt(damage)
 	var charge=clampf(1-timer/warm,0,1) if stage=='windup' else 0.0
-	model.pose(dt,time,wish.length(),facing,wish,charge)
+	model.beast.cast=move_name if move_name!='' else role
+	model.beast.stage=stage
+	model.beast.rage=rage>1.
+	model.beast.stunned=stun>0.
+	var traveled=((position-old_pos)*Vector3(1,0,1)).length()
+	model.pose(dt,time,traveled/maxf(.001,dt),facing,wish,charge)
+	if half!=floori((model.beast.phase+PI*.5)/PI) and kind!='drone' and model.beast.style not in ['fan','leech','void']:
+		var shin=model.beast.chains[1-half%2][3]
+		game.arena.traces.step_at(shin.to_global(Vector3(0,-.26,-.063)),model.rotation.y,true,boss or stage=='charge')

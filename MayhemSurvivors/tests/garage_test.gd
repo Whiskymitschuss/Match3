@@ -26,29 +26,29 @@ func run():
 	g.selected=5;g.start_run();check(g.state==g.State.CHARACTER_SELECT,'Locked fighter cannot bypass selection')
 	g.main_menu();g.tutorial.start();check(g.state==g.State.COMBAT and g.selected==1 and g.tutorial.active,'Training uses the freely available Sparky')
 	g.tutorial.stop(true);check(Unlocks.available(g.saved,'sparky') and not Unlocks.available(g.saved,'kicksy'),'Tutorial does not unlock case fighters')
-	g.garage.cases();check(not g.garage.open_case('crew'),'New player has no unearned case');g.saved.collection.tickets.crew=1;g.saved.collection.tickets.style=1;g.saved.collection.seed=18018
-	check(g.garage.open_case('crew'),'Real free crew opening succeeds')
+	g.saved.settings.reduced_motion=true;g.garage.cards();check(not g.garage.open_pack(),'No unearned card');g.saved.meta.coins=200;g.saved.collection.seed=18018;g.garage.cards()
+	check(g.garage.open_pack(),'Paid fighter card opens')
 	var receipt=g.saved.collection.pending.duplicate(true);var drawn=receipt.id
 	check(Unlocks.available(g.saved,drawn) and g.saved.collection.levels.has(C.STARTERS[drawn]),'Case unlocks actual fighter and starter')
 	var loaded=Save.load_local(path)
-	check(loaded.collection.pending.serial==receipt.serial and loaded.collection.heroes.has(drawn) and loaded.collection.tickets.crew==0,'Result saved before reveal')
-	check(not g.garage.open_case('crew') and g.saved.collection.opened==1,'Second opening blocked by outstanding receipt')
-	g.saved=loaded;g.garage.cases();check(g.saved.collection.opened==1,'Reopening saved reveal never grants twice')
+	check(loaded.collection.pending.serial==receipt.serial and loaded.collection.heroes.has(drawn) and loaded.meta.coins==100,'Result saved before reveal')
+	check(not g.garage.open_pack() and g.saved.collection.opened==1,'Second opening blocked by outstanding receipt')
+	g.saved=loaded;g.garage.cards();check(g.saved.collection.opened==1,'Reopening saved reveal never grants twice')
 	check(g.garage.transact('ack','',receipt.serial) and g.saved.collection.pending.is_empty(),'Actual acknowledge transaction')
 	check(not g.garage.transact('ack','',receipt.serial),'Duplicate acknowledge rejected')
 	var before=g.saved.duplicate(true);g.garage.save_path='user://missing_garage_test_directory_018/state.json'
-	check(not g.garage.open_case('style') and g.saved==before,'Failed save restores tickets, ownership, seed, history and wallet')
+	check(not g.garage.transact('draw') and g.saved==before,'Failed save restores ownership, seed, history and wallet')
 	g.garage.save_path=path;g.garage.error='';g.saved.meta.coins=60
-	g.saved.collection.tickets.arsenal=0;check(g.garage.open_case('arsenal') and g.saved.meta.coins==0,'Paid arsenal spends permanent coins exactly')
-	receipt=g.saved.collection.pending.duplicate(true);g.garage.transact('ack','',receipt.serial)
+	check(g.garage.transact('buy','splitgun') and g.saved.meta.coins==0,'Paid equipment spends permanent coins exactly')
+
 	var legacy=Save.defaults();legacy.erase('collection');legacy.meta.coins=123;legacy.kills=900;legacy.records.sparky.games=2;legacy.records.sparky.kills=100
 	Save.save_local(legacy,path);loaded=Save.load_local(path)
 	check(loaded.collection.heroes==['bruiser','sparky'] and loaded.meta.coins==123 and loaded.records.sparky.kills==100,'Old profile migrates roster but preserves coins and attributed stats')
 	check(FileAccess.file_exists(Save.sidecar(path,'pre_garage')),'Pre-garage profile backed up')
 	fresh();var state=g.saved.duplicate(true)
-	check(not g.garage.transact('open','style') and g.saved==state,'Combat cannot spend or mutate inventory')
+	check(not g.garage.transact('draw') and g.saved==state,'Combat cannot spend or mutate inventory')
 	for paused in [g.State.PAUSED,g.State.SHOP,g.State.LEVEL_UP]:
-		g.state=paused;check(not g.garage.transact('open','style') and g.saved==state,'Inventory transaction blocked in '+str(paused))
+		g.state=paused;check(not g.garage.transact('draw') and g.saved==state,'Inventory transaction blocked in '+str(paused))
 	fresh();g.saved.collection.levels.reactor_plate=3;g.saved.collection.levels.neon_soles=2;g.saved.collection.levels.heart_module=4;g.saved.collection.levels.hard_hat=1;g.saved.collection.levels.hammer=5
 	for id in ['reactor_plate','neon_soles','heart_module','hard_hat']:C.equip(g.saved,'bruiser',id)
 	g.start_run();g.begin_wave();check(g.max_hp==140 and g.hp==140 and g.armor==3 and g.magnet==102 and near(g.speed,183.6),'Actual combat applies equipped gear once')
@@ -95,8 +95,8 @@ func run():
 	loaded=Save.load_local(path);check(loaded.collection.loadouts.bruiser.body=='scrap_vest','Equipped outfit survives restart')
 	for slot in g.garage.SLOT_NAMES:
 		g.garage.show(0,slot);check(g.ui_root.get_child_count()>15,'Populated inventory category '+slot)
-	for id in ['crew','arsenal','style']:g.garage.chances(id);check(g.ui_root.get_child_count()>8,'Real chance screen '+id)
-	g.garage.history();check(g.state==g.State.CHARACTER_SELECT,'Journal remains usable')
+	g.garage.odds();check(g.ui_root.get_child_count()>8,'Live odds screen')
+	g.garage.cards();check(g.state==g.State.CHARACTER_SELECT,'Album remains usable')
 	for id in ['head','body','feet','skin','item','spell']:
 		for key in C.catalog().items:
 			if C.catalog().items[key].slot==id:check(g.GearArt.icon(key)!=null,'Real visible item asset '+key)
