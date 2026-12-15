@@ -1,0 +1,8 @@
+<de-DE>
+- Neuer Stilentwurf für Sparky, Bruiser und den Schrottplatz.
+- Einheitliche Vektorfiguren mit passenden Händen, Hammer und Blaster.
+- Ruhigere Kampffläche und wiederkehrende Schrottplatz-Bauteile.
+- Drei deutlich unterscheidbare Standardgegner im Schrottplatz.
+- Klarere Kampfbuttons und Joystick für die beiden Starter.
+- Spielwerte, Steuerungsflächen und lokale Spielstände bleiben erhalten.
+</de-DE>
