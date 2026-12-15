@@ -14,6 +14,18 @@
 3. Für die Homepage das fertige V7-ZIP verwenden. Der ältere Stand liegt unter `website/`. Die Vorversion V6 ist unter `Archive/` abgelegt.
 4. Zum Prüfen unter Linux im Wurzelverzeichnis `sha256sum -c BACKUP-SHA256.txt` ausführen. Die Prüfliste deckt die aktuellen Projektdateien und die hinzugefügten Downloads ab. Historische Downloads aus dem früheren Repository sind nicht Teil der Prüfliste.
 
+## Nur die beiden Godot-Projekte holen
+
+Die vollständige Historie enthält mehrere Gigabyte alter APKs und Videos. Mit Git lassen sich die beiden Spiele und die Website auch einzeln laden.
+
+```bash
+git clone --branch backup/mayhem-v57 --single-branch --depth 1 --filter=blob:none --sparse https://github.com/Whiskymitschuss/Match3.git Mayhem-Recovery
+cd Mayhem-Recovery
+git sparse-checkout set MayhemSurvivors MayhemSurvivors3D RFWorlds-V7
+```
+
+Der Befehl für die vollständige Prüfliste setzt voraus, dass auch Downloads, Archive und Artwork abgerufen wurden. Ein älterer Zwischenstand der Garage liegt zusätzlich in `Archive/Garage-v0.18-checkpoint.bundle`. Er benötigt die vollständige Git-Historie bis zum Commit `c36b700`. Der aktuelle Spielstand ist unabhängig davon.
+
 Der Sicherungsstand enthält keine Geräte-Spielstände. Der folgende Text stammt aus der früheren Beta 14 und dient als Versionshistorie.
 
 ---
