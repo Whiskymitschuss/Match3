@@ -1,0 +1,74 @@
+name: Build Mayhem 3D 0.7 test APK
+on:
+  push:
+    branches: ['build/mayhem-3d-070']
+permissions:
+  contents: read
+jobs:
+  apk:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: MayhemSurvivors3D
+          persist-credentials: false
+      - name: Fetch and verify official Godot 4.6.3
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          url=https://github.com/godotengine/godot/releases/download/4.6.3-stable/Godot_v4.6.3-stable
+          curl -fsSL --retry 3 "${url}_linux.x86_64.zip" -o godot.zip
+          echo "d0bc2113065e481c9c2c2b2c37daa4e8be3fe9e27f0ab9ab0b6096e9a37907f3  godot.zip" | sha256sum -c
+          unzip -q godot.zip
+          mv Godot_v4.6.3-stable_linux.x86_64 godot
+          chmod +x godot
+          echo "$RUNNER_TEMP" >> "$GITHUB_PATH"
+          curl -fsSL --retry 3 "${url}_export_templates.tpz" -o templates.zip
+          echo "3fbe2c0e2dec9d537ab9ec97bcf8da91dcf23357fc51f67092dd068d839290a8  templates.zip" | sha256sum -c
+          dest="$HOME/.local/share/godot/export_templates/4.6.3.stable"
+          mkdir -p "$dest"
+          unzip -qj templates.zip 'templates/android*' -d "$dest"
+      - name: Prepare disposable debug identity and side-by-side installation
+        shell: bash
+        working-directory: MayhemSurvivors3D
+        run: |
+          set -euo pipefail
+          mkdir -p "$HOME/.config/godot"
+          key="$RUNNER_TEMP/motion.keystore"
+          "$JAVA_HOME_17_X64/bin/keytool" -genkeypair -keystore "$key" -storepass android -alias androiddebugkey -keypass android -dname "CN=Android Debug,O=Android,C=US" -keyalg RSA -keysize 2048 -validity 10000
+          cat > "$HOME/.config/godot/editor_settings-4.6.tres" <<EOF
+          [gd_resource type="EditorSettings" format=3]
+
+          [resource]
+          export/android/java_sdk_path = "$JAVA_HOME_17_X64"
+          export/android/android_sdk_path = "$ANDROID_HOME"
+          export/android/debug_keystore = "$key"
+          export/android/debug_keystore_user = "androiddebugkey"
+          export/android/debug_keystore_pass = "android"
+          EOF
+          sed -i 's/prototype3d"/prototype3d.motion07"/; s/Mayhem 3D Test"/Mayhem 3D Motion"/' export_presets.cfg
+      - name: Import resources, check scripts and export Android
+        shell: bash
+        working-directory: MayhemSurvivors3D
+        run: |
+          set -euo pipefail
+          export JAVA_HOME="$JAVA_HOME_17_X64"
+          python3 tools/build_motion.py 2>&1 | tee "$RUNNER_TEMP/export.log"
+          if grep -Eq 'SCRIPT ERROR:|SHADER ERROR:|Parse Error:|Failed to load script' "$RUNNER_TEMP/export.log"; then exit 1; fi
+          apk=builds/MayhemSurvivors-3D-Beta-v0.7.0.apk
+          tools=$(find "$ANDROID_HOME/build-tools" -mindepth 1 -maxdepth 1 -type d | sort -V | tail -1)
+          "$tools/apksigner" verify --verbose "$apk"
+          "$tools/zipalign" -c -P 16 4 "$apk"
+          "$tools/aapt2" dump badging "$apk" > "$RUNNER_TEMP/manifest.txt"
+          grep "^package: name='com.rfworlds.mayhemsurvivors.prototype3d.motion07' versionCode='7' versionName='0.7.0-3d-beta'" "$RUNNER_TEMP/manifest.txt"
+          grep "^native-code: 'arm64-v8a'" "$RUNNER_TEMP/manifest.txt"
+          sha256sum "$apk"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Mayhem-3D-Motion-0.7.0
+          path: MayhemSurvivors3D/builds/MayhemSurvivors-3D-Beta-v0.7.0.apk
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 30
