@@ -2,6 +2,7 @@ extends CharacterBody3D
 const Model=preload('res://scripts/model.gd')
 const C=preload('res://scripts/catalog.gd')
 var kind='sparky'
+static var contact_mesh:PlaneMesh
 var game:Node
 var model:Node3D
 var hp=26.0
@@ -44,11 +45,27 @@ func _ready():
 	if kind in ['runner','leech']:model.scale=Vector3.ONE*1.05;radius=.4
 	if boss:model.scale=Vector3.ONE*1.85
 	if kind=='drone':model.position.y=.35
+	# One shared, unlit contact patch keeps actors grounded on mobile.
+	if contact_mesh==null:
+		contact_mesh=PlaneMesh.new()
+		contact_mesh.size=Vector2(1.82,1.34)
+		var shadow_material=ShaderMaterial.new()
+		shadow_material.shader=preload('res://assets/shaders/contact.gdshader')
+		shadow_material.render_priority=-5
+		contact_mesh.material=shadow_material
+	var shade=MeshInstance3D.new()
+	shade.mesh=contact_mesh
+	shade.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	shade.position=Vector3(0,.026,.046)
+	shade.scale=Vector3.ONE*(1.71 if boss else (1.24 if kind=='brute' else .91))
+	add_child(shade)
 func aim_point() -> Vector3:return global_position+Vector3.UP*(1.8 if boss else 1.12)
 func receive(amount:float,crit:bool=false):
 	if dead:return
 	if role=='shield' and stage=='chase':amount*=.65
-	hp-=amount;model.hit_flash();game.fx.number(global_position,amount,crit);game.fx.burst(aim_point(),Color(C.color(kind)),4,1.5)
+	hp-=amount;model.hit_flash();
+	if model.beast:model.beast.struck(game.hero.position.direction_to(position))
+	game.fx.number(global_position,amount,crit);game.fx.burst(aim_point(),Color(C.color(kind)),4,1.5)
 	if hp<=0:dead=true;clear_warning();collision_layer=0;game.enemy_defeated(self)
 func clear_warning():
 	if is_instance_valid(warning):warning.queue_free()
@@ -82,6 +99,7 @@ func boss_move() -> String:
 	return moves[(attack_index-1)%moves.size()]
 func begin_attack():
 	origin=global_position;target=game.hero.global_position;target.y=0;stage='windup';contact_clock=0;attack_index+=1
+	model.beast.prepare(attack_index)
 	var aim=target-origin;aim.y=0;facing=aim.normalized();move_name=boss_move() if boss else role
 	warm=1.25 if boss else (.65 if move_name in ['slash','zigzag','leech'] else 1.1)
 	if boss and hp<max_hp*.4:warm*=.82

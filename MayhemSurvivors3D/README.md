@@ -1,6 +1,17 @@
-# Mayhem Survivors – Native 3D Impact Beta 0.6
+# Mayhem Survivors – Native 3D Motion Beta 0.7
 
 Eigenständige, offline spielbare Godot-4.6.3-Fassung für Android ARM64. Die 2D-Version bleibt im separaten Projekt `MayhemSurvivors` unverändert.
+
+## Bewegung und Licht in 0.7
+
+- Die 15 Kämpfer setzen ihre Füße beim Laufen in der Welt auf. Das Bein folgt dem Standfuß, bis der nächste Schritt beginnt. Oberkörper, Haare und Blick reagieren auf Bewegung und Waffeneinsatz.
+- Die Nahkampf- und Wurfwaffen bekommen je sechs Schlüsselposen in `scripts/motion_clips.gd`. Orbit und Chakram teilen den Grundschwung. Die zweite Hand folgt beim Nachladen der Energiezelle. Bei Schusswaffen beeinflusst der Waffentyp Rückstoß und Schulterbewegung.
+- Die Gegner verlagern beim Angriff ihr Gewicht und reagieren auf die Trefferrichtung. Die Fallbewegung der Bosse dauert länger. Schusslicht, fliegende Funken und geschwungene Waffenspuren unterstützen die Treffer.
+- Die zehn Arenen haben angepasstes Licht und neue Bodendetails. Auf LOW entfallen das zusätzliche Kantenlicht, die Mündungsbeleuchtung und die zweite Texturschicht.
+- In der Figurenwahl lässt sich die Haltung der Waffe im Leerlauf ansehen. Mit aktiver Kamerabewegung zeigen die Schützen dort auch den Zellwechsel.
+
+**Stand der Auslieferung**  
+Dieser Zweig enthält den Quellstand für 0.7. Die früheren APKs, Bilder und Prüfberichte im Sicherungsordner stammen aus älteren Fassungen. Die neue Version wurde noch nicht mit Godot kompiliert oder auf Android gespielt.
 
 ## Bodenkontakt und Zellwechsel 0.6
 
@@ -60,12 +71,18 @@ Wind bewegt Gras und Baumkronen. Im Neonhafen, in den Giftgärten und auf den St
 - **Eigener lokaler Spielstand:** Coins, Kämpfer, Welten, Abschlüsse, Ausrüstung, Bestwerte und Einstellungen. Schreiben über temporäre Datei mit Sicherungskopie; beschädigte Hauptdateien können aus der Sicherung gelesen werden. Keine Anmeldung, keine Übertragung auf andere Geräte.
 - Transparente HUD-Leisten, schwebender Touch-Joystick, zweite Fingeraktion, Wischwechsel bei Kämpfern/Welten, Pause, Hilfe, kurze Kicksy-Tipps, Kamerawechsel, LOW/MEDIUM/HIGH, Schatten, reduzierte Kamerabewegung, Ton und FPS-Anzeige.
 
-## Direkt testen
+## Android-Version erstellen
 
-Die APK **MayhemSurvivors-3D-Beta-v0.6.0.apk** installieren. Sie heißt weiterhin **Mayhem 3D Test**, aktualisiert die vorherige 3D-Test-App und bleibt getrennt vom ursprünglichen 2D-Spiel.
+In Godot 4.6.3 mit Android-Exportvorlagen, JDK und konfiguriertem Android-SDK das Projekt öffnen und das Profil **Android 3D Test** als Debug-APK exportieren. Alternativ im Projektordner mit Python 3 den lokalen Export starten.
+
+```sh
+python tools/build_motion.py
+```
+
+Der Pfad zur ausführbaren Godot-Datei kann als erstes Argument angegeben werden. Das Hilfsskript importiert die Ressourcen, lässt Godot die Skripte prüfen und erstellt `builds/MayhemSurvivors-3D-Beta-v0.7.0.apk`. Es startet das Spiel nicht. Für ein Update mit vorhandenen 3D-Spielständen muss derselbe Signaturschlüssel wie bei der installierten 3D-App verwendet werden. Bei einem Signaturkonflikt die vorhandene App nicht deinstallieren, da dabei lokale Daten verloren gehen können.
 
 - Paket: `com.rfworlds.mayhemsurvivors.prototype3d`
-- VersionCode 6 / VersionName `0.6.0-3d-beta`
+- VersionCode 7 / VersionName `0.7.0-3d-beta`
 - ARM64, Android 7.0 / API 24+, OpenGL ES 3.0; Testsignatur, kein Store-Release.
 - Kein Internetzugriff, keine Werbung, keine Telemetrie, keine Echtgeldzahlungen.
 - Das neue 3D-Kampagnenformat beginnt mit **0 Coins, Sparky und Bruiser, Welt 1**. Die Bestwerte aus dem kleinen 3D-0.1-Techniktest werden nicht als Kampagnenfortschritt übernommen. Der 2D-Spielstand wird nicht gelesen.
@@ -83,7 +100,7 @@ Der volle Funktionsumfang und die visuelle Detailtiefe der 2D-Fassung sind nicht
 
 Für finale High-End-Art fehlen insbesondere ausgearbeitete Produktionsmodelle, individuelle Gesichts- und Körper-Rigs, ausführliche Animationssätze, eine zusätzliche Licht-/Kompositionsrunde und Tests auf echten Android-GPUs. Das hier ist eine konkrete Basis zum Spielen und Beurteilen, keine Behauptung, diese Arbeit sei bereits erledigt.
 
-## Prüfung
+## Frühere Prüfungen bis Version 0.6
 
 In 0.5 wurden 5200 Posen von Gegnern und Bossen geprüft, auch mit den aus der APK entpackten Ressourcen. Der Kampagnentest umfasst die erste Arena.
 

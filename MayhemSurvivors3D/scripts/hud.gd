@@ -59,20 +59,18 @@ func show_title():
 	button(p,'SO SPIELST DU',Vector2(p.size.x*.5+7,315),Vector2((p.size.x-65)*.5,48),show_info)
 	button(p,'FREIER TEST: '+('AN' if game.creative else 'AUS'),Vector2(25,380),Vector2(p.size.x-50,48),func():game.creative=not game.creative;show_title(),Color('#B4A7E9'))
 	label(p,'Alle Kämpfer & Welten im freien Test. Keine Belohnungen.' if game.creative else 'Offline · eigener Spielstand · kein Shop mit Echtgeld',Vector2(25,454),19,Color('#AEC3CB'),Vector2(p.size.x-50,45))
-	label(self,'0.6 / 3D IMPACT BETA',Vector2(36,view().y-43),17,Color('#B1B6C5'))
+	label(self,'0.7 / 3D MOTION BETA',Vector2(36,view().y-43),17,Color('#B1B6C5'))
 func show_info():
 	clear();page='help';header('KICKSYS TRAINING','REIN INS MAYHEM')
 	var p=side_panel(550)
 	label(p,'01  BEWEGEN',Vector2(24,18),26,Color('#70E4D4'))
 	label(p,'Links berühren und ziehen. Am PC: WASD / Pfeile.',Vector2(24,55),21,Color('#D6E1E3'))
 	label(p,'02  KÄMPFEN',Vector2(24,107),26,Color('#70E4D4'))
-	label(p,'Deine Waffe zielt automatisch. Abstand halten!
-Farbige Bodenwellen kündigen echte Angriffe an.',Vector2(24,144),21,Color('#D6E1E3'),Vector2(p.size.x-48,70))
+	label(p,'Deine Waffe zielt automatisch. Abstand halten!\nFarbige Bodenwellen kündigen echte Angriffe an.',Vector2(24,144),21,Color('#D6E1E3'),Vector2(p.size.x-48,70))
 	label(p,'03  SPEZIAL',Vector2(24,227),26,Color('#70E4D4'))
 	label(p,'Rechts antippen / SPACE. Jede Figur hat ihre Fähigkeit.',Vector2(24,264),21,Color('#D6E1E3'))
 	label(p,'04  WACHSEN',Vector2(24,316),26,Color('#70E4D4'))
-	label(p,'Pro Welle ein Upgrade. Alle 2 Wellen ein Boss.
-Welle 10 schafft die Welt und öffnet die nächste.',Vector2(24,353),21,Color('#D6E1E3'),Vector2(p.size.x-48,70))
+	label(p,'Pro Welle ein Upgrade. Alle 2 Wellen ein Boss.\nWelle 10 schafft die Welt und öffnet die nächste.',Vector2(24,353),21,Color('#D6E1E3'),Vector2(p.size.x-48,70))
 	button(p,'VERSTANDEN',Vector2(24,465),Vector2(p.size.x-48,53),func():game.tutorial_seen=true;game.save_settings();show_title())
 func show_heroes():
 	clear();page='heroes';header('DEINE CREW / 15 KÄMPFER','KÄMPFER')
@@ -118,8 +116,7 @@ func show_workshop():
 		var id=game.open_case()
 		if id!='':show_case(id)
 		else:message='Nicht genug Coins oder Crew bereits vollständig.';show_workshop(),Color('#B6A1EF'))
-	label(p,'Zufälliger neuer Kämpfer. Keine Duplikate.
-Nur erspielte Coins, keine Echtgeldkäufe.',Vector2(24,400),20,Color('#B4C7D0'),Vector2(p.size.x-48,60))
+	label(p,'Zufälliger neuer Kämpfer. Keine Duplikate.\nNur erspielte Coins, keine Echtgeldkäufe.',Vector2(24,400),20,Color('#B4C7D0'),Vector2(p.size.x-48,60))
 	button(p,'ZURÜCK',Vector2(24,486),Vector2(p.size.x-48,47),show_title)
 	if message!='':label(p,message,Vector2(24,536),17,Color('#E7C184'));message=''
 func show_case(id:String):
@@ -140,8 +137,7 @@ func show_settings():
 	button(p,'KAMERABEWEGUNG: '+('AN' if game.camera_motion else 'REDUZIERT'),Vector2(24,165),Vector2(p.size.x-48,49),func():game.camera_motion=not game.camera_motion;game.save_settings();show_settings())
 	button(p,'TON: '+('AN' if game.sfx_enabled else 'AUS'),Vector2(24,233),Vector2(p.size.x-48,49),func():game.sfx_enabled=not game.sfx_enabled;game.save_settings();game.music();show_settings())
 	button(p,'FPS: '+('AN' if game.show_fps else 'AUS'),Vector2(24,301),Vector2(p.size.x-48,49),func():game.show_fps=not game.show_fps;game.save_settings();show_settings())
-	label(p,'HIGH lädt 4K-Böden und nutzt die Displayauflösung.
-Bei Rucklern zuerst MEDIUM oder LOW probieren.',Vector2(24,382),22,Color('#B6CBD4'),Vector2(p.size.x-48,75))
+	label(p,'HIGH lädt 4K-Böden und nutzt die Displayauflösung.\nBei Rucklern zuerst MEDIUM oder LOW probieren.',Vector2(24,382),22,Color('#B6CBD4'),Vector2(p.size.x-48,75))
 	button(p,'ZURÜCK',Vector2(24,479),Vector2(p.size.x-48,49),show_pause if settings_from_pause else show_title)
 func swipe(direction:int):
 	if page=='heroes':
@@ -179,9 +175,7 @@ func show_pause():
 	button(p,'LAUF BEENDEN',Vector2(30,301),Vector2(p.size.x-60,52),game.to_title,Color('#EFA272'))
 func show_result(won:bool):
 	clear();page='result';var p=modal(710,520);title_on(p,'MAYHEM / '+game.C.worlds[game.selected_world].name,'WELT GESCHAFFT!' if won else 'NOCH EIN VERSUCH?')
-	label(p,'Welle %d  ·  %d Gegner besiegt
-%d Run-Coins  ·  %.0f Sekunden
-+%d Coins für deine Sammlung' % [game.wave,game.kills,game.coins,game.run_time,game.reward],Vector2(32,155),29,Color('#DAE4E6'),Vector2(p.size.x-64,150))
+	label(p,'Welle %d  ·  %d Gegner besiegt\n%d Run-Coins  ·  %.0f Sekunden\n+%d Coins für deine Sammlung' % [game.wave,game.kills,game.coins,game.run_time,game.reward],Vector2(32,155),29,Color('#DAE4E6'),Vector2(p.size.x-64,150))
 	button(p,'NOCHMAL SPIELEN',Vector2(32,325),Vector2(p.size.x-64,60),game.start_run)
 	button(p,'ZUR WELTKARTE',Vector2(32,414),Vector2(p.size.x-64,52),func():game.to_title();show_worlds(),Color('#FFC778'))
 func set_notice(text:String,life:float):notice=text;notice_left=life

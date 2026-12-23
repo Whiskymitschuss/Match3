@@ -15,6 +15,16 @@ var stage='chase'
 var rage=false
 var stunned=false
 var release_left=0.
+var stride=0.
+var recoil=Vector3.ZERO
+var reaction=Vector3.ZERO
+var sweep_side=1.
+var heavy=false
+
+func struck(direction:Vector3):
+	var local=global_basis.orthonormalized().inverse()*direction
+	reaction+=Vector3(local.z*.17,local.x*.15,-local.x*.22)*(5. if heavy else 10.)
+	reaction=reaction.limit_length(3.)
 func joint(parent,p):
 	var node=Node3D.new()
 	parent.add_child(node)
@@ -26,6 +36,7 @@ func attach(parent,slot):
 	return mesh
 func setup(id):
 	art=Beast.new(id)
+	heavy=id.begins_with('boss') or id=='brute'
 	style=art.style
 	cast=art.role
 	torso=joint(self,Vector3.UP*.676)
@@ -58,17 +69,24 @@ func setup(id):
 	return body
 func fire():
 	release_left=.42
+
+func prepare(index:int):
+	sweep_side=-1. if index%2==0 else 1.
 func animate(dt,clock,speed,charge,hit):
 	if stunned:dt=0.
-	phase+=dt*minf(21.,speed*3.6)
-	var walk=minf(1.,speed*.42)
+	phase+=dt*minf(21.,speed*(2.84 if heavy else 3.94))
+	stride=lerpf(stride,minf(1.,speed*.42),1.-exp(-dt*13.))
+	var walk=stride
+	var h=minf(.04,dt)
+	reaction-=h*(recoil*121.+reaction*16.)
+	recoil+=reaction*h
 	var lean=.1 if style in ['blink','charge','zigzag','slash','leech'] else 0.
 	var lunging=stage=='charge'
 	var lift=sin(clock*3.7)*.014
 	if style in ['fan','leech','void']:lift+=.109+.104*sin(clock*4.3)
 	# Follow through the final part of the warning, arriving at impact on release.
-	var follow=smoothstep(.76,1.,charge)
-	var before=smoothstep(.0,.76,charge)*(1.-follow)
+	var follow=smoothstep(.69 if heavy else .76,1.,charge)
+	var before=smoothstep(.0,.69 if heavy else .76,charge)*(1.-follow)
 	var impact=maxf(follow,smoothstep(0.,1.,release_left/.42))
 	var punch=sin(PI*release_left/.42)
 	var crouch=before*.096+impact*.104
@@ -118,6 +136,20 @@ func animate(dt,clock,speed,charge,hit):
 	if style=='bloom':torso.rotation.y+=.151*sin(clock*2.5)
 	if stunned:skull.rotation.z=.33*sin(clock*17.)
 	if rage:torso.rotation.z+=.038*sin(clock*17.)
+	# Front foot braces as the shoulder transfers weight across the body.
+	var heft=1. if heavy else .72
+	var weight=heft*(.095*before-.071*impact)*sweep_side
+	torso.position.x+=weight
+	torso.rotation+=recoil+Vector3(-.14*punch,weight*1.45,-weight*.83)
+	skull.rotation-=recoil*.57
+	skull.rotation.x+=.12*punch-.13*impact
+	if cast in ['slam','meteor','mortar']:
+		torso.position.y-=.102*impact
+		torso.position.z-=.13*impact
+		jaw.rotation.x+=.19*punch
+	if cast in ['charge','hook','roll'] and lunging:
+		torso.position.y-=.083
+		torso.rotation.z+=.077*wind
 	for i in range(2):
 		var s=i*2-1
 		var bones=chains[i]
@@ -128,7 +160,15 @@ func animate(dt,clock,speed,charge,hit):
 		bones[3].rotation.x=-knee
 		bones[2].position.y=.662-.47*crouch
 		bones[0].rotation=Vector3(reach-leg*.77+s*twist*.54+(.39*s*punch if close else 0.),0,s*spread)
-		bones[1].rotation.x=elbow+.133*absf(wind)
+		var lead=1. if s==sweep_side else -.52
+		if close or cast in ['cross','shield','shards','snipe']:
+			bones[0].rotation.x+=lead*(.38*before+.53*impact-.36*punch)
+			bones[0].rotation.y+=lead*(.42*before-.61*impact)
+		bones[1].rotation.x=elbow+.133*absf(wind)+.51*before-.22*impact+.17*punch
+		bones[1].rotation.z=-s*(.14*before+.31*punch)
+		bones[2].rotation.z=s*(.11*before+.06*impact)+weight
+		bones[2].position.z=-s*sweep_side*.082*before
+		bones[2].position.x=.158*s*art.width+weight*.53
 	if tool:
-		tool.global_basis=global_basis*Basis(Vector3.RIGHT,-.49*impact+.394*before)
+		tool.global_basis=global_basis*Basis.from_euler(Vector3(-.66*impact+.53*before-.21*punch,weight,weight*2.2))
 	release_left=maxf(0.,release_left-dt)

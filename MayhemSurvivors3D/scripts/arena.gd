@@ -6,6 +6,7 @@ var world:Dictionary
 var rotors:Array=[]
 var movers:Array=[]
 var sun:DirectionalLight3D
+var rim_light:DirectionalLight3D
 var settings:Environment
 var floor_material:ShaderMaterial
 var landscape=preload('res://scripts/landscape.gd').new()
@@ -74,8 +75,24 @@ func _ready():
 	add_child(landscape);landscape.build(index)
 	traces.brush=landscape.foliage
 	settings.fog_enabled=true;settings.fog_mode=Environment.FOG_MODE_DEPTH;settings.fog_depth_begin=12;settings.fog_depth_end=54;settings.fog_density=.88;settings.fog_light_color=Color(warm).lerp(Color('#99ACBC'),.65);settings.fog_light_energy=.39
-	settings.ambient_light_color=Color('#C2D3E5');settings.ambient_light_energy=.46;sun.light_energy=1.02;sun.rotation_degrees.x=-36
-	sun.shadow_normal_bias=1.25
+	var cold=index in [1,2,5,6,9]
+	settings.ambient_light_color=Color('#a9bedb').lerp(Color(base).lightened(.38),.24)
+	settings.ambient_light_energy=.39 if cold else .43
+	settings.fog_depth_begin=16.
+	settings.fog_depth_end=57.
+	settings.fog_light_color=Color(dark).lerp(Color(warm),.49)
+	sun.light_energy=1.38 if cold else 1.46
+	sun.light_color=Color(warm).lerp(Color('#fff1dc'),.42)
+	sun.rotation_degrees=Vector3(-42 if cold else -37,-39,0)
+	sun.shadow_normal_bias=.96
+	sun.directional_shadow_max_distance=39.
+	rim_light=DirectionalLight3D.new()
+	rim_light.rotation_degrees=Vector3(-23,149,0)
+	rim_light.light_color=Color(accent).lerp(Color('#d1ecff'),.48)
+	rim_light.light_energy=.55
+	rim_light.light_specular=.8
+	rim_light.shadow_enabled=false
+	add_child(rim_light)
 func prop(parts:Array,at:Vector3,slot:int,side:int,accent:String,dark:String,warm:String):
 	var steel='#697481';var rust='#85634A'
 	match index:
@@ -165,6 +182,8 @@ func animate(dt:float):
 		else:mover.node.position=Vector3(sin(elapsed*.2)*.5,-fmod(elapsed*.18,5),cos(elapsed*.16)*.5)
 func set_quality(level):
 	traces.quality=level
+	rim_light.visible=level>0
+	floor_material.set_shader_parameter('detail',level)
 	landscape.quality(level)
 	if level==surface_level:return
 	surface_level=level

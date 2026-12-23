@@ -103,12 +103,22 @@ func _ready():
 	arena=Arena.new(selected_world);add_child(arena);arena.sun.shadow_enabled=shadows_enabled
 	fx=Effects.new(self);add_child(fx);hazards=Hazards.new(self);add_child(hazards)
 	hero=Actor.new(self,selected_hero);add_child(hero);hero.speed=6.7;hero.position=Vector3(0,.1,1)
-	camera=Camera3D.new();camera.fov=43;camera.near=.15;camera.far=160;camera.current=true;add_child(camera);reset_camera()
+	camera=Camera3D.new();camera.fov=43;camera.near=.15;camera.far=160;camera.current=true;add_child(camera);reset_camera(true)
 	var layer=CanvasLayer.new();add_child(layer);hud=HUD.new(self);layer.add_child(hud);hud.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	hero_stage=Node3D.new();add_child(hero_stage)
-	F.part(hero_stage,F.tube(Vector3(0,.015,0),1.35,.025,'#27323D'))
-	for i in range(24):
-		var a=i*TAU/24;F.part(hero_stage,F.box(Vector3(sin(a)*1.3,.04,cos(a)*1.3),Vector3(.04,.02,.15),'#74C5BC',Vector3(0,a,0),.1))
+	var dais=[
+		F.tube(Vector3.UP*.03,1.43,.052,'#191925',1.38),
+		F.tube(Vector3.UP*.055,1.16,.024,'#354152'),
+		F.ring(Vector3.UP*.06,1.17,1.202,'#52E7D1',Vector3.ZERO,.72),
+		F.ring(Vector3.UP*.054,1.345,1.378,'#758495')]
+	for i in range(32):
+		var a=i*TAU/32.
+		var hub=Vector3(sin(a)*1.273,.064,cos(a)*1.273)
+		if i%4==0:
+			dais.append(F.tube(hub,.033,.021,'#818794'))
+		else:
+			dais.append(F.box(hub,Vector3(.097,.014,.118),'#FFB62E',Vector3(0,a+.36,0),.14))
+	F.instance(F.compile_parts('crew-podium',dais),hero_stage)
 	make_audio();hud.show_title();apply_quality()
 func bind_keys():
 	var keys={'move_left':[KEY_A,KEY_LEFT],'move_right':[KEY_D,KEY_RIGHT],'move_up':[KEY_W,KEY_UP],'move_down':[KEY_S,KEY_DOWN],'special':[KEY_SPACE],'camera_mode':[KEY_C]}
@@ -174,13 +184,13 @@ func select_hero(id:String):
 	if not C.is_hero(id):return
 	selected_hero=id
 	if is_instance_valid(hero):remove_child(hero);hero.queue_free()
-	hero=Actor.new(self,id);add_child(hero);hero.position=Vector3(0,.1,1);hero.model.apply_skin(equipped_skin);reset_camera()
+	hero=Actor.new(self,id);add_child(hero);hero.position=Vector3(0,.1,1);hero.model.apply_skin(equipped_skin);reset_camera(true)
 	if owned.has(id):save_settings()
 func select_world(index:int):
 	selected_world=clampi(index,0,9)
 	if is_instance_valid(arena):remove_child(arena);arena.queue_free()
 	arena=Arena.new(selected_world);add_child(arena);arena.sun.shadow_enabled=shadows_enabled
-	apply_quality();event_clock=18;reset_camera()
+	apply_quality();event_clock=18;reset_camera(state==State.TITLE)
 	if selected_world<=unlocked_world:save_settings()
 func buy_hero() -> bool:
 	var price=int(C.hero(selected_hero).cost)
@@ -234,7 +244,7 @@ func start_run(seed:int=0):
 	var h=C.hero(selected_hero);var w=C.role(selected_hero)
 	arena.traces.reset()
 	hero.locomotion=Vector3.ZERO
-	hero.model.rig.phase=0.;hero.model.rig.gait=0.;hero.model.rig.reload_phase=0.
+	hero.model.rig.reset_motion()
 	capacity=24 if w=='flamer' else 12
 	ammo=capacity;reload_left=0.
 	clock=0;run_time=0;wave=1;kills=0;coins=0;reward=0;max_hp=float(h.hp)+20+armor_level*6;hp=max_hp
@@ -296,6 +306,7 @@ func world_movement(input:Vector2) -> Vector3:
 func discharge():
 	hero.model.fire()
 	if not hero.model.rig.ranged:return
+	fx.illuminate(hero.model.muzzle(),Color(C.color(selected_hero)),hero.model.rig.role=='flamer')
 	ammo-=1
 	if ammo==0:reload_left=RELOAD_TIME
 
@@ -316,8 +327,7 @@ func fire(e:Node3D):
 	var lead:Vector3=e.velocity;lead.y=0
 	var target:Vector3=e.aim_point()+lead*minf(.4,origin.distance_to(e.aim_point())/32)
 	var direction=origin.direction_to(target);var crit=rng.randf()<crit_chance
-	var mesh=SphereMesh.new();mesh.radius=.07;mesh.height=.14;mesh.radial_segments=8;mesh.rings=4
-	var node=MeshInstance3D.new();node.mesh=mesh;node.material_override=F.mat(C.color(selected_hero),1.2);node.scale=Vector3(1,1,3);node.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF;add_child(node);node.position=origin;node.look_at(origin+direction)
+	var node=fx.projectile(origin,direction,C.role(selected_hero),Color(C.color(selected_hero)))
 	shots.append({'node':node,'direction':direction,'life':1.2,'power':damage*(1.9 if crit else 1),'crit':crit,'role':C.role(selected_hero),'age':0.0})
 	fx.burst(origin,Color('#83FFF0'),2,.9);sound('sparky_blaster_fire')
 func step_shots(dt:float):
@@ -325,6 +335,8 @@ func step_shots(dt:float):
 		var shot=shots[i];var old:Vector3=shot.node.position;var next=old+shot.direction*(38.4 if shot.role=='rivetgun' else 32)*dt
 		if shot.role=='bomb':
 			next=old+shot.velocity*dt;shot.velocity.y-=9.0*dt
+			shot.node.rotate_object_local(Vector3.RIGHT,dt*11.)
+		elif shot.role in ['arc','cryo','venom']:shot.node.rotate_object_local(Vector3.FORWARD,dt*13.)
 		var query=PhysicsRayQueryParameters3D.create(old,next,5);query.hit_from_inside=true
 		var hit=get_world_3d().direct_space_state.intersect_ray(query)
 		shot.life-=dt;shot.age+=dt;shot.node.position=next
@@ -415,22 +427,44 @@ func resume():
 	if state!=State.PAUSED:return
 	state=State.RUN;clear_input();hud.show_combat();music()
 func to_title():
-	clear_input();clear_combat();state=State.TITLE;hero_stage.show();hero.position=Vector3.ZERO;hero.velocity=Vector3.ZERO;hud.show_title();music()
-func reset_camera():
-	camera_target=hero.position;camera.position=camera_target+Vector3(0,10.8,11.5);camera.look_at(camera_target+Vector3.UP*.35)
+	hero.model.rig.reset_motion()
+	clear_input();clear_combat();state=State.TITLE;hero_stage.show();hero.velocity=Vector3.ZERO;reset_camera(true);hud.show_title();music()
+func podium_offset() -> Vector3:
+	return Vector3(sin(clock*.19)*1.12,2.52+.14*sin(clock*.33),5.35) if camera_motion else Vector3(0,2.52,5.35)
+
+func reset_camera(podium=false):
+	if podium:
+		hero.position=Vector3(0,.068,0)
+		hero.model.rotation.y=atan2(-.32,-1.)
+		camera_target=hero.position+Vector3(1.72,.64,0)
+		camera.fov=36.
+		camera.position=camera_target+podium_offset()
+	else:
+		camera_target=hero.position
+		camera.fov=43.
+		camera.position=camera_target+Vector3(0,10.8,11.5)
+	camera.look_at(camera_target+Vector3.UP*.40)
 func step_camera(dt:float):
-	var target=hero.position;target.x=clampf(target.x,-10,10);target.z=clampf(target.z,-5,5)
+	var target=hero.position
+	if state==State.TITLE:target+=Vector3(1.72,.64,0)
+	target.x=clampf(target.x,-10,10);target.z=clampf(target.z,-5,5)
 	if camera_motion and state==State.RUN:target+=hero.velocity*Vector3(.22,0,.22)
 	camera_target=camera_target.lerp(target,1-exp(-dt*5))
 	var offset=Vector3(10,16,13) if wide_camera else Vector3(0,10.8,11.5)
-	if state==State.TITLE:
-		target=hero.position+Vector3(2.2,.7,0);camera_target=camera_target.lerp(target,1-exp(-dt*4));offset=Vector3(sin(clock*.10)*.6,3.8,6.0)
 	var target_fov=43.0
 	if camera_motion and state==State.RUN and is_instance_valid(wave_boss):target_fov=46.0
-	camera.fov=lerpf(camera.fov,target_fov,1-exp(-dt*2))
+	if state==State.TITLE:
+		target_fov=36.
+		offset=podium_offset()
+	elif camera_motion and state==State.RUN and not wide_camera:
+		var action=clampf(hero.model.rig.kick/.139,0.,1.)
+		target_fov-=.48*action
+		offset.y-=.53;offset.z-=.36
+	camera.fov=lerpf(camera.fov,target_fov,1-exp(-dt*4))
 	var destination=camera_target+offset
 	if camera_motion and camera_kick>0:destination+=Vector3(sin(clock*51),cos(clock*43),0)*camera_kick
-	camera.position=camera.position.lerp(destination,1-exp(-dt*4));camera.look_at(camera_target+Vector3.UP*.40)
+	camera.position=camera.position.lerp(destination,1-exp(-dt*4))
+	camera.look_at(camera_target+Vector3.UP*.40)
 	camera_kick=maxf(0,camera_kick-dt)
 	var query=PhysicsRayQueryParameters3D.create(camera.global_position,hero.aim_point(),5)
 	var obstruction=get_world_3d().direct_space_state.intersect_ray(query)
@@ -440,13 +474,23 @@ func _physics_process(dt:float):
 		if state in [State.WIN,State.DEFEAT]:fx.update(dt)
 		hud.queue_redraw();return
 	clock+=dt;arena.animate(dt)
-	if state==State.TITLE:fx.update(dt);hero.model.pose(dt,clock,0,Vector3(.32,0,1),Vector3.ZERO);step_camera(dt);return
+	if state==State.TITLE:
+		fx.update(dt)
+		hero.model.rig.preview(clock,camera_motion)
+		hero.model.pose(dt,clock,0,Vector3(.32,0,1),Vector3.ZERO)
+		step_camera(dt)
+		return
 	run_time+=dt
 	regeneration_clock-=dt
 	if selected_hero=='steelfist' and regeneration_clock<=0:regeneration_clock=5.0;hp=minf(max_hp,hp+max_hp*.02)
 	invulnerability=maxf(0,invulnerability-dt);skill_cooldown=maxf(0,skill_cooldown-dt);fire_clock-=dt;spawn_clock-=dt
 	cycle_cell(dt)
 	var closest=nearest_enemy();var aim=closest.global_position-hero.global_position if is_instance_valid(closest) else Vector3.ZERO;aim.y=0
+	var pose=hero.model.rig
+	var has_target=is_instance_valid(closest)
+	var reach=weapon_reach(pose.role)
+	pose.anticipate(fire_clock,has_target and (pose.role=='bomb' or aim.length()<=reach))
+	pose.target_pitch=clampf(atan2(closest.aim_point().y-hero.model.muzzle().y,maxf(aim.length(),.55)),-.36,.34) if has_target and pose.ranged else 0.
 	hero.hero_step(dt,world_movement(movement_input()),aim)
 	if reload_left<=0 and fire_clock<=0 and is_instance_valid(closest):fire_clock=fire_interval;fire(closest)
 	if spawned<quota and spawn_clock<=0 and enemies.size()<30:
@@ -487,13 +531,19 @@ func _input(event):
 			if touch_id==-1 and event.position.x<get_viewport().get_visible_rect().size.x*.48:touch_id=event.index;stick_origin=event.position;stick_vector=Vector2.ZERO;get_viewport().set_input_as_handled()
 		elif event.index==touch_id:clear_input();get_viewport().set_input_as_handled()
 	if event is InputEventScreenDrag and event.index==touch_id:stick_vector=((event.position-stick_origin)/68).limit_length();get_viewport().set_input_as_handled()
+func weapon_reach(role:String) -> float:
+	if role=='lance':return 5.3
+	if role in ['orbit','chakram','flamer']:return 5.
+	return melee_range
+
 func weapon_attack(e:Node3D) -> bool:
 	var role=C.role(selected_hero);var tint=Color(C.color(selected_hero));var at=hero.global_position;var target=e.global_position
 	var melee=role in ['hammer','mop','tools','lance','flamer','orbit','chakram']
 	if melee:
-		var radius=5.3 if role=='lance' else (5.0 if role in ['orbit','chakram','flamer'] else melee_range)
+		var radius=weapon_reach(role)
 		if at.distance_to(target)>radius:return true
-		discharge();var direction=at.direction_to(target);fx.strike(at,radius,tint,direction,1.15 if role not in ['orbit','chakram'] else 0)
+		discharge();var direction=at.direction_to(target);fx.ribbon(at,radius,tint,direction,1.15 if role not in ['orbit','chakram'] else 0.,role)
+		if role!='flamer':fx.burst(at+direction*1.14+Vector3.UP*.57,tint,6,2.7)
 		arena.traces.hit(at+direction*minf(1.7,at.distance_to(target)),2.35 if role!='flamer' else 1.06)
 		for enemy in enemies.duplicate():
 			if enemy.dead or at.distance_to(enemy.global_position)>radius+enemy.radius:continue
@@ -505,9 +555,10 @@ func weapon_attack(e:Node3D) -> bool:
 		sound('ability_impulse');return true
 	if role=='bomb':
 		var from=hero.model.muzzle();var direction=from.direction_to(e.aim_point());var time=from.distance_to(e.aim_point())/14.0
+		if shots.size()>=24:return true
 		make_shot(from,direction,damage,tint,role);shots.back().velocity=direction*14.0+Vector3.UP*(4.5*time);shots.back().life=2.0;discharge();sound('sparky_blaster_fire');return true
 	if role=='tesla':
-		var prev=hero.aim_point();var remaining=enemies.duplicate();var current=e
+		var prev=hero.model.muzzle();var remaining=enemies.duplicate();var current=e
 		for i in range(3):
 			if not is_instance_valid(current) or current.dead:break
 			arena.traces.hit(current.position,1.25)
@@ -521,8 +572,7 @@ func weapon_attack(e:Node3D) -> bool:
 	return false
 func make_shot(at:Vector3,direction:Vector3,power:float,color:Color,role:String):
 	if shots.size()>=24:return
-	var mesh=SphereMesh.new();mesh.radius=.08 if role!='bomb' else .19;mesh.height=mesh.radius*2;mesh.radial_segments=8;mesh.rings=4
-	var node=MeshInstance3D.new();node.mesh=mesh;node.material_override=F.mat(color.to_html(false),.7);node.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF;add_child(node);node.position=at
+	var node=fx.projectile(at,direction,role,color)
 	shots.append({'node':node,'direction':direction,'life':1.2,'power':power,'crit':false,'role':role,'age':0.0,'velocity':direction*32})
 func area_hit(at:Vector3,radius:float,power:float,color:Color):
 	fx.pulse(at,radius,color,.5);fx.burst(at+Vector3.UP*.5,color,10,3);sound('ability_explosion')
@@ -530,8 +580,7 @@ func area_hit(at:Vector3,radius:float,power:float,color:Color):
 		if not e.dead and e.global_position.distance_to(at)<radius+e.radius:e.receive(power)
 func hostile_shot(at:Vector3,direction:Vector3,power:float,color:Color,speed:float=7.0):
 	if hostile_shots.size()>=64:return
-	var mesh=SphereMesh.new();mesh.radius=.14;mesh.height=.28;mesh.radial_segments=10;mesh.rings=5
-	var node=MeshInstance3D.new();node.mesh=mesh;node.material_override=F.mat(color.to_html(false),.9);node.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF;node.position=at;add_child(node)
+	var node=fx.projectile(at,direction,'hostile',color)
 	hostile_shots.append({'node':node,'direction':direction,'speed':speed,'power':power,'life':4.0})
 func step_hostile_shots(dt:float):
 	for i in range(hostile_shots.size()-1,-1,-1):

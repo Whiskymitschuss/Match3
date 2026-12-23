@@ -5,6 +5,7 @@ uniform sampler2D relief : hint_normal, repeat_enable, filter_linear_mipmap_anis
 uniform vec4 base_color:source_color;
 uniform vec4 accent:source_color;
 uniform int terrain;
+uniform int detail = 1;
 uniform float clock;
 varying vec2 p;
 void vertex(){p=(MODEL_MATRIX*vec4(VERTEX,1.)).xz;}
@@ -32,15 +33,43 @@ void fragment(){
  }
  float water=wet?smoothstep(.35,.68,cloud+.32-luma*.35):0.;
  c=mix(c,c*.54+vec3(.045,.085,.12),water);
+ // Rotate the fine grain independently of the large-scale ground relief.
  vec3 nm=texture(relief,st).rgb;
+ float grit=.5;
+ if(detail>0){
+   vec2 close_uv=mat2(vec2(.8,.6),vec2(-.6,.8))*st*3.13;
+   vec3 grains=texture(diffuse_map,close_uv).rgb;
+   grit=clamp(dot(grains,vec3(.59,1.12,.29)),0.,1.);
+   c*=mix(.78,1.18,grit);
+   if(detail>1){
+     vec2 fine=texture(relief,close_uv).xy-.5;
+     nm.xy+=vec2(dot(fine,vec2(.8,.6)),dot(fine,vec2(-.6,.8)))*.32;
+   }
+   if(metal){
+     float bevel=smoothstep(.474,.493,edge)-seam;
+     c+=vec3(.064,.061,.05)*bevel*(1.-grit);
+     // Worn hazard stripes at the two long arena boundaries.
+     float stripe=step(.51,fract((p.x+.84*p.y)*1.36));
+     float border=1.-smoothstep(.122,.153,abs(abs(p.y)-12.24));
+     c=mix(c,accent.rgb*.88,stripe*border*smoothstep(.1,.66,grit)*.74);
+   }
+ }
  if(wet){
    vec2 cell=fract(p*1.7)-.5;
    float t=fract(clock*1.7+fract(dot(floor(p*1.7),vec2(.771,.183))));
    nm.xy+=cell*(1.-t)*water*(1.-smoothstep(.0,.04,abs(length(cell)-t*.46)));
  }
- NORMAL_MAP=nm;
+ if(terrain==5){
+    c=mix(c,vec3(.60,.78,.95),.11+.17*grit);
+ }
+ if(wet){
+   nm.xy=mix(nm.xy,vec2(.5),water*.52);
+   float glint=pow(1.-clamp(dot(NORMAL,VIEW),0.,1.),3.);
+   c+=water*glint*mix(vec3(.32,.54,.81),accent.rgb,.24);
+ }
+ NORMAL_MAP=clamp(nm,vec3(0.),vec3(1.));
  NORMAL_MAP_DEPTH=mix(metal?.52:.94,.22,water);
  ALBEDO=(terrain==4?.68:(terrain==5?.81:1.))*c*(.48+.52*ao)*(.91+.12*cloud);
- ROUGHNESS=mix(metal?.58:.91,.31,water);
+ ROUGHNESS=mix((metal?.43:.77)+grit*.17,.19+.1*grit,water);
  METALLIC=metal?.31:0.;
 }
