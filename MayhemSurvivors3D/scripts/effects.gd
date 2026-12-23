@@ -149,11 +149,11 @@ func update(dt:float):
 		skeleton.torso.position.y=lerpf(.67,.47,buckle)
 		skeleton.torso.rotation.x=-.48*buckle+.22*fall
 		skeleton.skull.rotation.x=-.31*buckle
-		for i in 2:
-			var joints=skeleton.chains[i]
+		for limb_index in 2:
+			var joints=skeleton.chains[limb_index]
 			joints[2].rotation.x=.74*buckle
 			joints[3].rotation.x=-1.38*buckle
-			joints[0].rotation.x=lerp_angle(joints[0].rotation.x,.34+i*.29,1.-exp(-dt*12.))
+			joints[0].rotation.x=lerp_angle(joints[0].rotation.x,.34+limb_index*.29,1.-exp(-dt*12.))
 			joints[1].rotation.x=.68*buckle
 		if t>=1.:actor.queue_free();corpses.remove_at(i)
 func clear():
